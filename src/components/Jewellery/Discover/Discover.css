@@ -1,0 +1,330 @@
+
+/* ================================
+   DISCOVER SECTION
+================================ */
+
+.aradhya-discover {
+  width: 100%;
+  padding: 65px 35px 75px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.aradhya-discover__container {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* ================================
+   SECTION HEADING
+================================ */
+
+.aradhya-discover__heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.aradhya-discover__heading h2 {
+  font-family: "Barlow", sans-serif;
+  font-size: 42px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #49236f;
+  margin: 0 0 15px;
+}
+
+.aradhya-discover__heading p {
+  font-family: "Barlow", sans-serif;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.7;
+  color: #555555;
+  margin: 0;
+}
+
+/* ================================
+   GRID
+================================ */
+
+.aradhya-discover__grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 25px;
+  align-items: stretch;
+}
+
+/* ================================
+   CARD
+================================ */
+
+.aradhya-discover__card {
+  min-width: 0;
+  height: 100%;
+}
+
+.aradhya-discover__tilt {
+  width: 100%;
+  height: 100%;
+  --rtilt-radius: 20px;
+}
+
+.aradhya-discover__card-inner {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #fff3e8;
+  box-shadow: 0 8px 25px rgba(73, 35, 111, 0.08);
+  transform-style: preserve-3d;
+}
+
+/* ================================
+   IMAGE
+================================ */
+
+.aradhya-discover__image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 285px;
+  overflow: hidden;
+  border-radius: 20px 20px 0 0;
+}
+
+.aradhya-discover__image-layer {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+.aradhya-discover__image-layer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Image hover */
+
+.aradhya-discover__tilt:hover
+.aradhya-discover__image-layer img {
+  transform: translateZ(0) scale(1.08);
+}
+
+/* ================================
+   WISHLIST
+================================ */
+
+.aradhya-discover__wishlist {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  z-index: 5;
+
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+
+  color: #49236f;
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+
+  transform-style: preserve-3d;
+}
+
+.aradhya-discover__wishlist:hover {
+  background: #49236f;
+  color: #ffffff;
+  transform: scale(1.08);
+}
+
+/* ================================
+   CONTENT
+================================ */
+
+.aradhya-discover__content {
+  padding: 22px 15px 25px;
+  text-align: center;
+  transform-style: preserve-3d;
+}
+
+.aradhya-discover__description {
+  font-family: "Barlow", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: #777777;
+  line-height: 1.5;
+  margin: 0 0 8px;
+}
+
+.aradhya-discover__content h3 {
+  font-family: "Barlow", sans-serif;
+  font-size: 23px;
+  font-weight: 600;
+  color: #49236f;
+  line-height: 1.3;
+  margin: 0;
+}
+
+/* ================================
+   LAPTOP
+================================ */
+
+@media (max-width: 1200px) {
+  .aradhya-discover__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+  }
+
+  .aradhya-discover__image-wrapper {
+    height: 260px;
+  }
+}
+
+/* ================================
+   TABLET
+================================ */
+
+@media (max-width: 768px) {
+  .aradhya-discover {
+    padding: 55px 25px 60px;
+  }
+
+  .aradhya-discover__heading {
+    margin-bottom: 35px;
+  }
+
+  .aradhya-discover__heading h2 {
+    font-size: 34px;
+  }
+
+  .aradhya-discover__heading p {
+    font-size: 16px;
+  }
+
+  .aradhya-discover__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .aradhya-discover__image-wrapper {
+    height: 230px;
+  }
+
+  .aradhya-discover__content {
+    padding: 20px 12px 23px;
+  }
+
+  .aradhya-discover__content h3 {
+    font-size: 21px;
+  }
+}
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 576px) {
+  .aradhya-discover {
+    padding: 45px 16px 50px;
+  }
+
+  .aradhya-discover__heading {
+    margin-bottom: 28px;
+  }
+
+  .aradhya-discover__heading h2 {
+    font-size: 28px;
+    line-height: 1.3;
+  }
+
+  .aradhya-discover__heading p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .aradhya-discover__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .aradhya-discover__image-wrapper {
+    height: 190px;
+  }
+
+  .aradhya-discover__content {
+    padding: 16px 10px 20px;
+  }
+
+  .aradhya-discover__description {
+    font-size: 13px;
+  }
+
+  .aradhya-discover__content h3 {
+    font-size: 19px;
+  }
+
+  .aradhya-discover__wishlist {
+    width: 35px;
+    height: 35px;
+    top: 10px;
+    right: 10px;
+  }
+
+  .aradhya-discover__wishlist svg {
+    width: 17px;
+    height: 17px;
+  }
+}
+
+/* ================================
+   SMALL MOBILE
+================================ */
+
+@media (max-width: 380px) {
+  .aradhya-discover {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .aradhya-discover__grid {
+    gap: 12px;
+  }
+
+  .aradhya-discover__image-wrapper {
+    height: 165px;
+  }
+
+  .aradhya-discover__content h3 {
+    font-size: 17px;
+  }
+
+  .aradhya-discover__description {
+    font-size: 12px;
+  }
+}
+
+/* ================================
+   ACCESSIBILITY
+================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .aradhya-discover__image-layer img {
+    transition: none;
+  }
+}

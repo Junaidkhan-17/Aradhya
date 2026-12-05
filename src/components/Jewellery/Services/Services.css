@@ -1,0 +1,315 @@
+
+/* ================================
+   SERVICES SECTION
+================================ */
+
+.aradhya-services {
+  width: 100%;
+  padding: 65px 35px 70px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.aradhya-services__container {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* ================================
+   SECTION HEADING
+================================ */
+
+.aradhya-services__heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 35px;
+
+  margin-bottom: 60px;
+}
+
+.aradhya-services__heading h2 {
+  font-family: "Barlow", sans-serif;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.2;
+
+  color: #49236f;
+
+  margin: 0;
+  white-space: nowrap;
+}
+
+.aradhya-services__line {
+  width: 100px;
+  height: 1.5px;
+  background: #e6a323;
+}
+
+/* ================================
+   GRID
+================================ */
+
+.aradhya-services__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+/* ================================
+   CARD
+================================ */
+
+.aradhya-services__card {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  padding: 35px 22px 30px;
+
+  min-height: 215px;
+
+  background: #fffafa;
+
+  border-radius: 20px;
+
+  box-shadow: 0 4px 12px rgba(73, 35, 111, 0.04);
+
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease,
+    background 0.4s ease;
+}
+
+.aradhya-services__card:hover {
+  transform: translateY(-8px);
+
+  background: #fff3e8;
+
+  box-shadow:
+    0 15px 30px rgba(73, 35, 111, 0.1);
+}
+
+/* ================================
+   ICON
+================================ */
+
+.aradhya-services__icon-wrapper {
+  width: 60px;
+  height: 60px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 15px;
+}
+
+.aradhya-services__icon {
+  width: 43px;
+  height: 43px;
+
+  color: #49236f;
+
+  transition:
+    transform 0.4s ease,
+    color 0.4s ease;
+}
+
+.aradhya-services__card:hover
+.aradhya-services__icon {
+  transform: scale(1.12) rotate(-5deg);
+  color: #e6a323;
+}
+
+/* ================================
+   TITLE
+================================ */
+
+.aradhya-services__card h3 {
+  font-family: "Barlow", sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.3;
+
+  color: #49236f;
+
+  margin: 0 0 12px;
+}
+
+/* ================================
+   DESCRIPTION
+================================ */
+
+.aradhya-services__card p {
+  font-family: "Barlow", sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.5;
+
+  color: #49236f;
+
+  margin: 0;
+}
+
+/* ================================
+   LAPTOP
+================================ */
+
+@media (max-width: 1200px) {
+  .aradhya-services__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+  }
+
+  .aradhya-services__card {
+    min-height: 220px;
+  }
+}
+
+/* ================================
+   TABLET
+================================ */
+
+@media (max-width: 768px) {
+  .aradhya-services {
+    padding: 55px 25px 60px;
+  }
+
+  .aradhya-services__heading {
+    gap: 22px;
+    margin-bottom: 40px;
+  }
+
+  .aradhya-services__heading h2 {
+    font-size: 28px;
+  }
+
+  .aradhya-services__line {
+    width: 65px;
+  }
+
+  .aradhya-services__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .aradhya-services__card {
+    padding: 28px 18px;
+    min-height: 200px;
+  }
+
+  .aradhya-services__card h3 {
+    font-size: 22px;
+  }
+
+  .aradhya-services__card p {
+    font-size: 16px;
+  }
+}
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 576px) {
+  .aradhya-services {
+    padding: 45px 16px 50px;
+  }
+
+  .aradhya-services__heading {
+    gap: 15px;
+    margin-bottom: 30px;
+  }
+
+  .aradhya-services__heading h2 {
+    font-size: 24px;
+  }
+
+  .aradhya-services__line {
+    width: 45px;
+  }
+
+  .aradhya-services__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .aradhya-services__card {
+    min-height: 180px;
+    padding: 22px 12px;
+    border-radius: 16px;
+  }
+
+  .aradhya-services__icon-wrapper {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 12px;
+  }
+
+  .aradhya-services__icon {
+    width: 35px;
+    height: 35px;
+  }
+
+  .aradhya-services__card h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+
+  .aradhya-services__card p {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}
+
+/* ================================
+   SMALL MOBILE
+================================ */
+
+@media (max-width: 380px) {
+  .aradhya-services {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .aradhya-services__grid {
+    gap: 12px;
+  }
+
+  .aradhya-services__card {
+    padding: 20px 10px;
+    min-height: 165px;
+  }
+
+  .aradhya-services__card h3 {
+    font-size: 17px;
+  }
+
+  .aradhya-services__card p {
+    font-size: 13px;
+  }
+
+  .aradhya-services__icon {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* ================================
+   ACCESSIBILITY
+================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .aradhya-services__card,
+  .aradhya-services__icon {
+    transition: none;
+  }
+}

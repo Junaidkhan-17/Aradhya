@@ -1,0 +1,276 @@
+
+/* =========================================
+   ARADHYA CATEGORY SECTION
+========================================= */
+
+.aradhya-category {
+  width: 100%;
+  padding: 65px 32px 75px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.aradhya-category__container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.aradhya-category__heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  margin-bottom: 85px;
+}
+
+.aradhya-category__heading h2 {
+  margin: 0;
+  font-family: "Barlow", sans-serif;
+  font-size: 30px;
+  font-weight: 600;
+  color: #49236f;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.aradhya-category__line {
+  width: 90px;
+  height: 1.5px;
+  background-color: #e5a500;
+}
+
+/* =========================================
+   CATEGORY GRID
+========================================= */
+
+.aradhya-category__grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* =========================================
+   CATEGORY CARD
+========================================= */
+
+.aradhya-category__card {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 13px;
+  background: #fff7ed;
+  box-shadow: 0 3px 8px rgba(51, 35, 20, 0.10);
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+/* =========================================
+   IMAGE
+========================================= */
+
+.aradhya-category__image-wrapper {
+  width: 100%;
+  height: 235px;
+  overflow: hidden;
+  border-radius: 13px 13px 9px 9px;
+  background: #f2e4d2;
+}
+
+.aradhya-category__image-wrapper img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* =========================================
+   CATEGORY TITLE
+========================================= */
+
+.aradhya-category__card-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 12px;
+  background: #fff7ed;
+}
+
+.aradhya-category__card-title h3 {
+  margin: 0;
+  font-family: "Barlow", sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  color: #49236f;
+  text-align: center;
+}
+
+/* =========================================
+   HOVER EFFECT
+========================================= */
+
+@media (hover: hover) and (pointer: fine) {
+  .aradhya-category__card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(51, 35, 20, 0.14);
+  }
+
+  .aradhya-category__card:hover
+  .aradhya-category__image-wrapper img {
+    transform: scale(1.07);
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1199px) {
+  .aradhya-category {
+    padding: 60px 25px 65px;
+  }
+
+  .aradhya-category__heading {
+    margin-bottom: 60px;
+  }
+
+  .aradhya-category__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .aradhya-category__image-wrapper {
+    height: 260px;
+  }
+}
+
+/* =========================================
+   SMALL TABLET
+========================================= */
+
+@media (max-width: 768px) {
+  .aradhya-category {
+    padding: 50px 22px 60px;
+  }
+
+  .aradhya-category__heading {
+    gap: 22px;
+    margin-bottom: 45px;
+  }
+
+  .aradhya-category__heading h2 {
+    font-size: 27px;
+  }
+
+  .aradhya-category__line {
+    width: 65px;
+  }
+
+  .aradhya-category__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .aradhya-category__image-wrapper {
+    height: 240px;
+  }
+
+  .aradhya-category__card-title h3 {
+    font-size: 17px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 576px) {
+  .aradhya-category {
+    padding: 42px 16px 50px;
+  }
+
+  .aradhya-category__heading {
+    gap: 14px;
+    margin-bottom: 35px;
+  }
+
+  .aradhya-category__heading h2 {
+    font-size: 24px;
+  }
+
+  .aradhya-category__line {
+    width: 42px;
+  }
+
+  .aradhya-category__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .aradhya-category__card {
+    border-radius: 10px;
+  }
+
+  .aradhya-category__image-wrapper {
+    height: 190px;
+    border-radius: 10px 10px 7px 7px;
+  }
+
+  .aradhya-category__card-title {
+    min-height: 43px;
+    padding: 8px 6px;
+  }
+
+  .aradhya-category__card-title h3 {
+    font-size: 16px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .aradhya-category {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .aradhya-category__grid {
+    gap: 12px;
+  }
+
+  .aradhya-category__image-wrapper {
+    height: 165px;
+  }
+
+  .aradhya-category__card-title h3 {
+    font-size: 15px;
+  }
+
+  .aradhya-category__heading {
+    gap: 10px;
+  }
+
+  .aradhya-category__line {
+    width: 30px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .aradhya-category__card,
+  .aradhya-category__image-wrapper img {
+    transition: none;
+  }
+}

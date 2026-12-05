@@ -1,0 +1,50 @@
+
+/* ==========================================
+   BANKING PAGE
+========================================== */
+
+.banking-page {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: clip;
+  background-color: #ffffff;
+}
+
+.banking-main-content {
+  width: 100%;
+  position: relative;
+}
+
+/* Prevent unwanted horizontal overflow */
+
+.banking-page img {
+  max-width: 100%;
+}
+
+/* ==========================================
+   BANKING PAGE RESPONSIVE
+========================================== */
+
+@media (max-width: 768px) {
+  .banking-page {
+    width: 100%;
+    overflow-x: clip;
+  }
+
+  .banking-main-content {
+    width: 100%;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .banking-page *,
+  .banking-page *::before,
+  .banking-page *::after {
+    scroll-behavior: auto !important;
+  }
+}

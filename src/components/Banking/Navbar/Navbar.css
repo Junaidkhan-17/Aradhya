@@ -1,0 +1,561 @@
+
+/* ==========================================
+   AARADHYA BANKING NAVBAR
+========================================== */
+
+.aaradhya-navbar-wrapper {
+  width: 96.5%;
+  height: 80px;
+
+  position: relative;
+  z-index: 999;
+  background: #ffffff;
+  padding: 0;
+}
+
+.aaradhya-navbar {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px clamp(25px, 3.5vw, 15px);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+
+  position: relative;
+  background: #ffffff;
+  border-bottom: 1px solid rgba(6, 72, 46, 0.08);
+}
+
+/* ==========================================
+   LOGO
+========================================== */
+
+.aaradhya-navbar-logo {
+  width: clamp(190px, 17vw, 150px);
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+
+  text-decoration: none;
+
+  opacity: 0;
+  animation: aaradhyaLogoReveal 0.8s ease forwards;
+}
+
+.aaradhya-navbar-logo img {
+  display: block;
+  width: 70%;
+  height: auto;
+  max-height: 88px;
+  object-fit: contain;
+}
+
+/* ==========================================
+   DESKTOP NAVIGATION
+========================================== */
+
+.aaradhya-navbar-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 1.3vw, 22px);
+  flex: 1;
+  min-width: 0;
+}
+
+.aaradhya-nav-link {
+  min-height: 36px;
+  padding: 0 clamp(13px, 1.5vw, 15px);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Barlow", sans-serif;
+  position: relative;
+
+  color: #354052;
+  font-size: clamp(13px, 1.12vw, 14px);
+  font-weight: 650;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+
+  text-decoration: none;
+  border-radius: 50px;
+
+  opacity: 0;
+  animation: aaradhyaNavReveal 0.65s ease forwards;
+  animation-delay: calc(0.12s + var(--nav-index) * 0.09s);
+
+  transition:
+    color 0.3s ease,
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+/* Active Navigation */
+
+.aaradhya-nav-link.active {
+  color: #ffffff;
+  background: #08603a;
+  box-shadow: 0 3px 8px rgba(6, 72, 46, 0.08);
+}
+
+/* Hover Animation */
+
+.aaradhya-nav-link:not(.active):hover {
+  color: #08603a;
+  background: #f0f7f2;
+}
+
+.aaradhya-nav-link:hover {
+  transform: translateY(-2px);
+}
+
+/* ==========================================
+   CONTACT BUTTON
+========================================== */
+
+.aaradhya-navbar-contact {
+    width: 173px;
+  min-height: 52px;
+  padding: 0 26px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+
+  flex-shrink: 0;
+
+  background: #075b37;
+  color: #ffffff;
+
+  border-radius: 50px;
+  text-decoration: none;
+
+  font-size: clamp(15px, 1.3vw, 19px);
+  font-weight: 700;
+  letter-spacing: 0.1px;
+
+  opacity: 0;
+  animation: aaradhyaContactReveal 0.8s ease 0.55s forwards;
+
+  transition:
+    background 0.35s ease,
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.aaradhya-contact-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: transform 0.35s ease;
+}
+
+.aaradhya-navbar-contact:hover {
+  background: #087748;
+  color: #ffffff;
+  transform: translateY(-3px);
+  box-shadow: 0 9px 22px rgba(6, 72, 46, 0.18);
+}
+
+.aaradhya-navbar-contact:hover .aaradhya-contact-icon {
+  transform: rotate(-12deg);
+}
+
+/* ==========================================
+   MOBILE TOGGLE
+========================================== */
+
+.aaradhya-mobile-toggle {
+  display: none;
+
+  width: 48px;
+  height: 48px;
+
+  align-items: center;
+  justify-content: center;
+
+  color: #ffffff;
+  background: #075b37;
+
+  border: none;
+  border-radius: 50%;
+
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.aaradhya-mobile-toggle:hover {
+  background: #087748;
+}
+
+.aaradhya-mobile-toggle:active {
+  transform: scale(0.94);
+}
+
+/* ==========================================
+   MOBILE MENU
+========================================== */
+
+.aaradhya-mobile-menu {
+  display: none;
+
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 16px;
+  right: 16px;
+
+  background: #ffffff;
+  border: 1px solid rgba(6, 72, 46, 0.09);
+  border-radius: 15px;
+
+  box-shadow: 0 18px 45px rgba(6, 45, 29, 0.15);
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-12px);
+
+  overflow: hidden;
+
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease,
+    transform 0.3s ease;
+}
+
+.aaradhya-mobile-menu.menu-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.aaradhya-mobile-menu-inner {
+  padding: 25px 22px 19px;
+}
+
+/* Menu Header */
+
+.aaradhya-mobile-menu-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  margin-bottom: 14px;
+
+  color: #a88a4d;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+.aaradhya-menu-line {
+  flex: 1;
+  height: 1px;
+  background: #e7ede8;
+}
+
+/* Mobile Links */
+
+.aaradhya-mobile-links {
+  display: flex;
+  flex-direction: column;
+}
+
+.aaradhya-mobile-link {
+  min-height: 56px;
+  padding: 10px 5px;
+
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  color: #354052;
+  border-bottom: 1px solid #edf0ed;
+
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 650;
+
+  transition:
+    color 0.3s ease,
+    padding 0.3s ease;
+
+  opacity: 0;
+  animation: aaradhyaMobileReveal 0.4s ease forwards;
+  animation-delay: calc(var(--menu-index) * 0.06s);
+}
+
+.aaradhya-mobile-link-number {
+  color: #b59a60;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.aaradhya-mobile-link-text {
+  flex: 1;
+}
+
+.aaradhya-mobile-link svg {
+  color: #087344;
+  transition: transform 0.3s ease;
+}
+
+.aaradhya-mobile-link.active {
+  color: #08603a;
+}
+
+.aaradhya-mobile-link:hover {
+  color: #08603a;
+  padding-left: 12px;
+}
+
+.aaradhya-mobile-link:hover svg {
+  transform: translateX(4px);
+}
+
+/* Mobile Contact */
+
+.aaradhya-mobile-contact {
+  min-height: 53px;
+  margin-top: 20px;
+  padding: 0 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  color: #ffffff;
+  background: #075b37;
+  border-radius: 50px;
+
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+
+  transition: background 0.3s ease;
+}
+
+.aaradhya-mobile-contact:hover {
+  background: #087748;
+  color: #ffffff;
+}
+
+/* Mobile Footer */
+
+.aaradhya-mobile-footer {
+  margin-top: 17px;
+
+  text-align: center;
+  color: #849087;
+
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+/* ==========================================
+   MOTION EFFECTS
+========================================== */
+
+@keyframes aaradhyaLogoReveal {
+  from {
+    opacity: 0;
+    transform: translateX(-25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes aaradhyaNavReveal {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes aaradhyaContactReveal {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes aaradhyaMobileReveal {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ==========================================
+   LAPTOP RESPONSIVENESS
+========================================== */
+
+@media (max-width: 1350px) {
+  .aaradhya-navbar {
+    padding-left: 30px;
+    padding-right: 30px;
+    gap: 18px;
+  }
+
+  .aaradhya-navbar-logo {
+    width: 185px;
+  }
+
+  .aaradhya-navbar-links {
+    gap: 5px;
+  }
+
+  .aaradhya-nav-link {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+
+  .aaradhya-navbar-contact {
+    min-width: 225px;
+    min-height: 60px;
+    padding: 0 19px;
+    font-size: 15px;
+  }
+}
+
+/* ==========================================
+   TABLET NAVIGATION
+========================================== */
+
+@media (max-width: 1050px) {
+  .aaradhya-navbar {
+    min-height: 90px;
+    padding: 10px 25px;
+  }
+
+  .aaradhya-navbar-logo {
+    width: 185px;
+  }
+
+  .aaradhya-navbar-links,
+  .aaradhya-navbar-contact {
+    display: none;
+  }
+
+  .aaradhya-mobile-toggle {
+    display: flex;
+    width: 49px;
+    height: 49px;
+  }
+
+  .aaradhya-mobile-menu {
+    display: block;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 576px) {
+  .aaradhya-navbar {
+    min-height: 78px;
+    padding: 10px 18px;
+  }
+
+  .aaradhya-navbar-logo {
+    width: clamp(165px, 48vw, 205px);
+  }
+
+  .aaradhya-navbar-logo img {
+    max-height: 58px;
+  }
+
+  .aaradhya-mobile-toggle {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+  }
+
+  .aaradhya-mobile-menu {
+    left: 12px;
+    right: 12px;
+  }
+
+  .aaradhya-mobile-menu-inner {
+    padding: 21px 17px 17px;
+  }
+
+  .aaradhya-mobile-link {
+    min-height: 53px;
+    font-size: 13px;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 375px) {
+  .aaradhya-navbar {
+    min-height: 70px;
+    padding: 8px 13px;
+  }
+
+  .aaradhya-navbar-logo {
+    width: 155px;
+  }
+
+  .aaradhya-mobile-toggle {
+    width: 43px;
+    height: 43px;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+.aaradhya-nav-link:focus-visible,
+.aaradhya-mobile-link:focus-visible,
+.aaradhya-navbar-contact:focus-visible,
+.aaradhya-mobile-contact:focus-visible {
+  outline: 3px solid #c5a45d;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aaradhya-navbar *,
+  .aaradhya-navbar *::before,
+  .aaradhya-navbar *::after {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1;
+    transform: none;
+  }
+}

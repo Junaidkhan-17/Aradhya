@@ -1,0 +1,1410 @@
+
+/* ==========================================
+   AARADHYA BANKING - GOLD SAVINGS SCHEME
+========================================== */
+
+.gold-savings-section {
+  --gold-primary: #bd810b;
+  --gold-bright: #e5a510;
+  --gold-dark: #064326;
+  --gold-deep: #033d22;
+  --gold-cream: #fff5df;
+  --gold-text: #27271f;
+
+  width: 100%;
+  min-height: 700px;
+
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  align-items: center;
+
+  padding: 85px 0;
+
+  background-color: #f8edda;
+
+  /* Add your own background image here */
+  background-image: url("../../assets/goldschemebg.png");
+
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center center;
+
+  overflow: hidden;
+}
+
+/* ==========================================
+   BACKGROUND OVERLAY
+========================================== */
+
+.gold-savings-overlay {
+  position: absolute;
+  inset: 0;
+
+  z-index: -1;
+
+}
+
+/* ==========================================
+   MAIN CONTAINER
+========================================== */
+
+.gold-savings-container {
+  width: min(100% - 100px, 1500px);
+  margin: 0 auto;
+
+  position: relative;
+  z-index: 2;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(290px, 0.8fr);
+
+  align-items: center;
+  gap: 65px;
+}
+
+.gold-savings-section {
+  --gold-scheme-background: url("../../assets/gold-savings-bg.jpg");
+}
+
+/* ==========================================
+   LEFT CONTENT
+========================================== */
+
+.gold-savings-content {
+  min-width: 0;
+
+  opacity: 0;
+  transform: translate3d(-85px, 0, 0);
+  text-align: left;
+  transition:
+    opacity 1s ease,
+    transform 1.1s cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.gold-savings-visible .gold-savings-content {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* ==========================================
+   EYEBROW
+========================================== */
+
+
+/* ==========================================
+   ARADHYA JEWELLERS BRAND LOCKUP
+========================================== */
+
+.gold-brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 30px;
+  opacity: 0;
+  transform: translateY(15px);
+  transition:
+    opacity 0.8s ease 0.15s,
+    transform 0.9s cubic-bezier(0.2, 0.75, 0.25, 1) 0.15s;
+}
+
+.gold-savings-visible .gold-brand-lockup {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* LOGO */
+
+.gold-brand-logo {
+  width: 235px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gold-brand-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 100px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+/* VERTICAL DIVIDER */
+
+.gold-brand-divider {
+  display: block;
+  width: 2px;
+  height: 90px;
+  flex-shrink: 0;
+  margin-left: -60px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    #bd810b 15%,
+    #bd810b 85%,
+    transparent
+  );
+}
+
+/* BRAND TAGLINE */
+
+.gold-brand-tagline {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  color: #064326;
+  font-family: "Montserrat";
+  font-size: clamp(19px, 2vw, 26px);
+  font-weight: 800;
+  font-style: italic;
+  line-height: 1.12;
+  white-space: nowrap;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 991px) {
+  .gold-brand-lockup {
+    gap: 23px;
+    margin-bottom: 27px;
+  }
+
+  .gold-brand-logo {
+    width: 215px;
+  }
+
+  .gold-brand-logo img {
+    max-height: 90px;
+  }
+
+  .gold-brand-divider {
+    height: 62px;
+  }
+
+  .gold-brand-tagline {
+    font-size: 23px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 576px) {
+  .gold-brand-lockup {
+    gap: 13px;
+    margin-bottom: 25px;
+  }
+
+  .gold-brand-logo {
+    width: 145px;
+  }
+
+  .gold-brand-logo img {
+    max-height: 65px;
+  }
+
+  .gold-brand-divider {
+    width: 2px;
+    height: 49px;
+  }
+
+  .gold-brand-tagline {
+    font-size: 16px;
+    line-height: 1.15;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 375px) {
+  .gold-brand-lockup {
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  .gold-brand-logo {
+    width: 125px;
+  }
+
+  .gold-brand-logo img {
+    max-height: 56px;
+  }
+
+  .gold-brand-divider {
+    height: 43px;
+  }
+
+  .gold-brand-tagline {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 320px) {
+  .gold-brand-lockup {
+    gap: 8px;
+  }
+
+  .gold-brand-logo {
+    width: 110px;
+  }
+
+  .gold-brand-tagline {
+    font-size: 12px;
+  }
+
+  .gold-brand-divider {
+    height: 38px;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-brand-lockup {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+
+/* ==========================================
+   MAIN HEADING
+========================================== */
+
+.gold-savings-title {
+  margin: 0;
+
+  color: var(--gold-deep);
+
+  font-family: "Montserrat";
+
+  font-size: clamp(42px, 4.4vw, 68px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -2.1px;
+}
+
+.gold-savings-title span {
+  display: block;
+
+  color: #b87500;
+  font-family: "Montserrat";
+  font-size: clamp(40px, 4.2vw, 64px);
+}
+
+/* ==========================================
+   DECORATIVE DIVIDER
+========================================== */
+
+.gold-savings-divider {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  margin: 19px 200px;
+  padding-left: 3px;
+
+  color: var(--gold-primary);
+}
+
+.gold-savings-divider span {
+  width: 115px;
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--gold-primary)
+  );
+}
+
+.gold-savings-divider span:last-child {
+  background: linear-gradient(
+    90deg,
+    var(--gold-primary),
+    transparent
+  );
+}
+
+/* ==========================================
+   HIGHLIGHT
+========================================== */
+
+.gold-savings-highlight {
+  margin: 0 0 12px;
+
+  color: var(--gold-deep);
+
+  font-family: "Montserrat";
+
+  font-size: clamp(20px, 2vw, 29px);
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -1.1px;
+}
+
+/* ==========================================
+   DESCRIPTION
+========================================== */
+
+.gold-savings-description {
+  max-width: 650px;
+
+  margin: 0 0 23px;
+  font-family: "Barlow", sans-serif;
+  color: var(--gold-text);
+
+  font-size: 18px;
+  font-weight: 450;
+  line-height: 1.2;
+}
+
+.gold-savings-description strong {
+  color: #24251d;
+  font-weight: 800;
+  font-family: "Barlow", sans-serif;
+}
+
+/* ==========================================
+   FEATURE CARDS GRID
+========================================== */
+
+.gold-savings-features {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+  gap: 15px;
+
+  margin-top: 25px;
+}
+
+/* ==========================================
+   FEATURE CARD
+========================================== */
+
+.gold-feature-card {
+  width: 120px;
+  min-width: 200px;
+  min-height: 132px;
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 5px 2px;
+
+  text-align: center;
+
+  background: rgba(255, 239, 204, 0.93);
+
+  border: 1px solid rgba(199, 147, 45, 0.55);
+  border-radius: 19px;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  opacity: 0;
+
+  transition:
+    opacity 0.8s ease,
+    transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
+}
+
+.gold-savings-visible .gold-feature-card {
+  opacity: 1;
+
+  transition-delay: calc(var(--feature-index) * 0.22s);
+}
+
+.gold-savings-visible .gold-feature-card:hover {
+  transition-delay: 0s;
+  transform: translateY(-8px);
+}
+
+/* ==========================================
+   FEATURE ICON
+========================================== */
+
+.gold-feature-icon {
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 8px;
+
+  color: var(--gold-dark);
+
+  transition:
+    color 0.35s ease,
+    transform 0.4s ease;
+}
+
+.gold-feature-card:hover .gold-feature-icon {
+  color: var(--gold-primary);
+  transform: translateY(-4px) scale(1.08);
+}
+
+/* ==========================================
+   FEATURE TEXT
+========================================== */
+
+.gold-feature-card h4 {
+  margin: 0 0 4px;
+  font-family: "Barlow", sans-serif;
+  color: var(--gold-deep);
+
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.gold-feature-card p {
+  margin: 0;
+  font-family: "Barlow", sans-serif;
+  color: var(--gold-deep);
+
+  font-size: clamp(14px, 1.2vw, 19px);
+  font-weight: 850;
+  line-height: 1.3;
+}
+
+/* ==========================================
+   LEFT HOVER BORDER
+========================================== */
+
+.gold-feature-border-left {
+  width: 3px;
+  height: 100%;
+
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  z-index: 3;
+
+  background: linear-gradient(
+    180deg,
+    #f2c45c,
+    #b77b08,
+    #805000
+  );
+
+  transform: scaleY(0);
+  transform-origin: top;
+
+  transition: transform 0.45s ease;
+}
+
+.gold-feature-card:hover .gold-feature-border-left {
+  transform: scaleY(1);
+}
+
+/* ==========================================
+   BOTTOM HOVER BORDER
+========================================== */
+
+.gold-feature-border-bottom {
+  width: 100%;
+  height: 3px;
+
+  position: absolute;
+  left: 0;
+  bottom: 0;
+
+  z-index: 3;
+
+  background: linear-gradient(
+    90deg,
+    #9b6300,
+    #edb42c,
+    #ffe3a0
+  );
+
+  transform: scaleX(0);
+  transform-origin: left;
+
+  transition: transform 0.55s ease;
+}
+
+.gold-feature-card:hover .gold-feature-border-bottom {
+  transform: scaleX(1);
+}
+
+/* ==========================================
+   CARD HOVER SHADOW
+========================================== */
+
+.gold-feature-card:hover {
+  border-color: var(--gold-primary);
+
+  box-shadow:
+    0 14px 30px rgba(137, 88, 0, 0.14),
+    0 4px 10px rgba(137, 88, 0, 0.07);
+}
+
+/* ==========================================
+   IMPORTANT NOTICE
+========================================== */
+
+.gold-savings-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+
+  margin-top: 25px;
+  padding: 17px 19px;
+
+  background: rgba(255, 250, 230, 0.96);
+
+  border: 1px solid #d9b75e;
+  border-left: 4px solid #b9810d;
+
+  border-radius: 9px;
+
+  box-shadow: 0 8px 20px rgba(89, 61, 9, 0.07);
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.gold-savings-notice:hover {
+  transform: translateY(-3px);
+
+  box-shadow: 0 12px 25px rgba(89, 61, 9, 0.12);
+}
+
+.gold-notice-icon {
+  width: 30px;
+  height: 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  color: #ad7b0a;
+}
+
+.gold-notice-content p {
+  margin: 0;
+
+  color: #555044;
+
+  font-size: 14px;
+  font-weight: 450;
+  line-height: 1.65;
+}
+
+.gold-notice-content strong {
+  color: var(--gold-dark);
+  font-weight: 850;
+}
+
+/* ==========================================
+   RIGHT CTA SIDE
+========================================== */
+
+.gold-savings-side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+
+  opacity: 0;
+  transform: translate3d(75px, 0, 0);
+
+  transition:
+    opacity 1s ease,
+    transform 1.1s cubic-bezier(0.2, 0.75, 0.25, 1);
+
+  transition-delay: 0.5s;
+}
+
+.gold-savings-visible .gold-savings-side {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* ==========================================
+   CTA CARD
+========================================== */
+
+.gold-savings-cta-card {
+  width: 60%;
+  max-width: 370px;
+
+  position: relative;
+  margin-top: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 38px 29px 28px;
+
+  text-align: center;
+
+  background: rgba(255, 247, 226, 0.97);
+
+  border: 2px solid #d5ae54;
+  border-radius: 29px;
+
+  box-shadow:
+    0 20px 55px rgba(65, 42, 4, 0.13),
+    0 5px 15px rgba(65, 42, 4, 0.06);
+
+  overflow: hidden;
+
+  transition:
+    transform 0.45s ease,
+    box-shadow 0.45s ease,
+    border-color 0.45s ease;
+}
+
+.gold-savings-cta-card:hover {
+  transform: translateY(-7px);
+
+  border-color: #bd870c;
+
+  box-shadow:
+    0 27px 60px rgba(65, 42, 4, 0.18),
+    0 8px 20px rgba(65, 42, 4, 0.08);
+}
+
+/* ==========================================
+   CTA DECORATION
+========================================== */
+
+.gold-cta-decoration {
+  width: 51px;
+  height: 51px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 17px;
+
+  color: #b7800d;
+  background: #f6e5bd;
+
+  border-radius: 50%;
+
+  transition:
+    transform 0.4s ease,
+    background 0.4s ease,
+    color 0.4s ease;
+}
+
+.gold-savings-cta-card:hover .gold-cta-decoration {
+  color: #ffffff;
+  background: var(--gold-primary);
+
+  transform: rotate(12deg);
+}
+
+/* ==========================================
+   CTA TEXT
+========================================== */
+
+.gold-cta-eyebrow {
+  margin-bottom: 13px;
+
+  color: #8d650e;
+
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.7px;
+  text-transform: uppercase;
+}
+
+.gold-savings-cta-card h3 {
+  margin: 0;
+
+  color: var(--gold-dark);
+
+  font-family: "Montserrat";
+
+  font-size: clamp(31px, 3vw, 22px);
+  font-weight: 800;
+  font-style: italic;
+  line-height: 1.15;
+  letter-spacing: -0.7px;
+}
+
+.gold-savings-cta-card h3 span {
+  display: block;
+  font-family: "Montserrat";
+}
+
+/* CTA DIVIDER */
+
+.gold-cta-divider {
+  justify-content: center;
+  gap: 8px;
+
+  margin: 17px 0;
+}
+
+.gold-cta-divider span {
+  width: 45px;
+}
+
+/* CTA Description */
+
+.gold-savings-cta-card > p {
+  max-width: 280px;
+  font-family: "Barlow", sans-serif;
+  margin: 0 auto 23px;
+
+  color: #514c3d;
+
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.65;
+}
+
+/* ==========================================
+   CTA BUTTON
+========================================== */
+
+.gold-savings-cta-button {
+  width: 80%;
+  min-height: 13px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 13px 17px;
+
+  color: #201600;
+  background: linear-gradient(
+    135deg,
+    #f7c348,
+    #e5a000
+  );
+
+  border: 1px solid rgba(178, 119, 0, 0.25);
+  border-radius: 50px;
+
+  font-size: 17px;
+  font-weight: 700;
+
+  text-decoration: none;
+  font-family: "Barlow", sans-serif;
+  box-shadow: 0 7px 18px rgba(186, 128, 0, 0.17);
+
+  transition:
+    background 0.35s ease,
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    gap 0.35s ease;
+}
+
+.gold-savings-cta-button:hover {
+  color: #ffffff;
+
+  background: linear-gradient(
+    135deg,
+    #b87a00,
+    #8e5900
+  );
+
+  transform: translateY(-3px);
+
+  gap: 15px;
+
+  box-shadow: 0 11px 25px rgba(150, 99, 0, 0.23);
+}
+
+.gold-savings-cta-button svg {
+  flex-shrink: 0;
+
+  transition: transform 0.35s ease;
+}
+
+.gold-savings-cta-button:hover svg {
+  transform: translateX(4px);
+}
+
+.gold-savings-cta-button:focus-visible {
+  outline: 3px solid var(--gold-dark);
+  outline-offset: 4px;
+}
+
+/* ==========================================
+   CTA FOOTER
+========================================== */
+
+.gold-cta-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  margin-top: 22px;
+
+  color: #9a711d;
+
+  font-family: Georgia, "Times New Roman", serif;
+
+  font-size: 11px;
+  font-weight: 750;
+  font-style: italic;
+}
+
+.gold-cta-bottom svg {
+  color: #c18a18;
+}
+
+/* ==========================================
+   BACKGROUND DECORATIONS
+========================================== */
+
+.gold-background-decoration {
+  position: absolute;
+  z-index: 0;
+
+  pointer-events: none;
+  border-radius: 50%;
+}
+
+.gold-decoration-one {
+  width: 280px;
+  height: 280px;
+
+  top: -190px;
+  left: -160px;
+
+  border: 40px solid rgba(199, 145, 37, 0.13);
+}
+
+.gold-decoration-two {
+  width: 250px;
+  height: 250px;
+
+  right: -170px;
+  bottom: -170px;
+
+  border: 35px solid rgba(199, 145, 37, 0.14);
+}
+
+/* ==========================================
+   LARGE LAPTOP
+========================================== */
+
+@media (max-width: 1200px) {
+  .gold-savings-section {
+    padding: 75px 0;
+  }
+
+  .gold-savings-container {
+    width: calc(100% - 70px);
+
+    grid-template-columns: minmax(0, 1.5fr) minmax(270px, 0.8fr);
+    gap: 35px;
+  }
+
+  .gold-savings-title {
+    font-size: 52px;
+  }
+
+  .gold-savings-title span {
+    font-size: 48px;
+  }
+
+  .gold-savings-features {
+    gap: 9px;
+  }
+
+  .gold-feature-card {
+    min-height: 132px;
+    padding: 12px 6px;
+  }
+
+  .gold-feature-card h4 {
+    font-size: 12px;
+  }
+
+  .gold-feature-card p {
+    font-size: 14px;
+  }
+
+  .gold-savings-cta-card {
+    padding: 32px 22px 25px;
+  }
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 991px) {
+  .gold-savings-section {
+    min-height: auto;
+    padding: 75px 0;
+  }
+
+  .gold-savings-overlay {
+    background: rgba(255, 245, 222, 0.89);
+  }
+
+  .gold-savings-container {
+    width: calc(100% - 60px);
+
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .gold-savings-content {
+    max-width: 760px;
+  }
+
+  .gold-savings-title {
+    font-size: clamp(43px, 6vw, 58px);
+  }
+
+  .gold-savings-title span {
+    font-size: clamp(39px, 5.5vw, 53px);
+  }
+
+  .gold-savings-description {
+    font-size: 15px;
+  }
+
+  .gold-savings-features {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .gold-feature-card {
+    min-height: 135px;
+  }
+
+  .gold-feature-card h4 {
+    font-size: 13px;
+  }
+
+  .gold-feature-card p {
+    font-size: 15px;
+  }
+
+  .gold-savings-side {
+    justify-content: center;
+  }
+
+  .gold-savings-cta-card {
+    max-width: 440px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 576px) {
+  .gold-savings-section {
+    min-height: auto;
+    padding: 55px 0 60px;
+
+    background-position: center center;
+  }
+
+  .gold-savings-overlay {
+    background: rgba(255, 246, 227, 0.94);
+  }
+
+  .gold-savings-container {
+    width: calc(100% - 36px);
+    gap: 35px;
+  }
+
+  /* Content */
+
+  .gold-savings-eyebrow {
+    gap: 8px;
+    margin-bottom: 17px;
+
+    font-size: 10px;
+    letter-spacing: 1.2px;
+  }
+
+  .gold-savings-eyebrow svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .gold-eyebrow-line {
+    width: 27px;
+  }
+
+  /* Heading */
+
+  .gold-savings-title {
+    font-size: clamp(35px, 9vw, 44px);
+    line-height: 1.12;
+    letter-spacing: -0.8px;
+  }
+
+  .gold-savings-title span {
+    margin-top: 4px;
+
+    font-size: clamp(32px, 8.3vw, 41px);
+    line-height: 1.13;
+  }
+
+  .gold-savings-divider {
+    margin: 16px 0;
+    gap: 8px;
+  }
+
+  .gold-savings-divider span {
+    width: 65px;
+  }
+
+  .gold-savings-divider svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  /* Highlight */
+
+  .gold-savings-highlight {
+    margin-bottom: 10px;
+
+    font-size: 20px;
+    line-height: 1.4;
+  }
+
+  .gold-savings-description {
+    margin-bottom: 18px;
+
+    font-size: 13px;
+    line-height: 1.75;
+  }
+
+  /* Feature Grid */
+
+  .gold-savings-features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+
+    margin-top: 19px;
+  }
+
+  .gold-feature-card {
+    min-height: 132px;
+
+    padding: 13px 9px;
+
+    border-radius: 15px;
+  }
+
+  .gold-feature-icon {
+    width: 40px;
+    height: 40px;
+
+    margin-bottom: 7px;
+  }
+
+  .gold-feature-icon svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .gold-feature-card h4 {
+    margin-bottom: 5px;
+
+    font-size: 12px;
+  }
+
+  .gold-feature-card p {
+    font-size: 15px;
+  }
+
+  /* Notice */
+
+  .gold-savings-notice {
+    gap: 10px;
+
+    margin-top: 19px;
+    padding: 13px 12px;
+
+    border-radius: 8px;
+  }
+
+  .gold-notice-icon {
+    width: 25px;
+    height: 25px;
+  }
+
+  .gold-notice-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .gold-notice-content p {
+    font-size: 11px;
+    line-height: 1.7;
+  }
+
+  /* CTA */
+
+  .gold-savings-side {
+    width: 100%;
+  }
+
+  .gold-savings-cta-card {
+    max-width: 400px;
+
+    padding: 28px 22px 23px;
+
+    border-radius: 22px;
+  }
+
+  .gold-cta-decoration {
+    width: 45px;
+    height: 45px;
+
+    margin-bottom: 13px;
+  }
+
+  .gold-cta-eyebrow {
+    margin-bottom: 10px;
+
+    font-size: 9px;
+  }
+
+  .gold-savings-cta-card h3 {
+    font-size: 34px;
+  }
+
+  .gold-cta-divider {
+    margin: 14px 0;
+  }
+
+  .gold-savings-cta-card > p {
+    max-width: 290px;
+
+    margin-bottom: 19px;
+
+    font-size: 13px;
+  }
+
+  .gold-savings-cta-button {
+    min-height: 49px;
+
+    font-size: 13px;
+  }
+
+  .gold-cta-bottom {
+    margin-top: 17px;
+    font-size: 10px;
+  }
+
+  /* Background Decorations */
+
+  .gold-decoration-one {
+    width: 150px;
+    height: 150px;
+
+    top: -100px;
+    left: -100px;
+
+    border-width: 22px;
+  }
+
+  .gold-decoration-two {
+    width: 140px;
+    height: 140px;
+
+    right: -100px;
+    bottom: -100px;
+
+    border-width: 22px;
+  }
+
+  /* Smaller Animation Movement */
+
+  .gold-savings-content {
+    transform: translate3d(-35px, 0, 0);
+  }
+
+  .gold-savings-side {
+    transform: translate3d(35px, 0, 0);
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 375px) {
+  .gold-savings-section {
+    padding: 48px 0 50px;
+  }
+
+  .gold-savings-container {
+    width: calc(100% - 28px);
+    gap: 28px;
+  }
+
+  .gold-savings-title {
+    font-size: 34px;
+  }
+
+  .gold-savings-title span {
+    font-size: 31px;
+  }
+
+  .gold-savings-highlight {
+    font-size: 18px;
+  }
+
+  .gold-savings-description {
+    font-size: 12px;
+  }
+
+  .gold-savings-features {
+    gap: 9px;
+  }
+
+  .gold-feature-card {
+    min-height: 120px;
+    padding: 11px 6px;
+  }
+
+  .gold-feature-card h4 {
+    font-size: 11px;
+  }
+
+  .gold-feature-card p {
+    font-size: 13px;
+  }
+
+  .gold-savings-notice {
+    padding: 11px 9px;
+  }
+
+  .gold-notice-content p {
+    font-size: 10px;
+  }
+
+  .gold-savings-cta-card {
+    padding: 24px 17px 21px;
+  }
+
+  .gold-savings-cta-card h3 {
+    font-size: 31px;
+  }
+
+  .gold-savings-cta-card > p {
+    font-size: 12px;
+  }
+
+  .gold-savings-cta-button {
+    font-size: 12px;
+  }
+}
+
+/* ==========================================
+   VERY SMALL MOBILE
+========================================== */
+
+@media (max-width: 320px) {
+  .gold-savings-container {
+    width: calc(100% - 24px);
+  }
+
+  .gold-savings-title {
+    font-size: 30px;
+  }
+
+  .gold-savings-title span {
+    font-size: 28px;
+  }
+
+  .gold-savings-eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.8px;
+  }
+
+  .gold-feature-card {
+    min-height: 115px;
+  }
+
+  .gold-feature-card p {
+    font-size: 12px;
+  }
+}
+
+/* ==========================================
+   TOUCH FEEDBACK
+========================================== */
+
+@media (hover: none) {
+  .gold-feature-card:active {
+    transform: scale(0.97);
+    border-color: var(--gold-primary);
+  }
+
+  .gold-feature-card:active .gold-feature-border-left {
+    transform: scaleY(1);
+  }
+
+  .gold-feature-card:active .gold-feature-border-bottom {
+    transform: scaleX(1);
+  }
+
+  .gold-savings-cta-button:active {
+    transform: scale(0.97);
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-savings-section *,
+  .gold-savings-section *::before,
+  .gold-savings-section *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .gold-savings-section .gold-savings-content,
+  .gold-savings-section .gold-savings-side,
+  .gold-savings-section .gold-feature-card {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

@@ -1,0 +1,532 @@
+
+/* =========================================
+   APPLY FOR SERVICE MODAL
+========================================= */
+
+.apply-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(5, 28, 17, 0.55);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  animation: applyOverlayEnter 0.4s ease both;
+}
+
+.apply-modal-overlay.apply-modal-exiting {
+  animation: applyOverlayExit 0.3s ease both;
+}
+
+.apply-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 530px;
+  max-height: min(90vh, 760px);
+  overflow-y: auto;
+  padding: 42px 44px 38px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 105, 55, 0.08);
+  border-radius: 25px;
+  box-shadow: 0 25px 90px rgba(0, 0, 0, 0.18);
+  scrollbar-width: thin;
+  scrollbar-color: #c8e8d5 transparent;
+  animation: applyCardEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.apply-modal-exiting .apply-modal-card {
+  animation: applyCardExit 0.25s ease both;
+}
+
+/* =========================================
+   CLOSE BUTTON
+========================================= */
+
+.apply-modal-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  color: #075b32;
+  background: #eaf7ef;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition:
+    color 0.3s ease,
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.apply-modal-close:hover {
+  color: #ffffff;
+  background: #078a48;
+  transform: rotate(90deg);
+}
+
+.apply-modal-close:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.apply-modal-header {
+  margin-bottom: 27px;
+  animation: applyContentReveal 0.65s ease both;
+  animation-delay: var(--reveal-delay, 0s);
+}
+
+.apply-modal-eyebrow {
+  display: inline-block;
+  margin-bottom: 9px;
+  color: #078b49;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.apply-modal-header h2 {
+  margin: 0 45px 8px 0;
+  color: #1c3025;
+  font-size: clamp(25px, 4vw, 32px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.8px;
+}
+
+.apply-modal-header p {
+  margin: 0;
+  color: #78847d;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* =========================================
+   FORM
+========================================= */
+
+.apply-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+
+.apply-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  animation: applyContentReveal 0.65s ease both;
+  animation-delay: var(--reveal-delay, 0s);
+}
+
+.apply-form-group label {
+  color: #26382e;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.apply-form-group label span {
+  color: #07974e;
+}
+
+.apply-form-group input {
+  width: 100%;
+  min-width: 0;
+  height: 53px;
+  padding: 0 17px;
+  color: #26382e;
+  background: #ffffff;
+  border: 1px solid #e2e9ed;
+  border-radius: 13px;
+  outline: none;
+  font-family: inherit;
+  font-size: 14px;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
+}
+
+.apply-form-group input::placeholder {
+  color: #a2aaa5;
+  opacity: 1;
+}
+
+.apply-form-group input:hover {
+  border-color: #a6d9ba;
+}
+
+.apply-form-group input:focus {
+  background: #ffffff;
+  border-color: #0c9951;
+  box-shadow: 0 0 0 4px rgba(12, 153, 81, 0.09);
+}
+
+.apply-form-group input[aria-invalid="true"] {
+  border-color: #dc5555;
+  box-shadow: 0 0 0 3px rgba(220, 85, 85, 0.07);
+}
+
+/* SELECTED SERVICE */
+
+.apply-form-group input.apply-selected-service {
+  color: #52645a;
+  background: #f0f4f6;
+  border-color: #e7edf0;
+  cursor: default;
+}
+
+.apply-form-group input.apply-selected-service:focus {
+  box-shadow: none;
+}
+
+/* =========================================
+   VALIDATION
+========================================= */
+
+.apply-field-error {
+  color: #d74747;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  animation: applyErrorReveal 0.25s ease both;
+}
+
+.apply-submission-error {
+  padding: 12px 14px;
+  color: #a52d2d;
+  background: #fff0f0;
+  border: 1px solid #ffdada;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   SUBMIT BUTTON
+========================================= */
+
+.apply-form-submit-wrapper {
+  margin-top: 8px;
+  animation: applyContentReveal 0.65s ease both;
+  animation-delay: var(--reveal-delay, 0s);
+}
+
+.apply-submit-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 56px;
+  padding: 13px 20px;
+  color: #ffffff;
+  background: linear-gradient(110deg, #079c4b, #0cb34d);
+  border: 1px solid transparent;
+  border-radius: 13px;
+  box-shadow: 0 8px 20px rgba(7, 156, 75, 0.15);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 750;
+  cursor: pointer;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
+}
+
+.apply-submit-button:hover:not(:disabled) {
+  background: linear-gradient(110deg, #057a3c, #079a42);
+  box-shadow: 0 12px 25px rgba(7, 156, 75, 0.25);
+  transform: translateY(-3px);
+}
+
+.apply-submit-button:hover:not(:disabled) svg {
+  transform: translateX(4px);
+}
+
+.apply-submit-button svg {
+  transition: transform 0.3s ease;
+}
+
+.apply-submit-button:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.apply-submit-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.apply-form-note {
+  margin: 11px 0 0;
+  color: #89938d;
+  font-size: 11px;
+  line-height: 1.55;
+  text-align: center;
+}
+
+/* =========================================
+   SUCCESS STATE
+========================================= */
+
+.apply-success-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 0 15px;
+  text-align: center;
+  animation: applyContentReveal 0.55s ease both;
+}
+
+.apply-success-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 90px;
+  height: 90px;
+  margin-bottom: 22px;
+  color: #078c49;
+  background: #e8f8ee;
+  border-radius: 50%;
+}
+
+.apply-success-state h2 {
+  margin: 0 0 12px;
+  color: #153d27;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.apply-success-state p {
+  margin: 0 0 27px;
+  color: #718078;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.apply-success-state .apply-submit-button {
+  max-width: 220px;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes applyOverlayEnter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes applyOverlayExit {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes applyCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes applyCardExit {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+}
+
+@keyframes applyContentReveal {
+  from {
+    opacity: 0;
+    transform: translateY(17px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes applyErrorReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+  .apply-modal-card {
+    max-width: 490px;
+    padding: 36px 32px 32px;
+  }
+
+  .apply-modal-header h2 {
+    font-size: 28px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 576px) {
+  .apply-modal-overlay {
+    padding: 14px;
+    align-items: center;
+  }
+
+  .apply-modal-card {
+    max-width: 100%;
+    max-height: 90dvh;
+    padding: 33px 23px 27px;
+    border-radius: 21px;
+  }
+
+  .apply-modal-close {
+    top: 15px;
+    right: 15px;
+    width: 39px;
+    height: 39px;
+  }
+
+  .apply-modal-header {
+    margin-bottom: 24px;
+    padding-right: 5px;
+  }
+
+  .apply-modal-header h2 {
+    font-size: clamp(24px, 7vw, 29px);
+    margin-right: 35px;
+  }
+
+  .apply-modal-header p {
+    max-width: 280px;
+    font-size: 13px;
+  }
+
+  .apply-modal-form {
+    gap: 17px;
+  }
+
+  .apply-form-group {
+    gap: 7px;
+  }
+
+  .apply-form-group label {
+    font-size: 12px;
+  }
+
+  .apply-form-group input {
+    height: 51px;
+    padding: 0 14px;
+    font-size: 13px;
+    border-radius: 11px;
+  }
+
+  .apply-submit-button {
+    min-height: 53px;
+    font-size: 14px;
+    border-radius: 11px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 375px) {
+  .apply-modal-overlay {
+    padding: 10px;
+  }
+
+  .apply-modal-card {
+    padding: 30px 18px 23px;
+    border-radius: 18px;
+  }
+
+  .apply-modal-header h2 {
+    font-size: 24px;
+  }
+
+  .apply-modal-header p {
+    font-size: 12px;
+  }
+
+  .apply-form-group input {
+    height: 49px;
+    font-size: 12px;
+  }
+
+  .apply-modal-form {
+    gap: 15px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .apply-modal-overlay,
+  .apply-modal-card,
+  .apply-modal-header,
+  .apply-form-group,
+  .apply-form-submit-wrapper,
+  .apply-success-state,
+  .apply-field-error {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+  }
+
+  .apply-modal-close,
+  .apply-submit-button {
+    transition-duration: 0.01ms !important;
+  }
+}

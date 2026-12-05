@@ -1,0 +1,487 @@
+
+/* ================================
+   TRENDING SECTION
+================================ */
+
+.aradhya-trending {
+  width: 100%;
+  padding: 65px 35px 70px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.aradhya-trending__container {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* ================================
+   HEADING
+================================ */
+
+.aradhya-trending__heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 35px;
+
+  margin-bottom: 55px;
+}
+
+.aradhya-trending__heading h2 {
+  font-family: "Barlow", sans-serif;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.2;
+
+  color: #49236f;
+
+  margin: 0;
+  white-space: nowrap;
+}
+
+.aradhya-trending__line {
+  width: 100px;
+  height: 1.5px;
+
+  background: #e6a323;
+}
+
+/* ================================
+   SLIDER
+================================ */
+
+.aradhya-trending__slider {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ================================
+   SLIDER TRACK
+================================ */
+
+.aradhya-trending__track {
+  display: flex;
+  width: max-content;
+
+  animation: aradhya-trending-scroll 55s linear infinite;
+
+  will-change: transform;
+}
+
+/* Pause slider when hovered */
+
+.aradhya-trending__slider:hover
+.aradhya-trending__track {
+  animation-play-state: paused;
+}
+
+/* ================================
+   SLIDER GROUP
+================================ */
+
+.aradhya-trending__group {
+  display: flex;
+  align-items: stretch;
+
+  gap: 22px;
+
+  padding-right: 22px;
+}
+
+/* ================================
+   CARD
+================================ */
+
+.aradhya-trending__card {
+  flex: 0 0 calc((100vw - 110px) / 5);
+
+  width: calc((100vw - 110px) / 5);
+  max-width: 300px;
+  min-width: 0;
+
+  border-radius: 14px;
+  overflow: hidden;
+
+  cursor: pointer;
+
+  background: #fff3e8;
+
+  box-shadow: 0 4px 15px rgba(73, 35, 111, 0.06);
+
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+/* CARD HOVER */
+
+.aradhya-trending__card:hover {
+  transform: translateY(-10px);
+
+  box-shadow:
+    0 15px 30px rgba(73, 35, 111, 0.13);
+}
+
+/* ================================
+   VIDEO WRAPPER
+================================ */
+
+.aradhya-trending__video-wrapper {
+  position: relative;
+
+  width: 100%;
+  aspect-ratio: 3 / 4;
+
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.aradhya-trending__video {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  background: #fff3e8;
+
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* VIDEO ZOOM */
+
+.aradhya-trending__card:hover
+.aradhya-trending__video {
+  transform: scale(1.05);
+}
+
+/* ================================
+   VIDEO OVERLAY
+================================ */
+
+.aradhya-trending__overlay {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(73, 35, 111, 0.08);
+
+  opacity: 0;
+
+  transition: opacity 0.35s ease;
+
+  pointer-events: none;
+}
+
+.aradhya-trending__card:hover
+.aradhya-trending__overlay {
+  opacity: 1;
+}
+
+/* ================================
+   PLAY ICON
+================================ */
+
+.aradhya-trending__play-icon {
+  width: 58px;
+  height: 58px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #49236f;
+
+  background: rgba(255, 255, 255, 0.92);
+
+  border-radius: 50%;
+
+  transform: scale(0.8);
+
+  transition: transform 0.4s ease;
+}
+
+.aradhya-trending__card:hover
+.aradhya-trending__play-icon {
+  transform: scale(1);
+}
+
+/* ================================
+   INFINITE SLIDER ANIMATION
+================================ */
+
+@keyframes aradhya-trending-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ================================
+   VIDEO MODAL
+================================ */
+
+.aradhya-trending__modal {
+  position: fixed;
+  inset: 0;
+
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 25px;
+
+  background: rgba(15, 8, 20, 0.88);
+
+  backdrop-filter: blur(8px);
+}
+
+/* ================================
+   MODAL CONTENT
+================================ */
+
+.aradhya-trending__modal-content {
+  position: relative;
+
+  width: 100%;
+  max-width: 750px;
+
+  max-height: 90vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ================================
+   MODAL VIDEO
+================================ */
+
+.aradhya-trending__modal-video {
+  display: block;
+
+  width: 100%;
+  max-width: 750px;
+
+  max-height: 85vh;
+
+  object-fit: contain;
+
+  border-radius: 12px;
+
+  background: #000000;
+}
+
+/* ================================
+   CLOSE BUTTON
+================================ */
+
+.aradhya-trending__modal-close {
+  position: absolute;
+
+  top: -18px;
+  right: -18px;
+
+  z-index: 10;
+
+  width: 45px;
+  height: 45px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  outline: none;
+
+  border-radius: 50%;
+
+  background: #ffbf26;
+  color: #49236f;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease;
+}
+
+.aradhya-trending__modal-close:hover {
+  transform: rotate(90deg);
+  background: #ffffff;
+}
+
+/* ================================
+   LAPTOP
+================================ */
+
+@media (max-width: 1200px) {
+  .aradhya-trending__card {
+    flex: 0 0 280px;
+    width: 280px;
+  }
+
+  .aradhya-trending__group {
+    gap: 22px;
+    padding-right: 22px;
+  }
+}
+
+/* ================================
+   TABLET
+================================ */
+
+@media (max-width: 768px) {
+  .aradhya-trending {
+    padding: 55px 25px 60px;
+  }
+
+  .aradhya-trending__heading {
+    gap: 22px;
+    margin-bottom: 40px;
+  }
+
+  .aradhya-trending__heading h2 {
+    font-size: 28px;
+  }
+
+  .aradhya-trending__line {
+    width: 65px;
+  }
+
+  .aradhya-trending__card {
+    flex: 0 0 240px;
+    width: 240px;
+  }
+
+  .aradhya-trending__group {
+    gap: 18px;
+    padding-right: 18px;
+  }
+
+  .aradhya-trending__track {
+    animation-duration: 45s;
+  }
+}
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 576px) {
+  .aradhya-trending {
+    padding: 45px 16px 50px;
+  }
+
+  .aradhya-trending__heading {
+    gap: 15px;
+    margin-bottom: 30px;
+  }
+
+  .aradhya-trending__heading h2 {
+    font-size: 24px;
+  }
+
+  .aradhya-trending__line {
+    width: 45px;
+  }
+
+  .aradhya-trending__card {
+    flex: 0 0 210px;
+    width: 210px;
+  }
+
+  .aradhya-trending__group {
+    gap: 14px;
+    padding-right: 14px;
+  }
+
+  .aradhya-trending__track {
+    animation-duration: 40s;
+  }
+
+  .aradhya-trending__play-icon {
+    width: 45px;
+    height: 45px;
+  }
+
+  .aradhya-trending__play-icon svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .aradhya-trending__modal {
+    padding: 15px;
+  }
+
+  .aradhya-trending__modal-close {
+    width: 38px;
+    height: 38px;
+
+    top: -12px;
+    right: -8px;
+  }
+}
+
+/* ================================
+   SMALL MOBILE
+================================ */
+
+@media (max-width: 380px) {
+  .aradhya-trending {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .aradhya-trending__card {
+    flex: 0 0 185px;
+    width: 185px;
+  }
+
+  .aradhya-trending__group {
+    gap: 12px;
+    padding-right: 12px;
+  }
+
+  .aradhya-trending__heading {
+    gap: 10px;
+  }
+
+  .aradhya-trending__heading h2 {
+    font-size: 22px;
+  }
+
+  .aradhya-trending__line {
+    width: 35px;
+  }
+}
+
+/* ================================
+   ACCESSIBILITY
+================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .aradhya-trending__track {
+    animation-play-state: paused;
+  }
+
+  .aradhya-trending__card,
+  .aradhya-trending__video,
+  .aradhya-trending__overlay,
+  .aradhya-trending__play-icon,
+  .aradhya-trending__modal-close {
+    transition: none;
+  }
+}

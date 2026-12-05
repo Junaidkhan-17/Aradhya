@@ -1,0 +1,887 @@
+
+/* ================================
+   EMI SECTION
+================================ */
+
+.aradhya-emi {
+  position: relative;
+  width: 100%;
+  padding: 50px 35px;
+  overflow: hidden;
+  background-image: url("../../../assets/emibg.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+}
+
+.aradhya-emi__container {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+
+  gap: 55px;
+}
+
+/* ================================
+   LEFT CONTENT
+================================ */
+
+.aradhya-emi__left {
+  width: 100%;
+  min-width: 0;
+  color: #ffffff;
+  margin-top: -50px;
+}
+
+.aradhya-emi__content {
+  max-width: 650px;
+  padding: 25px 10px;
+}
+
+.aradhya-emi__eyebrow {
+  display: inline-block;
+
+  font-family: "Barlow", sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+
+  color: #f5c542;
+  margin-bottom: 18px;
+}
+
+.aradhya-emi__content h2 {
+  font-family: "Barlow", sans-serif;
+  font-size: clamp(55px, 5.5vw, 95px);
+  font-weight: 500;
+  line-height: 0.98;
+
+  color: #ffffff;
+  margin: 0;
+}
+
+.aradhya-emi__content h2 span {
+  display: block;
+
+  font-weight: 600;
+  color: #f5c542;
+}
+
+.aradhya-emi__description {
+  max-width: 550px;
+
+  font-family: "Barlow", sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.4;
+
+  color: #ffffff;
+  margin: 25px 0 0;
+}
+
+/* ================================
+   DIVIDER
+================================ */
+
+.aradhya-emi__divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  max-width: 500px;
+  margin: 28px 0;
+}
+
+.aradhya-emi__divider span:not(.aradhya-emi__diamond) {
+  flex: 1;
+  height: 1px;
+
+  background: rgba(245, 197, 66, 0.5);
+}
+
+.aradhya-emi__diamond {
+  width: 10px;
+  height: 10px;
+
+  background: #f5c542;
+  transform: rotate(45deg);
+}
+
+/* ================================
+   BENEFITS
+================================ */
+
+.aradhya-emi__benefits {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+
+  max-width: 550px;
+}
+
+.aradhya-emi__benefit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  padding: 10px 15px;
+  position: relative;
+}
+
+.aradhya-emi__benefit:not(:last-child)::after {
+  content: "";
+
+  position: absolute;
+  top: 15px;
+  right: 0;
+
+  width: 1px;
+  height: 80%;
+
+  background: rgba(245, 197, 66, 0.45);
+}
+
+.aradhya-emi__benefit-icon {
+  width: 55px;
+  height: 55px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #f5c542;
+
+  border: 1px solid #f5c542;
+  border-radius: 50%;
+
+  margin-bottom: 12px;
+}
+
+.aradhya-emi__benefit h4 {
+  font-family: "Barlow", sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+
+  color: #ffffff;
+  margin: 0 0 3px;
+}
+
+.aradhya-emi__benefit p {
+  font-family: "Barlow", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+
+  color: #ffffff;
+  margin: 0;
+}
+
+/* ================================
+   RIGHT FORM
+================================ */
+
+.aradhya-emi__right {
+  width: 100%;
+  min-width: 0;
+}
+
+.aradhya-emi__form-card {
+  width: 100%;
+
+  padding: 30px 30px 25px;
+
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 28px;
+
+  box-shadow:
+    0 20px 60px rgba(42, 15, 66, 0.12),
+    0 5px 15px rgba(42, 15, 66, 0.06);
+
+  backdrop-filter: blur(8px);
+}
+
+/* ================================
+   FORM HEADER
+================================ */
+
+.aradhya-emi__form-heading {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.aradhya-emi__form-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+  height: 30px;
+  width: fit-content;
+  max-width: 100%;
+
+  margin: 0 auto 15px;
+  padding: 10px 20px;
+
+  background: linear-gradient(135deg, #49236f, #30104d);
+  border-radius: 50px;
+
+  color: #ffffff;
+}
+
+.aradhya-emi__form-title svg {
+  flex-shrink: 0;
+}
+
+.aradhya-emi__form-title h3 {
+  font-family: "Barlow", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+
+  color: #ffffff;
+  margin: 0;
+}
+
+.aradhya-emi__form-heading p {
+  font-family: "Barlow", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: #49236f;
+  margin: 0;
+}
+
+/* ================================
+   FORM
+================================ */
+
+.aradhya-emi__form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.aradhya-emi__fields-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.aradhya-emi__field {
+  width: 100%;
+  min-width: 0;
+}
+
+.aradhya-emi__field--full {
+  grid-column: 1 / -1;
+}
+
+.aradhya-emi__field label {
+  display: block;
+
+  font-family: "Barlow", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+
+  color: #30104d;
+  margin-bottom: 8px;
+}
+
+.aradhya-emi__required {
+  color: #c62828;
+  margin-left: 3px;
+}
+
+/* ================================
+   INPUTS
+================================ */
+
+.aradhya-emi__input-wrapper {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  width: 100%;
+  height: 40px;
+  min-height: 35px;
+
+  padding: 0 15px;
+
+  border: 1px solid #d5d0da;
+  border-radius: 10px;
+
+  background: #ffffff;
+
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
+}
+
+.aradhya-emi__input-wrapper svg {
+  flex-shrink: 0;
+  color: #49236f;
+}
+
+.aradhya-emi__input-wrapper:focus-within {
+  border-color: #49236f;
+
+  box-shadow:
+    0 0 0 3px rgba(73, 35, 111, 0.08);
+}
+
+.aradhya-emi__input-wrapper input,
+.aradhya-emi__input-wrapper select {
+  width: 100%;
+  min-width: 0;
+  height: 35px;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  font-family: "Barlow", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+
+  color: #333333;
+}
+
+.aradhya-emi__input-wrapper input::placeholder {
+  color: #85808d;
+}
+
+.aradhya-emi__input-wrapper select {
+  cursor: pointer;
+  appearance: auto;
+}
+
+/* ================================
+   UPLOAD SECTION
+================================ */
+
+.aradhya-emi__upload-section {
+  width: 100%;
+}
+
+.aradhya-emi__upload-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-bottom: 15px;
+}
+
+.aradhya-emi__upload-heading svg {
+  flex-shrink: 0;
+  color: #49236f;
+}
+
+.aradhya-emi__upload-heading h4 {
+  font-family: "Barlow", sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+
+  color: #49236f;
+  margin: 0;
+}
+
+.aradhya-emi__upload-line {
+  flex: 1;
+  height: 1px;
+
+  background: #f0b82f;
+}
+
+/* ================================
+   UPLOAD BOXES
+================================ */
+
+.aradhya-emi__upload-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 12px;
+}
+
+.aradhya-emi__upload-box {
+  min-width: 0;
+
+  min-height: 130px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 14px 8px;
+
+  border: 1px dashed #c8bfd4;
+  border-radius: 12px;
+
+  background: rgba(255, 255, 255, 0.7);
+
+  text-align: center;
+
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.aradhya-emi__upload-box:hover {
+  border-color: #49236f;
+  background: #fff8f0;
+  transform: translateY(-3px);
+}
+
+.aradhya-emi__upload-box > svg {
+  color: #49236f;
+  margin-bottom: 8px;
+}
+
+.aradhya-emi__upload-box h5 {
+  font-family: "Barlow", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+
+  color: #30104d;
+  margin: 0 0 3px;
+}
+
+.aradhya-emi__upload-box p {
+  font-family: "Barlow", sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+
+  color: #555555;
+  margin: 0 0 10px;
+}
+
+/* Hide original file input */
+
+.aradhya-emi__upload-box input[type="file"] {
+  display: none;
+}
+
+/* Upload button */
+
+.aradhya-emi__upload-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 8px 17px;
+
+  background: linear-gradient(135deg, #49236f, #30104d);
+  border-radius: 50px;
+
+  font-family: "Barlow", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+
+  color: #ffffff;
+  cursor: pointer;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.aradhya-emi__upload-button:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 5px 15px rgba(73, 35, 111, 0.2);
+}
+
+/* ================================
+   SUBMIT
+================================ */
+
+.aradhya-emi__submit-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.aradhya-emi__submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  width: 280px;
+  max-width: 100%;
+
+  padding: 16px 25px;
+
+  border: none;
+  border-radius: 50px;
+
+  background: linear-gradient(135deg, #49236f, #30104d);
+
+  font-family: "Barlow", sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+
+  color: #ffffff;
+  cursor: pointer;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.aradhya-emi__submit:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 12px 25px rgba(73, 35, 111, 0.25);
+}
+
+.aradhya-emi__submit svg {
+  flex-shrink: 0;
+}
+
+/* ================================
+   LAPTOP
+================================ */
+
+@media (max-width: 1200px) {
+  .aradhya-emi__container {
+    gap: 35px;
+  }
+
+  .aradhya-emi__content h2 {
+    font-size: clamp(55px, 6vw, 75px);
+  }
+
+  .aradhya-emi__description {
+    font-size: 20px;
+  }
+
+  .aradhya-emi__form-card {
+    padding: 25px 22px;
+  }
+
+  .aradhya-emi__upload-grid {
+    gap: 8px;
+  }
+}
+
+/* ================================
+   TABLET
+================================ */
+
+@media (max-width: 992px) {
+  .aradhya-emi {
+    padding: 55px 25px;
+  }
+
+  .aradhya-emi__container {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .aradhya-emi__left {
+    display: flex;
+    justify-content: center;
+  }
+
+  .aradhya-emi__content {
+    max-width: 650px;
+    width: 100%;
+  }
+
+  .aradhya-emi__content h2 {
+    font-size: 75px;
+  }
+
+  .aradhya-emi__description {
+    max-width: 600px;
+    font-size: 22px;
+  }
+
+  .aradhya-emi__benefits {
+    max-width: 600px;
+  }
+
+  .aradhya-emi__right {
+    max-width: 750px;
+    margin: 0 auto;
+  }
+}
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 576px) {
+  .aradhya-emi {
+    padding: 40px 16px;
+  }
+
+  .aradhya-emi__container {
+    gap: 30px;
+  }
+
+  .aradhya-emi__content {
+    padding: 10px 0;
+  }
+
+  .aradhya-emi__eyebrow {
+    font-size: 16px;
+  }
+
+  .aradhya-emi__content h2 {
+    font-size: 50px;
+  }
+
+  .aradhya-emi__description {
+    font-size: 18px;
+    margin-top: 20px;
+  }
+
+  .aradhya-emi__divider {
+    margin: 22px 0;
+  }
+
+  .aradhya-emi__benefit {
+    padding: 8px 5px;
+  }
+
+  .aradhya-emi__benefit-icon {
+    width: 45px;
+    height: 45px;
+  }
+
+  .aradhya-emi__benefit-icon svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .aradhya-emi__benefit h4 {
+    font-size: 15px;
+  }
+
+  .aradhya-emi__benefit p {
+    font-size: 13px;
+  }
+
+  /* Form */
+
+  .aradhya-emi__form-card {
+    padding: 22px 15px;
+    border-radius: 20px;
+  }
+
+  .aradhya-emi__form-heading {
+    margin-bottom: 22px;
+  }
+
+  .aradhya-emi__form-title {
+    padding: 12px 20px;
+    gap: 8px;
+  }
+
+  .aradhya-emi__form-title h3 {
+    font-size: 18px;
+  }
+
+  .aradhya-emi__form-title svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .aradhya-emi__form-heading p {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .aradhya-emi__fields-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .aradhya-emi__field--full {
+    grid-column: auto;
+  }
+
+  .aradhya-emi__field label {
+    font-size: 15px;
+  }
+
+  .aradhya-emi__input-wrapper {
+    min-height: 46px;
+    padding: 0 12px;
+  }
+
+  .aradhya-emi__input-wrapper input,
+  .aradhya-emi__input-wrapper select {
+    font-size: 14px;
+  }
+
+  /* Upload */
+
+  .aradhya-emi__upload-heading h4 {
+    font-size: 15px;
+  }
+
+  .aradhya-emi__upload-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .aradhya-emi__upload-box {
+    min-height: 140px;
+    padding: 15px;
+  }
+
+  .aradhya-emi__upload-box h5 {
+    font-size: 15px;
+  }
+
+  .aradhya-emi__upload-box p {
+    font-size: 13px;
+  }
+
+  .aradhya-emi__upload-button {
+    font-size: 13px;
+  }
+
+  /* Submit */
+
+  .aradhya-emi__submit {
+    width: 100%;
+    font-size: 15px;
+    padding: 15px 20px;
+  }
+}
+
+/* ================================
+   SMALL MOBILE
+================================ */
+
+@media (max-width: 380px) {
+  .aradhya-emi {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .aradhya-emi__content h2 {
+    font-size: 43px;
+  }
+
+  .aradhya-emi__description {
+    font-size: 16px;
+  }
+
+  .aradhya-emi__form-card {
+    padding: 20px 12px;
+  }
+
+  .aradhya-emi__form-title h3 {
+    font-size: 16px;
+  }
+}
+
+/* ================================
+   ACCESSIBILITY
+================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .aradhya-emi__upload-box,
+  .aradhya-emi__submit,
+  .aradhya-emi__upload-button {
+    transition: none;
+  }
+}
+
+
+/* ================================
+   MOBILE TEXT COLOR UPDATE
+================================ */
+
+@media (max-width: 576px) {
+  .aradhya-emi__eyebrow {
+    color: #49236f;
+  }
+
+  .aradhya-emi__content h2 {
+    color: #49236f;
+  }
+
+  .aradhya-emi__content h2 span {
+    color: #49236f;
+  }
+
+  .aradhya-emi__description {
+    color: #49236f;
+  }
+}
+
+/* ================================
+   SMALL MOBILE TEXT COLOR UPDATE
+================================ */
+
+@media (max-width: 380px) {
+  .aradhya-emi__eyebrow,
+  .aradhya-emi__content h2,
+  .aradhya-emi__content h2 span,
+  .aradhya-emi__description {
+    color: #49236f;
+  }
+}
+
+/* =========================================
+   DOCUMENT UPLOAD FIX
+========================================= */
+
+.aradhya-emi__upload-box {
+  position: relative;
+}
+
+.aradhya-emi__upload-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+  cursor: pointer;
+}
+
+.aradhya-emi__upload-button input[type="file"] {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  opacity: 0 !important;
+  cursor: pointer !important;
+  z-index: 10 !important;
+  display: block !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+.aradhya-emi__upload-button span {
+  pointer-events: none;
+}
+
+.aradhya-emi__file-name {
+  margin-top: 12px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+  color: #49236f;
+  font-weight: 500;
+}

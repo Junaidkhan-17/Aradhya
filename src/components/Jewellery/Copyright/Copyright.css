@@ -1,0 +1,334 @@
+
+/* ================================
+   COPYRIGHT SECTION
+================================ */
+
+.aradhya-copyright {
+  width: 100%;
+  padding: 28px 35px;
+
+  background-color: #49236f;
+
+  /* ADD YOUR BACKGROUND IMAGE HERE */
+  background-image: url("../../assets/copyrightbg.png");
+
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+
+  overflow: hidden;
+}
+
+.aradhya-copyright * {
+  box-sizing: border-box;
+}
+
+/* ================================
+   CONTAINER
+================================ */
+
+.aradhya-copyright__container {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(50px, 1fr)
+    75px
+    minmax(50px, 1fr)
+    auto;
+
+  align-items: center;
+  gap: 20px;
+}
+
+/* ================================
+   COPYRIGHT TEXT
+================================ */
+
+.aradhya-copyright__text {
+  min-width: 0;
+}
+
+.aradhya-copyright__text p {
+  font-family: "Barlow", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+
+  color: #ffffff;
+
+  margin: 0;
+
+  white-space: nowrap;
+}
+
+/* ================================
+   DECORATIVE LINES
+================================ */
+
+.aradhya-copyright__line {
+  width: 100%;
+  height: 1px;
+
+  background: #e6a323;
+}
+
+/* ================================
+   CENTER LOTUS
+================================ */
+
+.aradhya-copyright__center {
+  width: 75px;
+  height: 65px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.aradhya-copyright__center img {
+  width: 95px;
+  height: 85px;
+
+  object-fit: contain;
+
+  display: block;
+}
+
+/* ================================
+   EMAIL
+================================ */
+
+.aradhya-copyright__email {
+  min-width: 0;
+  text-align: right;
+}
+
+.aradhya-copyright__email a {
+  font-family: "Barlow", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+
+  color: #ffffff;
+
+  text-decoration: none;
+
+  transition: color 0.3s ease;
+}
+
+.aradhya-copyright__email a:hover {
+  color: #e6a323;
+}
+
+/* ================================
+   LARGE LAPTOP
+================================ */
+
+@media (max-width: 1200px) {
+  .aradhya-copyright {
+    padding: 25px 30px;
+  }
+
+  .aradhya-copyright__container {
+    gap: 15px;
+
+    grid-template-columns:
+      auto
+      minmax(40px, 1fr)
+      60px
+      minmax(40px, 1fr)
+      auto;
+  }
+
+  .aradhya-copyright__text p,
+  .aradhya-copyright__email a {
+    font-size: 13px;
+  }
+
+  .aradhya-copyright__center {
+    width: 60px;
+    height: 55px;
+  }
+
+  .aradhya-copyright__center img {
+    width: 75px;
+    height: 65px;
+  }
+}
+
+/* ================================
+   TABLET
+================================ */
+
+@media (max-width: 768px) {
+  .aradhya-copyright {
+    padding: 25px 24px;
+  }
+
+  .aradhya-copyright__container {
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 1fr)
+      65px
+      minmax(0, 1fr);
+
+    gap: 18px;
+  }
+
+  /* LEFT COPYRIGHT */
+
+  .aradhya-copyright__text {
+    grid-column: 1;
+    grid-row: 1;
+
+    text-align: left;
+  }
+
+  /* HIDE LEFT LINE */
+
+  .aradhya-copyright__line--left {
+    display: none;
+  }
+
+  /* CENTER LOGO */
+
+  .aradhya-copyright__center {
+    grid-column: 2;
+    grid-row: 1;
+
+    width: 65px;
+    height: 55px;
+  }
+
+  .aradhya-copyright__center img {
+    width: 70px;
+    height: 60px;
+  }
+
+  /* HIDE RIGHT LINE */
+
+  .aradhya-copyright__line--right {
+    display: none;
+  }
+
+  /* EMAIL */
+
+  .aradhya-copyright__email {
+    grid-column: 3;
+    grid-row: 1;
+
+    text-align: right;
+  }
+
+  .aradhya-copyright__text p,
+  .aradhya-copyright__email a {
+    font-size: 12px;
+  }
+}
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 576px) {
+  .aradhya-copyright {
+    padding: 30px 18px;
+  }
+
+  .aradhya-copyright__container {
+    display: flex;
+
+    flex-direction: column;
+    align-items: center;
+
+    gap: 12px;
+
+    text-align: center;
+  }
+
+  /* COPYRIGHT */
+
+  .aradhya-copyright__text {
+    width: 100%;
+
+    text-align: center;
+  }
+
+  .aradhya-copyright__text p {
+    font-size: 13px;
+    line-height: 1.6;
+
+    white-space: normal;
+  }
+
+  /* CENTER LOGO */
+
+  .aradhya-copyright__center {
+    width: 70px;
+    height: 55px;
+  }
+
+  .aradhya-copyright__center img {
+    width: 75px;
+    height: 65px;
+  }
+
+  /* EMAIL */
+
+  .aradhya-copyright__email {
+    width: 100%;
+
+    text-align: center;
+  }
+
+  .aradhya-copyright__email a {
+    font-size: 13px;
+
+    word-break: break-word;
+  }
+}
+
+/* ================================
+   SMALL MOBILE
+================================ */
+
+@media (max-width: 380px) {
+  .aradhya-copyright {
+    padding: 25px 12px;
+  }
+
+  .aradhya-copyright__container {
+    gap: 10px;
+  }
+
+  .aradhya-copyright__text p,
+  .aradhya-copyright__email a {
+    font-size: 12px;
+  }
+
+  .aradhya-copyright__center {
+    width: 60px;
+    height: 45px;
+  }
+
+  .aradhya-copyright__center img {
+    width: 65px;
+    height: 55px;
+  }
+}
+
+/* ================================
+   ACCESSIBILITY
+================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .aradhya-copyright__email a {
+    transition: none;
+  }
+}

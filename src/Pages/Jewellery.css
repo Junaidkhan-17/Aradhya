@@ -1,0 +1,18 @@
+
+/* ==========================================
+   ARADHYA JEWELLERY PAGE
+========================================== */
+
+.jewellery-page {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Main Jewellery Layout */
+
+.jewellery-page .home-page {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+}

@@ -1,0 +1,1281 @@
+
+/* ==========================================
+   AARADHYA BANKING - DEPOSIT SCHEMES
+========================================== */
+
+.deposit-schemes-section {
+  --deposit-green: #075c35;
+  --deposit-bright: #079c52;
+  --deposit-dark: #193b2b;
+  --deposit-muted: #536458;
+  --deposit-cream: #fffbf4;
+  --deposit-border: #dce8dc;
+
+  width: 100%;
+  min-height: 650px;
+  position: relative;
+  padding: 85px 0 75px;
+
+  background-color: var(--deposit-cream);
+
+  /* Add your own background image here */
+  background-image: var(--deposit-background, none);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* ==========================================
+   CONTAINER
+========================================== */
+
+.deposit-schemes-container {
+  width: min(100% - 84px, 1450px);
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* ==========================================
+   SECTION HEADER
+========================================== */
+
+.deposit-schemes-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 30px;
+
+  margin-bottom: 46px;
+}
+
+.deposit-header-content {
+  opacity: 0;
+  transform: translateY(28px);
+
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.deposit-schemes-visible .deposit-header-content {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Eyebrow */
+
+.deposit-section-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  margin-bottom: 17px;
+
+  color: var(--deposit-green);
+
+  font-size: 14px;
+  font-weight: 850;
+}
+
+.deposit-section-eyebrow > span:last-child {
+  padding: 10px 25px;
+
+  background: #d8f0df;
+  border-radius: 50px;
+}
+
+.deposit-eyebrow-line {
+  width: 44px;
+  height: 2px;
+
+  background: var(--deposit-bright);
+}
+
+/* Heading */
+
+.deposit-section-title {
+  margin: 0;
+
+  color: #252525;
+
+  font-size: clamp(39px, 4.2vw, 58px);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -1.8px;
+}
+
+.deposit-section-title span {
+  display: block;
+  color: var(--deposit-green);
+}
+
+/* ==========================================
+   CAROUSEL CONTROLS
+========================================== */
+
+.deposit-carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  flex-shrink: 0;
+
+  padding-bottom: 7px;
+
+  opacity: 0;
+  transform: translateX(25px);
+
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+
+  transition-delay: 0.2s;
+}
+
+.deposit-schemes-visible .deposit-carousel-controls {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.deposit-carousel-button {
+  width: 56px;
+  height: 56px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--deposit-green);
+  background: transparent;
+
+  border: 2px solid var(--deposit-green);
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  transition:
+    color 0.3s ease,
+    background 0.3s ease,
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.deposit-carousel-button:hover {
+  color: #ffffff;
+  background: var(--deposit-green);
+
+  border-color: var(--deposit-green);
+
+  transform: translateY(-3px);
+
+  box-shadow: 0 8px 18px rgba(7, 92, 53, 0.16);
+}
+
+.deposit-carousel-button:active {
+  transform: scale(0.94);
+}
+
+.deposit-carousel-button:focus-visible {
+  outline: 3px solid #9bcfb0;
+  outline-offset: 4px;
+}
+
+.deposit-play-button {
+  width: 46px;
+  height: 46px;
+
+  margin-left: 5px;
+
+  border-radius: 50%;
+}
+
+.deposit-play-button svg {
+  transition: transform 0.3s ease;
+}
+
+.deposit-play-button:hover svg {
+  transform: scale(1.1);
+}
+
+/* ==========================================
+   CAROUSEL VIEWPORT
+========================================== */
+
+.deposit-carousel-viewport {
+  width: 100%;
+
+  position: relative;
+
+  padding: 10px 0 22px;
+
+  overflow: hidden;
+
+  opacity: 0;
+  transform: translateY(30px);
+
+  transition:
+    opacity 1s ease,
+    transform 1s cubic-bezier(0.2, 0.75, 0.25, 1);
+
+  transition-delay: 0.25s;
+}
+
+.deposit-schemes-visible .deposit-carousel-viewport {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================
+   INFINITE TRACK
+========================================== */
+
+.deposit-carousel-track {
+  width: max-content;
+
+  display: flex;
+  align-items: stretch;
+  gap: 42px;
+
+  padding: 10px 0 15px;
+
+  animation: none;
+
+  will-change: transform;
+}
+
+.deposit-carousel-track.deposit-track-active {
+  animation: depositMoveRight 42s linear infinite;
+}
+
+.deposit-carousel-track.deposit-track-active[data-direction="left"] {
+  animation-name: depositMoveLeft;
+}
+
+.deposit-carousel-track.deposit-track-active[data-direction="right"] {
+  animation-name: depositMoveRight;
+}
+
+.deposit-carousel-track.deposit-track-paused {
+  animation-play-state: paused !important;
+}
+
+/* Rightward movement */
+
+@keyframes depositMoveRight {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Leftward movement */
+
+@keyframes depositMoveLeft {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ==========================================
+   DEPOSIT CARD
+========================================== */
+
+.deposit-scheme-card {
+  width: 367px;
+  min-width: 367px;
+  min-height: 445px;
+
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  padding: 34px 31px 27px;
+
+  background: #ffffff;
+
+  border: 1px solid rgba(7, 92, 53, 0.06);
+
+  box-shadow: 0 10px 35px rgba(35, 60, 40, 0.035);
+
+  overflow: visible;
+  isolation: isolate;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
+
+  animation: depositCardReveal 0.9s ease both;
+
+  animation-delay: 0.35s;
+}
+
+@keyframes depositCardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.deposit-schemes-visible .deposit-scheme-card {
+  animation-name: depositCardReveal;
+  animation-duration: 0.9s;
+  animation-fill-mode: both;
+}
+
+.deposit-schemes-visible .deposit-scheme-card:nth-child(1) {
+  animation-delay: 0.35s;
+}
+
+.deposit-schemes-visible .deposit-scheme-card:nth-child(2) {
+  animation-delay: 0.55s;
+}
+
+.deposit-schemes-visible .deposit-scheme-card:nth-child(3) {
+  animation-delay: 0.75s;
+}
+
+.deposit-schemes-visible .deposit-scheme-card:nth-child(4) {
+  animation-delay: 0.95s;
+}
+
+.deposit-schemes-visible .deposit-scheme-card:nth-child(5) {
+  animation-delay: 1.15s;
+}
+
+.deposit-schemes-visible .deposit-scheme-card:nth-child(6) {
+  animation-delay: 1.35s;
+}
+
+/* ==========================================
+   CARD CONTENT
+========================================== */
+
+.deposit-card-content {
+  width: 100%;
+  min-height: 140px;
+
+  position: relative;
+  z-index: 2;
+}
+
+.deposit-card-category {
+  display: inline-block;
+
+  margin-bottom: 11px;
+
+  color: #699177;
+
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+}
+
+.deposit-card-content h3 {
+  margin: 0 0 15px;
+  text-align: left;
+  color: var(--deposit-green);
+  font-family: "Barlow", sans-serif;
+  font-size: clamp(20px, 1.8vw, 25px);
+  font-weight: 900;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
+
+  transition: color 0.3s ease;
+}
+
+.deposit-card-content p {
+  max-width: 290px;
+
+  margin: 0;
+  font-family: "Barlow", sans-serif;
+  color: var(--deposit-muted);
+  text-align: left;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* ==========================================
+   CARD IMAGE
+========================================== */
+
+.deposit-card-image {
+  width: calc(100% - 17px);
+  height: 190px;
+
+  position: relative;
+
+  margin: 7px -43px 25px;
+
+  background: #eaf1e9;
+
+  overflow: visible;
+}
+
+.deposit-card-image img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+  object-position: center;
+
+  transition:
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.5s ease;
+}
+
+.deposit-scheme-card:hover .deposit-card-image img {
+  transform: scale(1.055);
+  filter: saturate(1.08);
+}
+
+.deposit-card-image-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    0deg,
+    rgba(3, 58, 34, 0.16),
+    transparent 65%
+  );
+
+  opacity: 0.45;
+
+  transition: opacity 0.4s ease;
+
+  pointer-events: none;
+}
+
+.deposit-scheme-card:hover .deposit-card-image-overlay {
+  opacity: 0.9;
+}
+
+/* ==========================================
+   FLOATING ICON
+========================================== */
+
+.deposit-card-icon {
+  width: 74px;
+  height: 74px;
+
+  position: absolute;
+  top: 50%;
+  right: -39px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--deposit-bright);
+  background: #f7f7f7;
+
+  transform: translateY(-50%) rotate(45deg);
+
+  transition:
+    color 0.35s ease,
+    background 0.35s ease,
+    box-shadow 0.35s ease;
+
+  z-index: 3;
+}
+
+.deposit-card-icon svg {
+  transform: rotate(-45deg);
+
+  transition:
+    transform 0.4s ease,
+    color 0.3s ease;
+}
+
+.deposit-scheme-card:hover .deposit-card-icon {
+  color: #ffffff;
+  background: var(--deposit-green);
+
+  box-shadow: 0 8px 22px rgba(7, 92, 53, 0.2);
+}
+
+.deposit-scheme-card:hover .deposit-card-icon svg {
+  transform: rotate(-45deg) scale(1.15);
+}
+
+/* ==========================================
+   EXPLORE LINK
+========================================== */
+
+.deposit-card-link {
+  min-height: 43px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  margin-top: auto;
+  font-family: "Barlow", sans-serif;
+  position: relative;
+  z-index: 2;
+
+  color: var(--deposit-green);
+
+  font-size: 14px;
+  font-weight: 900;
+
+  text-decoration: none;
+
+  transition:
+    color 0.3s ease,
+    gap 0.35s ease;
+}
+
+.deposit-card-link:hover {
+  color: var(--deposit-bright);
+  gap: 14px;
+}
+
+.deposit-card-link > svg:first-child {
+  transition: transform 0.35s ease;
+}
+
+.deposit-card-link:hover > svg:first-child {
+  transform: translateX(4px);
+}
+
+.deposit-card-link-arrow {
+  opacity: 0;
+  transform: translate(-5px, 5px);
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.deposit-card-link:hover .deposit-card-link-arrow {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+.deposit-card-link:focus-visible {
+  outline: 2px solid var(--deposit-bright);
+  outline-offset: 5px;
+}
+
+/* ==========================================
+   ANIMATED LEFT BORDER
+========================================== */
+
+.deposit-card-left-border {
+  width: 2px;
+  height: calc(100% - 14px);
+
+  position: absolute;
+  top: 22px;
+  left: -11px;
+
+  z-index: -1;
+
+  background: linear-gradient(
+    180deg,
+    #b4d8bb,
+    var(--deposit-bright),
+    var(--deposit-green)
+  );
+
+  transform: scaleY(0);
+  transform-origin: top;
+
+  transition: transform 0.5s ease;
+}
+
+.deposit-scheme-card:hover .deposit-card-left-border {
+  transform: scaleY(1);
+}
+
+/* ==========================================
+   ANIMATED BOTTOM BORDER
+========================================== */
+
+.deposit-card-bottom-border {
+  width: calc(100% - 22px);
+  height: 2px;
+
+  position: absolute;
+  left: 11px;
+  bottom: -11px;
+
+  z-index: -1;
+
+  background: linear-gradient(
+    90deg,
+    var(--deposit-green),
+    var(--deposit-bright),
+    #d5b46d
+  );
+
+  transform: scaleX(0);
+  transform-origin: left;
+
+  transition: transform 0.55s ease;
+}
+
+.deposit-scheme-card:hover .deposit-card-bottom-border {
+  transform: scaleX(1);
+}
+
+/* ==========================================
+   CARD HOVER
+========================================== */
+
+.deposit-scheme-card:hover {
+  border-color: rgba(7, 156, 82, 0.25);
+
+  transform: translateY(-7px);
+
+  box-shadow:
+    0 20px 45px rgba(7, 92, 53, 0.1),
+    0 5px 14px rgba(7, 92, 53, 0.04);
+}
+
+.deposit-scheme-card:hover .deposit-card-content h3 {
+  color: var(--deposit-bright);
+}
+
+/* ==========================================
+   BOTTOM INFORMATION
+========================================== */
+
+.deposit-bottom-info {
+  min-height: 79px;
+
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  margin-top: 27px;
+  padding: 15px 22px;
+
+  background: #ffffff;
+
+  border: 1px solid var(--deposit-border);
+  border-radius: 14px;
+
+  box-shadow: 0 5px 20px rgba(7, 92, 53, 0.035);
+
+  opacity: 0;
+  transform: translateY(22px);
+
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease,
+    box-shadow 0.3s ease;
+
+  transition-delay: 0.9s;
+}
+
+.deposit-schemes-visible .deposit-bottom-info {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.deposit-bottom-info:hover {
+  box-shadow: 0 12px 27px rgba(7, 92, 53, 0.075);
+}
+
+.deposit-bottom-icon {
+  width: 44px;
+  height: 44px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  color: var(--deposit-green);
+  background: #e5f5e9;
+
+  border-radius: 50%;
+}
+
+.deposit-bottom-info > p {
+  flex: 1;
+
+  margin: 0;
+
+  color: var(--deposit-dark);
+
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.6;
+}
+
+.deposit-bottom-info > p span {
+  color: var(--deposit-muted);
+  font-weight: 450;
+}
+
+.deposit-bottom-info > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  flex-shrink: 0;
+
+  color: var(--deposit-green);
+
+  font-size: 13px;
+  font-weight: 850;
+
+  text-decoration: none;
+
+  transition: gap 0.3s ease, color 0.3s ease;
+}
+
+.deposit-bottom-info > a:hover {
+  color: var(--deposit-bright);
+  gap: 13px;
+}
+
+/* ==========================================
+   LAPTOP
+========================================== */
+
+@media (max-width: 1200px) {
+  .deposit-schemes-section {
+    padding: 75px 0 65px;
+  }
+
+  .deposit-schemes-container {
+    width: calc(100% - 65px);
+  }
+
+  .deposit-carousel-track {
+    gap: 32px;
+  }
+
+  .deposit-scheme-card {
+    width: 335px;
+    min-width: 335px;
+    min-height: 430px;
+
+    padding: 29px 25px 24px;
+  }
+
+  .deposit-card-image {
+    width: calc(100% + 75px);
+    margin-right: -37px;
+    margin-left: -37px;
+  }
+
+  .deposit-card-content h3 {
+    font-size: 22px;
+  }
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 991px) {
+  .deposit-schemes-section {
+    padding: 70px 0 60px;
+  }
+
+  .deposit-schemes-container {
+    width: calc(100% - 55px);
+  }
+
+  .deposit-schemes-header {
+    margin-bottom: 34px;
+  }
+
+  .deposit-section-title {
+    font-size: clamp(37px, 5vw, 49px);
+  }
+
+  .deposit-carousel-button {
+    width: 48px;
+    height: 48px;
+  }
+
+  .deposit-play-button {
+    width: 42px;
+    height: 42px;
+  }
+
+  .deposit-carousel-track {
+    gap: 27px;
+  }
+
+  .deposit-scheme-card {
+    width: 310px;
+    min-width: 310px;
+    min-height: 410px;
+
+    padding: 27px 23px 22px;
+  }
+
+  .deposit-card-content {
+    min-height: 132px;
+  }
+
+  .deposit-card-content h3 {
+    font-size: 21px;
+  }
+
+  .deposit-card-content p {
+    font-size: 13px;
+  }
+
+  .deposit-card-image {
+    height: 170px;
+
+    width: calc(100% + 65px);
+    margin-right: -32px;
+    margin-left: -32px;
+  }
+
+  .deposit-card-icon {
+    width: 65px;
+    height: 65px;
+    right: -43px;
+  }
+
+  .deposit-card-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 576px) {
+  .deposit-schemes-section {
+    min-height: auto;
+    padding: 55px 0 55px;
+  }
+
+  .deposit-schemes-container {
+    width: calc(100% - 34px);
+  }
+
+  /* Header */
+
+  .deposit-schemes-header {
+    align-items: flex-end;
+    gap: 12px;
+
+    margin-bottom: 27px;
+  }
+
+  .deposit-section-eyebrow {
+    gap: 8px;
+
+    margin-bottom: 14px;
+
+    font-size: 11px;
+  }
+
+  .deposit-section-eyebrow > span:last-child {
+    padding: 8px 16px;
+  }
+
+  .deposit-eyebrow-line {
+    width: 23px;
+  }
+
+  .deposit-section-title {
+    font-size: clamp(30px, 7.7vw, 40px);
+    letter-spacing: -1px;
+    line-height: 1.17;
+  }
+
+  /* Controls */
+
+  .deposit-carousel-controls {
+    gap: 6px;
+    padding-bottom: 2px;
+  }
+
+  .deposit-carousel-button {
+    width: 37px;
+    height: 37px;
+
+    border-width: 1.5px;
+    border-radius: 8px;
+  }
+
+  .deposit-carousel-button svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .deposit-play-button {
+    width: 34px;
+    height: 34px;
+
+    margin-left: 0;
+  }
+
+  .deposit-play-button svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  /* Carousel */
+
+  .deposit-carousel-viewport {
+    padding: 7px 0 19px;
+  }
+
+  .deposit-carousel-track {
+    gap: 19px;
+    padding: 10px 0 14px;
+  }
+
+  .deposit-carousel-track.deposit-track-active {
+    animation-duration: 35s;
+  }
+
+  /* Cards */
+
+  .deposit-scheme-card {
+    width: min(77vw, 310px);
+    min-width: min(77vw, 310px);
+    min-height: 385px;
+
+    padding: 24px 21px 20px;
+
+    border-radius: 0;
+  }
+
+  .deposit-card-content {
+    min-height: 124px;
+  }
+
+  .deposit-card-category {
+    margin-bottom: 8px;
+    font-size: 9px;
+  }
+
+  .deposit-card-content h3 {
+    margin-bottom: 9px;
+
+    font-size: 20px;
+  }
+
+  .deposit-card-content p {
+    font-size: 12px;
+    line-height: 1.65;
+  }
+
+  /* Image */
+
+  .deposit-card-image {
+    width: calc(100% + 55px);
+    height: 155px;
+
+    margin: 8px -27px 19px;
+  }
+
+  .deposit-card-icon {
+    width: 58px;
+    height: 58px;
+
+    right: -37px;
+  }
+
+  .deposit-card-icon svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  /* Link */
+
+  .deposit-card-link {
+    min-height: 40px;
+    font-size: 12px;
+  }
+
+  .deposit-card-link > svg:first-child {
+    width: 17px;
+    height: 17px;
+  }
+
+  /* Bottom information */
+
+  .deposit-bottom-info {
+    display: grid;
+    grid-template-columns: 39px 1fr;
+    gap: 10px;
+
+    margin-top: 19px;
+    padding: 14px;
+
+    border-radius: 12px;
+  }
+
+  .deposit-bottom-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .deposit-bottom-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .deposit-bottom-info > p {
+    font-size: 11px;
+  }
+
+  .deposit-bottom-info > a {
+    grid-column: 2;
+
+    font-size: 12px;
+  }
+
+  /* Reduce decorative movement */
+
+  .deposit-scheme-card:hover {
+    transform: translateY(-4px);
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 375px) {
+  .deposit-schemes-section {
+    padding: 48px 0;
+  }
+
+  .deposit-schemes-container {
+    width: calc(100% - 26px);
+  }
+
+  .deposit-schemes-header {
+    gap: 7px;
+  }
+
+  .deposit-section-title {
+    font-size: 29px;
+  }
+
+  .deposit-section-eyebrow {
+    font-size: 10px;
+  }
+
+  .deposit-eyebrow-line {
+    width: 17px;
+  }
+
+  .deposit-carousel-controls {
+    gap: 4px;
+  }
+
+  .deposit-carousel-button {
+    width: 32px;
+    height: 34px;
+  }
+
+  .deposit-play-button {
+    width: 31px;
+    height: 31px;
+  }
+
+  .deposit-carousel-track {
+    gap: 15px;
+  }
+
+  .deposit-scheme-card {
+    width: 78vw;
+    min-width: 78vw;
+    min-height: 365px;
+
+    padding: 22px 18px 18px;
+  }
+
+  .deposit-card-content {
+    min-height: 118px;
+  }
+
+  .deposit-card-content h3 {
+    font-size: 18px;
+  }
+
+  .deposit-card-content p {
+    font-size: 11px;
+  }
+
+  .deposit-card-image {
+    height: 140px;
+  }
+
+  .deposit-card-icon {
+    width: 52px;
+    height: 52px;
+    right: -33px;
+  }
+
+  .deposit-bottom-info {
+    padding: 12px;
+  }
+
+  .deposit-bottom-info > p {
+    font-size: 10px;
+  }
+}
+
+/* ==========================================
+   VERY SMALL MOBILE
+========================================== */
+
+@media (max-width: 320px) {
+  .deposit-schemes-container {
+    width: calc(100% - 22px);
+  }
+
+  .deposit-section-title {
+    font-size: 26px;
+  }
+
+  .deposit-scheme-card {
+    width: 80vw;
+    min-width: 80vw;
+    padding: 19px 15px 16px;
+  }
+
+  .deposit-card-content h3 {
+    font-size: 17px;
+  }
+
+  .deposit-card-content p {
+    font-size: 10px;
+  }
+}
+
+/* ==========================================
+   TOUCH DEVICE INTERACTIONS
+========================================== */
+
+@media (hover: none) {
+  .deposit-scheme-card:active {
+    transform: translateY(-3px);
+    border-color: var(--deposit-bright);
+  }
+
+  .deposit-scheme-card:active .deposit-card-left-border {
+    transform: scaleY(1);
+  }
+
+  .deposit-scheme-card:active .deposit-card-bottom-border {
+    transform: scaleX(1);
+  }
+
+  .deposit-scheme-card:active .deposit-card-icon {
+    color: #ffffff;
+    background: var(--deposit-green);
+  }
+
+  .deposit-carousel-button:active {
+    color: #ffffff;
+    background: var(--deposit-green);
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .deposit-schemes-section *,
+  .deposit-schemes-section *::before,
+  .deposit-schemes-section *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .deposit-schemes-section .deposit-header-content,
+  .deposit-schemes-section .deposit-carousel-controls,
+  .deposit-schemes-section .deposit-carousel-viewport,
+  .deposit-schemes-section .deposit-bottom-info {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .deposit-carousel-track {
+    transform: none !important;
+  }
+
+  .deposit-scheme-card {
+    opacity: 1 !important;
+  }
+}
+
+
+/* ==========================================
+   CLICKABLE DEPOSIT CARDS
+========================================== */
+
+.deposit-scheme-card {
+  cursor: pointer;
+}
+
+.deposit-scheme-card:focus-visible {
+  outline: 3px solid #079c52;
+  outline-offset: 5px;
+}
+
+/* ==========================================
+   EXPLORE BUTTON RESET
+========================================== */
+
+.deposit-card-link {
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.deposit-card-link:focus-visible {
+  outline: 2px solid #079c52;
+  outline-offset: 5px;
+  border-radius: 4px;
+}
+
+/* ==========================================
+   MODAL OPEN - PREVENT BACKGROUND INTERACTION
+========================================== */
+
+.deposit-calculator-overlay {
+  cursor: default;
+}

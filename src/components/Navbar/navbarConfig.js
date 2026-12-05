@@ -1,11 +1,11 @@
 
 import aradhayLogo from "../../assets/logo.png";
-import jewelleryLogo from "../../assets/logo1.png";
+import jewellerlogo1 from "../../assets/jewellerlogo1.png";
 import banklogo from "../../assets/banklogo.png";
 import restaurantLogo from "../../assets/logo3.png";
 import astrologyLogo from "../../assets/logo4.png";
 
-// Provisional navbar colors based on the Aradhya brand palette.
+// Provisional navbar colors.
 // Confirm exact brand HEX values before production.
 
 export const navbarConfig = {
@@ -22,7 +22,7 @@ export const navbarConfig = {
   },
 
   jewellery: {
-    logo: banklogo,
+    logo: jewellerlogo1,
     label: "Aradhya Jewellers",
     theme: {
       background: "rgba(255, 162, 0, 0.9)",
@@ -70,8 +70,7 @@ export const navbarConfig = {
   },
 };
 
-// Existing top-level business navigation.
-// Business-specific menu links can be added after their page structure is finalized.
+// Main homepage business navigation
 
 export const navigationItems = [
   {
@@ -80,7 +79,7 @@ export const navigationItems = [
   },
   {
     label: "Bank",
-    path: "/bank",
+    path: "/banking",
   },
   {
     label: "Bar & Restaurant",
@@ -92,14 +91,14 @@ export const navigationItems = [
   },
 ];
 
-// Identify the active business using the current URL.
+// Identify active business using URL
 
 export const getNavbarConfig = (pathname) => {
   if (pathname.startsWith("/jewellery")) {
     return navbarConfig.jewellery;
   }
 
-  if (pathname.startsWith("/bank")) {
+  if (pathname.startsWith("/banking") || pathname.startsWith("/bank")) {
     return navbarConfig.bank;
   }
 

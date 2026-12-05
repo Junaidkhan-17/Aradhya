@@ -1,0 +1,341 @@
+
+/* ========================================
+   AARADHYA BANKING - TOP BAR
+======================================== */
+
+.topbar {
+  width: 100%;
+  height: 30px;
+  min-height: 30px;
+  position: relative;
+  z-index: 1000;
+  background: #06482e;
+  color: #ffffff;
+  overflow: hidden;
+  font-family: "Barlow", sans-serif;
+}
+
+/* ========================================
+   MAIN CONTACT BAR
+======================================== */
+
+.topbar-main {
+  width: 100%;
+  background: #06482e;
+  padding: 15px 0;
+
+}
+
+.topbar-container {
+  width: min(100% - 64px, 1780px);
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.topbar-left,
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+/* Contact Information */
+
+.topbar-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: -20px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+
+  white-space: nowrap;
+  text-decoration: none;
+
+  transition: color 0.3s ease;
+}
+
+.topbar-info svg {
+  flex-shrink: 0;
+  transition: transform 0.35s ease;
+}
+
+.topbar-info:hover {
+  color: #e4c98c;
+}
+
+.topbar-info:hover svg {
+  transform: translateY(-2px);
+}
+
+.topbar-info[href]:focus-visible {
+  outline: 2px solid #e4c98c;
+  outline-offset: 5px;
+  border-radius: 2px;
+}
+
+/* Vertical Separators */
+
+.topbar-separator {
+  width: 1px;
+  height: 21px;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* ========================================
+   ANNOUNCEMENT MARQUEE
+======================================== */
+
+.topbar-marquee {
+  width: 100%;
+  overflow: hidden;
+  background: #083d29;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 7px 0;
+}
+
+.topbar-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: aaradhyaMarquee 32s linear infinite;
+  will-change: transform;
+}
+
+.topbar-marquee:hover .topbar-marquee-track {
+  animation-play-state: paused;
+}
+
+.topbar-marquee-content {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 38px;
+  padding-right: 38px;
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.marquee-divider {
+  color: #d9bc7a;
+  font-size: 12px;
+}
+
+.marquee-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d9bc7a;
+  box-shadow: 0 0 9px rgba(217, 188, 122, 0.6);
+
+  animation: marqueePulse 1.8s ease-in-out infinite;
+}
+
+/* ========================================
+   ANIMATIONS
+======================================== */
+
+@keyframes aaradhyaMarquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marqueePulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.45;
+    transform: scale(0.75);
+  }
+}
+
+/* ========================================
+   LAPTOP RESPONSIVENESS
+======================================== */
+
+@media (max-width: 1200px) {
+  .topbar-container {
+    width: calc(100% - 40px);
+    gap: 15px;
+  }
+
+  .topbar-left,
+  .topbar-right {
+    gap: 14px;
+  }
+
+  .topbar-info {
+    font-size: 13px;
+    gap: 7px;
+  }
+}
+
+/* ========================================
+   TABLET RESPONSIVENESS
+======================================== */
+
+@media (max-width: 991px) {
+  .topbar-main {
+    padding: 13px 0;
+  }
+
+  .topbar-container {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 25px;
+  }
+
+  .topbar-left,
+  .topbar-right {
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .topbar-info {
+    font-size: 12px;
+  }
+
+  .topbar-separator {
+    height: 17px;
+  }
+
+  .topbar-marquee-content {
+    gap: 25px;
+    padding-right: 25px;
+  }
+}
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 576px) {
+  .topbar-main {
+    padding: 12px 0;
+  }
+
+  .topbar-container {
+    width: calc(100% - 28px);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .topbar-left,
+  .topbar-right {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+  }
+
+  .topbar-info {
+    font-size: 11px;
+    gap: 6px;
+  }
+
+  .topbar-info svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .topbar-separator {
+    height: 15px;
+  }
+
+  .topbar-marquee {
+    padding: 8px 0;
+  }
+
+  .topbar-marquee-track {
+    animation-duration: 25s;
+  }
+
+  .topbar-marquee-content {
+    gap: 20px;
+    padding-right: 20px;
+  }
+
+  .marquee-item {
+    font-size: 9px;
+    letter-spacing: 0.4px;
+  }
+
+  .marquee-divider {
+    font-size: 10px;
+  }
+}
+
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
+@media (max-width: 380px) {
+  .topbar-container {
+    width: calc(100% - 20px);
+    gap: 10px;
+  }
+
+  .topbar-left,
+  .topbar-right {
+    gap: 9px 11px;
+  }
+
+  .topbar-info {
+    font-size: 10px;
+  }
+
+  .topbar-separator {
+    height: 13px;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .topbar-marquee-track {
+    animation: none;
+    transform: none;
+  }
+
+  .topbar-marquee-content[aria-hidden="true"] {
+    display: none;
+  }
+
+  .marquee-dot {
+    animation: none;
+  }
+
+  .topbar-info,
+  .topbar-info svg {
+    transition: none;
+  }
+}

@@ -1,0 +1,629 @@
+
+/* ==========================================
+   AARADHYA BANKING - LOAN SERVICES
+========================================== */
+
+.loan-services-section {
+  --loan-green: #075c35;
+  --loan-bright: #079c52;
+  --loan-dark: #24382b;
+  --loan-cream: #f5fcf7;
+
+  position: relative;
+  width: 100%;
+  padding: 75px 0 85px;
+  background: var(--loan-cream);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.loan-services-container {
+  width: min(100% - 90px, 1450px);
+  margin: 0 auto;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.loan-services-header {
+  text-align: center;
+  margin-bottom: 39px;
+
+  opacity: 0;
+  transform: translateY(28px);
+
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.loan-services-visible .loan-services-header {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.loan-services-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 13px;
+}
+
+.loan-services-eyebrow > span:nth-child(2) {
+  padding: 7px 22px;
+  border-radius: 30px;
+  background: #d6f0df;
+  color: var(--loan-green);
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.loan-eyebrow-line {
+  width: 48px;
+  height: 2px;
+  background: #b9e8c9;
+}
+
+.loan-services-title {
+  margin: 0;
+  color: var(--loan-dark);
+  font-size: clamp(32px, 3.2vw, 43px);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.loan-services-description {
+  max-width: 650px;
+  margin: 12px auto 0;
+  color: #637368;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* ==========================================
+   GRID
+========================================== */
+
+.loan-services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 19px;
+  align-items: stretch;
+}
+
+/* ==========================================
+   CARD
+========================================== */
+
+.loan-service-card {
+  min-width: 0;
+  opacity: 0;
+  transform: translateY(38px) scale(0.97);
+
+  transition:
+    opacity 0.85s ease,
+    transform 0.85s cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  transition-delay: calc(var(--card-index) * 0.15s);
+}
+
+.loan-services-visible .loan-service-card {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* ==========================================
+   IMAGE
+========================================== */
+
+.loan-service-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.05 / 1;
+  min-height: 270px;
+  border-radius: 19px;
+  overflow: hidden;
+  background: #dce9df;
+  isolation: isolate;
+
+  box-shadow: 0 9px 25px rgba(20, 58, 35, 0.08);
+
+  transition:
+    transform 0.45s ease,
+    box-shadow 0.45s ease;
+}
+
+.loan-service-image > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+
+  transition:
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.6s ease;
+}
+
+/* ==========================================
+   IMAGE OVERLAY
+========================================== */
+
+.loan-service-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background: linear-gradient(
+    180deg,
+    rgba(5, 28, 17, 0.02) 15%,
+    rgba(5, 28, 17, 0.12) 38%,
+    rgba(0, 0, 0, 0.88) 100%
+  );
+
+  transition: background 0.5s ease;
+}
+
+/* ==========================================
+   TOP RIGHT ARROW
+========================================== */
+
+.loan-service-arrow {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 3;
+
+  width: 65px;
+  height: 65px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--loan-dark);
+  background: #ffffff;
+
+  border-radius: 0 0 0 38px;
+  text-decoration: none;
+
+  transition:
+    color 0.35s ease,
+    background 0.35s ease,
+    transform 0.35s ease;
+}
+
+.loan-service-arrow svg {
+  transition: transform 0.35s ease;
+}
+
+.loan-service-arrow:hover {
+  color: white;
+  background: var(--loan-green);
+}
+
+.loan-service-arrow:hover svg {
+  transform: translate(3px, -3px);
+}
+
+.loan-service-arrow:focus-visible,
+.loan-service-link:focus-visible {
+  outline: 3px solid #b4e6c5;
+  outline-offset: 4px;
+}
+
+/* ==========================================
+   CARD CONTENT
+========================================== */
+
+.loan-service-content {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+
+  padding: 23px 20px 19px;
+
+  color: #ffffff;
+
+  transform: translateY(12px);
+
+  transition: transform 0.45s ease;
+}
+
+.loan-service-number {
+  display: block;
+  margin-bottom: 7px;
+
+  color: #a7dfb9;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 2px;
+
+  opacity: 0.85;
+}
+
+.loan-service-content h3 {
+  margin: 0 0 7px;
+
+  color: #ffffff;
+  font-size: clamp(17px, 1.45vw, 20px);
+  font-weight: 900;
+  line-height: 1.3;
+
+  transition: color 0.35s ease;
+}
+
+.loan-service-content p {
+  max-width: 340px;
+  margin: 0;
+
+  color: rgba(255, 255, 255, 0.93);
+  font-size: 12px;
+  line-height: 1.6;
+  font-weight: 450;
+}
+
+/* ==========================================
+   EXPLORE LINK
+========================================== */
+
+.loan-service-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  margin-top: 12px;
+
+  color: #b6edc8;
+  font-size: 12px;
+  font-weight: 850;
+  text-decoration: none;
+
+  opacity: 0;
+  transform: translateY(8px);
+
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease,
+    gap 0.35s ease,
+    color 0.35s ease;
+}
+
+.loan-service-link:hover {
+  color: #ffffff;
+  gap: 12px;
+}
+
+/* ==========================================
+   PREMIUM BORDER EFFECT
+========================================== */
+
+.loan-service-image::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: inherit;
+
+  pointer-events: none;
+
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+/* ==========================================
+   CARD HOVER
+========================================== */
+
+@media (hover: hover) and (pointer: fine) {
+  .loan-service-card:hover .loan-service-image {
+    transform: translateY(-8px);
+    box-shadow:
+      0 20px 40px rgba(5, 92, 53, 0.17),
+      0 0 0 2px rgba(7, 156, 82, 0.13);
+  }
+
+  .loan-service-card:hover .loan-service-image > img {
+    transform: scale(1.09);
+    filter: saturate(1.12) brightness(0.92);
+  }
+
+  .loan-service-card:hover .loan-service-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(5, 28, 17, 0.04) 5%,
+      rgba(5, 28, 17, 0.2) 35%,
+      rgba(0, 38, 21, 0.94) 100%
+    );
+  }
+
+  .loan-service-card:hover .loan-service-content {
+    transform: translateY(0);
+  }
+
+  .loan-service-card:hover .loan-service-link {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .loan-service-card:hover .loan-service-image::before {
+    border-color: rgba(115, 224, 153, 0.9);
+    box-shadow: inset 0 0 0 2px rgba(7, 156, 82, 0.2);
+  }
+
+  .loan-service-card:hover .loan-service-arrow {
+    color: #ffffff;
+    background: var(--loan-green);
+  }
+}
+
+/* ==========================================
+   LAPTOP
+========================================== */
+
+@media (max-width: 1200px) {
+  .loan-services-container {
+    width: calc(100% - 65px);
+  }
+
+  .loan-services-grid {
+    gap: 16px;
+  }
+
+  .loan-service-content {
+    padding: 20px 16px 17px;
+  }
+
+  .loan-service-content h3 {
+    font-size: 18px;
+  }
+
+  .loan-service-content p {
+    font-size: 11px;
+  }
+
+  .loan-service-image {
+    min-height: 250px;
+  }
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 991px) {
+  .loan-services-section {
+    padding: 65px 0 70px;
+  }
+
+  .loan-services-container {
+    width: calc(100% - 55px);
+  }
+
+  .loan-services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .loan-service-image {
+    aspect-ratio: 1.15 / 1;
+    min-height: 280px;
+  }
+
+  .loan-service-content {
+    padding: 23px 19px 19px;
+  }
+
+  .loan-service-content h3 {
+    font-size: 19px;
+  }
+
+  .loan-service-content p {
+    font-size: 12px;
+  }
+
+  /* Keep the content accessible without hover */
+  .loan-service-link {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .loan-service-content {
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 576px) {
+  .loan-services-section {
+    padding: 52px 0 58px;
+  }
+
+  .loan-services-container {
+    width: calc(100% - 34px);
+  }
+
+  .loan-services-header {
+    margin-bottom: 27px;
+  }
+
+  .loan-services-eyebrow {
+    gap: 9px;
+    margin-bottom: 12px;
+  }
+
+  .loan-services-eyebrow > span:nth-child(2) {
+    padding: 7px 17px;
+    font-size: 11px;
+  }
+
+  .loan-eyebrow-line {
+    width: 30px;
+  }
+
+  .loan-services-title {
+    font-size: clamp(27px, 7vw, 35px);
+    letter-spacing: -0.8px;
+  }
+
+  .loan-services-description {
+    max-width: 380px;
+    margin-top: 9px;
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .loan-services-grid {
+    grid-template-columns: 1fr;
+    gap: 19px;
+  }
+
+  .loan-service-card {
+    width: 100%;
+  }
+
+  .loan-service-image {
+    aspect-ratio: 1.2 / 1;
+    min-height: 250px;
+    border-radius: 16px;
+  }
+
+  .loan-service-content {
+    padding: 22px 20px 19px;
+    transform: translateY(0);
+  }
+
+  .loan-service-number {
+    margin-bottom: 5px;
+  }
+
+  .loan-service-content h3 {
+    font-size: 20px;
+  }
+
+  .loan-service-content p {
+    max-width: 340px;
+    font-size: 12px;
+    line-height: 1.65;
+  }
+
+  .loan-service-link {
+    min-height: 35px;
+    margin-top: 8px;
+    font-size: 12px;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .loan-service-arrow {
+    width: 55px;
+    height: 55px;
+    border-radius: 0 0 0 30px;
+  }
+
+  .loan-service-arrow svg {
+    width: 19px;
+    height: 19px;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 375px) {
+  .loan-services-section {
+    padding: 45px 0 50px;
+  }
+
+  .loan-services-container {
+    width: calc(100% - 26px);
+  }
+
+  .loan-services-title {
+    font-size: 27px;
+  }
+
+  .loan-services-description {
+    font-size: 12px;
+  }
+
+  .loan-services-grid {
+    gap: 15px;
+  }
+
+  .loan-service-image {
+    min-height: 235px;
+    aspect-ratio: 1.12 / 1;
+    border-radius: 14px;
+  }
+
+  .loan-service-content {
+    padding: 18px 16px 16px;
+  }
+
+  .loan-service-content h3 {
+    font-size: 18px;
+  }
+
+  .loan-service-content p {
+    font-size: 11px;
+  }
+
+  .loan-service-arrow {
+    width: 49px;
+    height: 49px;
+  }
+}
+
+/* ==========================================
+   TOUCH DEVICE FEEDBACK
+========================================== */
+
+@media (hover: none) {
+  .loan-service-card:active .loan-service-image {
+    transform: scale(0.985);
+  }
+
+  .loan-service-card:active .loan-service-image > img {
+    transform: scale(1.045);
+  }
+
+  .loan-service-card:active .loan-service-arrow {
+    color: #ffffff;
+    background: var(--loan-green);
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .loan-services-section *,
+  .loan-services-section *::before,
+  .loan-services-section *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .loan-services-section .loan-services-header,
+  .loan-services-section .loan-service-card {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

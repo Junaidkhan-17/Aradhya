@@ -1,0 +1,208 @@
+
+/* ================================
+   TRUST BENEFITS SECTION
+================================ */
+
+.aradhya-trust {
+  width: 100%;
+  padding: 22px 35px;
+  background: #fff3e8;
+  overflow: hidden;
+}
+
+/* ================================
+   CONTAINER
+================================ */
+
+.aradhya-trust__container {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+}
+
+/* ================================
+   ITEM
+================================ */
+
+.aradhya-trust__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  min-width: 0;
+  height: 45px;
+}
+
+/* ================================
+   CONTENT
+================================ */
+
+.aradhya-trust__content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 18px;
+  width: 100%;
+}
+
+.aradhya-trust__icon {
+  flex-shrink: 0;
+
+  width: 38px;
+  height: 38px;
+
+  color: #49236f;
+}
+
+.aradhya-trust__content p {
+  font-family: "Barlow", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+
+  color: #49236f;
+
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* ================================
+   DIVIDER
+================================ */
+
+.aradhya-trust__divider {
+  width: 1px;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  background: rgba(230, 163, 35, 0.45);
+  margin-left: 20px;
+}
+
+/* ================================
+   LAPTOP
+================================ */
+
+@media (max-width: 1200px) {
+  .aradhya-trust {
+    padding: 22px 25px;
+  }
+
+  .aradhya-trust__content {
+    gap: 12px;
+  }
+
+  .aradhya-trust__content p {
+    font-size: 14px;
+  }
+
+  .aradhya-trust__icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .aradhya-trust__divider {
+    margin-left: 12px;
+  }
+}
+
+/* ================================
+   TABLET
+================================ */
+
+@media (max-width: 768px) {
+  .aradhya-trust {
+    padding: 30px 25px;
+  }
+
+  .aradhya-trust__container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 25px;
+  }
+
+  .aradhya-trust__item {
+    height: auto;
+  }
+
+  .aradhya-trust__content {
+    justify-content: flex-start;
+  }
+
+  .aradhya-trust__divider {
+    display: none;
+  }
+
+  .aradhya-trust__content p {
+    white-space: normal;
+    font-size: 15px;
+  }
+}
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 576px) {
+  .aradhya-trust {
+    padding: 25px 18px;
+  }
+
+  .aradhya-trust__container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 15px;
+  }
+
+  .aradhya-trust__content {
+    gap: 10px;
+    align-items: center;
+  }
+
+  .aradhya-trust__icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .aradhya-trust__content p {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+}
+
+/* ================================
+   SMALL MOBILE
+================================ */
+
+@media (max-width: 380px) {
+  .aradhya-trust {
+    padding: 22px 12px;
+  }
+
+  .aradhya-trust__container {
+    gap: 20px 12px;
+  }
+
+  .aradhya-trust__icon {
+    width: 25px;
+    height: 25px;
+  }
+
+  .aradhya-trust__content p {
+    font-size: 12px;
+  }
+}
+
+/* ================================
+   ACCESSIBILITY
+================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .aradhya-trust__item {
+    transition: none;
+  }
+}

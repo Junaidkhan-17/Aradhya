@@ -1,24 +1,24 @@
 
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-
-
-
 // Pages
 import Home from "./Pages/Home";
+import Jewellery from "./Pages/Jewellery";
+import Banking from "./Pages/Banking";
 
 // Global Components
-import Navbar from "./components/Navbar/Navbar";
-import Footer from "./components/Footer/Footer";
+//import Navbar from "./components/Navbar/Navbar";
+//import Footer from "./components/Footer/Footer";
 
 function App() {
   return (
     <BrowserRouter>
-      <Navbar />
 
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/banking" element={<Banking />} />
+        <Route path="/jewellery" element={<Jewellery />} />
       </Routes>
-      <Footer />
+
     </BrowserRouter>
   );
 }

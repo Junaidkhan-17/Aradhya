@@ -1,0 +1,455 @@
+/* ================================
+   FOOTER
+================================ */
+
+.aradhya-footer {
+  width: 100%;
+  padding: 45px 35px 30px;
+  background: #fff9f3;
+  border-top: 2px solid #49236f;
+  overflow: hidden;
+}
+
+.aradhya-footer__container {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 1.35fr 0.75fr 0.75fr 1.2fr 1.3fr;
+
+  align-items: stretch;
+}
+
+/* ================================
+   BRAND
+================================ */
+
+.aradhya-footer__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  padding: 0 35px 0 15px;
+}
+
+.aradhya-footer__logo {
+  display: inline-block;
+  text-decoration: none;
+  margin-bottom: 20px;
+}
+
+.aradhya-footer__logo img {
+  display: block;
+  width: 210px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.aradhya-footer__tagline {
+  font-family: "Barlow", sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  color: #49236f;
+  margin: 0;
+}
+
+/* ================================
+   FOOTER COLUMNS
+================================ */
+
+.aradhya-footer__column,
+.aradhya-footer__newsletter {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  padding: 0 30px;
+
+  border-left: 1px solid #f1d7bb;
+}
+
+/* ================================
+   HEADINGS
+================================ */
+
+.aradhya-footer__column h3,
+.aradhya-footer__newsletter h3 {
+  font-family: "Barlow", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+
+  color: #49236f;
+
+  margin: 0 0 15px;
+}
+
+/* ================================
+   LINKS
+================================ */
+
+.aradhya-footer__column ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.aradhya-footer__column ul li {
+  margin-bottom: 4px;
+}
+
+.aradhya-footer__column ul li a {
+  font-family: "Barlow", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+
+  color: #282027;
+
+  text-decoration: none;
+
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.aradhya-footer__column ul li a:hover {
+  color: #e6a323;
+  transform: translateX(4px);
+}
+
+/* ================================
+   SOCIAL LINKS
+================================ */
+
+.aradhya-footer__social-links {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.aradhya-footer__social-links a {
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  color: #ffffff;
+  background: #e6a323;
+
+  text-decoration: none;
+
+  transition:
+    transform 0.4s ease,
+    background 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.aradhya-footer__social-links a svg {
+  width: 30px;
+  height: 30px;
+  stroke-width: 2;
+}
+
+.aradhya-footer__social-links a:hover {
+  transform: translateY(-5px) scale(1.1);
+
+  background: #49236f;
+
+  box-shadow: 0 8px 18px rgba(73, 35, 111, 0.2);
+}
+
+/* ================================
+   NEWSLETTER
+================================ */
+
+.aradhya-footer__newsletter p {
+  font-family: "Barlow", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+
+  color: #282027;
+
+  margin: 0 0 15px;
+}
+
+/* ================================
+   NEWSLETTER FORM
+================================ */
+
+.aradhya-footer__newsletter-form {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+
+  border: 2px solid #b6a4b8;
+  border-radius: 8px;
+
+  overflow: hidden;
+
+  background: #ffffff;
+
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.aradhya-footer__newsletter-form:focus-within {
+  border-color: #49236f;
+
+  box-shadow: 0 0 0 3px rgba(73, 35, 111, 0.08);
+}
+
+.aradhya-footer__newsletter-form input {
+  width: 100%;
+  min-width: 0;
+
+  padding: 11px 12px;
+
+  font-family: "Barlow", sans-serif;
+  font-size: 15px;
+
+  color: #49236f;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+}
+
+.aradhya-footer__newsletter-form input::placeholder {
+  color: #8a8088;
+}
+
+.aradhya-footer__newsletter-form button {
+  flex-shrink: 0;
+
+  width: 48px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+
+  color: #49236f;
+  background: #ffb517;
+
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.aradhya-footer__newsletter-form button:hover {
+  background: #e6a323;
+}
+
+.aradhya-footer__newsletter-form button svg {
+  transition: transform 0.3s ease;
+}
+
+.aradhya-footer__newsletter-form button:hover svg {
+  transform: translateX(4px);
+}
+
+/* ================================
+   LAPTOP
+================================ */
+
+@media (max-width: 1200px) {
+  .aradhya-footer__container {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 35px;
+  }
+
+  .aradhya-footer__brand {
+    padding-right: 25px;
+  }
+
+  .aradhya-footer__column,
+  .aradhya-footer__newsletter {
+    padding: 0 25px;
+  }
+
+  .aradhya-footer__newsletter {
+    grid-column: span 2;
+  }
+}
+
+/* ================================
+   TABLET
+================================ */
+
+@media (max-width: 768px) {
+  .aradhya-footer {
+    padding: 45px 25px 35px;
+  }
+
+  .aradhya-footer__container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 35px;
+  }
+
+  .aradhya-footer__brand {
+    padding: 0 20px 0 0;
+  }
+
+  .aradhya-footer__column,
+  .aradhya-footer__newsletter {
+    padding: 0 20px;
+  }
+
+  .aradhya-footer__newsletter {
+    grid-column: auto;
+  }
+
+  .aradhya-footer__social {
+    border-left: none;
+  }
+
+  .aradhya-footer__logo img {
+    width: 190px;
+  }
+}
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 576px) {
+  .aradhya-footer {
+    padding: 40px 18px 30px;
+  }
+
+  .aradhya-footer__container {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 30px;
+  }
+
+  .aradhya-footer__brand {
+    grid-column: 1 / -1;
+
+    padding: 0 0 25px;
+
+    border-bottom: 1px solid #f1d7bb;
+  }
+
+  .aradhya-footer__logo img {
+    width: 180px;
+  }
+
+  .aradhya-footer__tagline {
+    font-size: 16px;
+  }
+
+  .aradhya-footer__column,
+  .aradhya-footer__newsletter {
+    padding: 0 12px;
+  }
+
+  .aradhya-footer__quick-links {
+    border-left: none;
+  }
+
+  .aradhya-footer__column h3,
+  .aradhya-footer__newsletter h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+
+  .aradhya-footer__column ul li a {
+    font-size: 15px;
+  }
+
+  .aradhya-footer__social-links {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .aradhya-footer__social-links a {
+    width: 34px;
+    height: 34px;
+  }
+
+  .aradhya-footer__social-links a svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .aradhya-footer__newsletter p {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .aradhya-footer__newsletter-form input {
+    font-size: 13px;
+    padding: 10px 8px;
+  }
+
+  .aradhya-footer__newsletter-form button {
+    width: 40px;
+    height: 38px;
+  }
+}
+
+/* ================================
+   SMALL MOBILE
+================================ */
+
+@media (max-width: 380px) {
+  .aradhya-footer {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .aradhya-footer__container {
+    column-gap: 10px;
+    row-gap: 25px;
+  }
+
+  .aradhya-footer__column,
+  .aradhya-footer__newsletter {
+    padding: 0 8px;
+  }
+
+  .aradhya-footer__column h3,
+  .aradhya-footer__newsletter h3 {
+    font-size: 16px;
+  }
+
+  .aradhya-footer__column ul li a {
+    font-size: 14px;
+  }
+
+  .aradhya-footer__social-links {
+    gap: 8px;
+  }
+
+  .aradhya-footer__social-links a {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+/* ================================
+   ACCESSIBILITY
+================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .aradhya-footer__social-links a,
+  .aradhya-footer__column ul li a,
+  .aradhya-footer__newsletter-form,
+  .aradhya-footer__newsletter-form button,
+  .aradhya-footer__newsletter-form button svg {
+    transition: none;
+  }
+}
