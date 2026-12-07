@@ -5,13 +5,15 @@
 
 .topbar {
   width: 100%;
-  height: 30px;
-  min-height: 30px;
+  min-height: 42px;
   position: relative;
   z-index: 1000;
+
   background: #06482e;
   color: #ffffff;
+
   overflow: hidden;
+
   font-family: "Barlow", sans-serif;
 }
 
@@ -21,49 +23,100 @@
 
 .topbar-main {
   width: 100%;
+  min-height: 42px;
+
+  display: flex;
+  align-items: center;
+
   background: #06482e;
-  padding: 15px 0;
-
+  overflow: hidden;
 }
 
-.topbar-container {
-  width: min(100% - 64px, 1780px);
-  margin: 0 auto;
+/* ========================================
+   MARQUEE VIEWPORT
+======================================== */
+
+.topbar-marquee {
+  width: 100%;
+  min-width: 0;
 
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 25px;
+
+  overflow: hidden;
+  white-space: nowrap;
 }
 
-.topbar-left,
-.topbar-right {
+/* ========================================
+   MARQUEE TRACK
+======================================== */
+
+.topbar-marquee-track {
   display: flex;
   align-items: center;
-  gap: 22px;
+
+  width: max-content;
+  flex-shrink: 0;
+
+  animation: aaradhyaTopbarMarquee 32s linear infinite;
+
+  will-change: transform;
 }
 
-/* Contact Information */
+/* Pause when hovered or keyboard-focused */
+
+.topbar-marquee:hover .topbar-marquee-track,
+.topbar-marquee:focus-within .topbar-marquee-track {
+  animation-play-state: paused;
+}
+
+/* ========================================
+   MARQUEE CONTENT GROUP
+======================================== */
+
+.topbar-marquee-group {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  flex-shrink: 0;
+  gap: 32px;
+
+  padding-right: 32px;
+}
+
+/* ========================================
+   CONTACT INFORMATION
+======================================== */
 
 .topbar-info {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  margin-top: -20px;
+  justify-content: center;
+
+  flex-shrink: 0;
+  gap: 9px;
+
   color: #ffffff;
+
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.1px;
+  letter-spacing: 0.2px;
 
   white-space: nowrap;
   text-decoration: none;
 
-  transition: color 0.3s ease;
+  transition:
+    color 0.3s ease,
+    opacity 0.3s ease;
 }
 
 .topbar-info svg {
   flex-shrink: 0;
-  transition: transform 0.35s ease;
+
+  color: #e4c98c;
+
+  transition: transform 0.3s ease;
 }
 
 .topbar-info:hover {
@@ -74,85 +127,56 @@
   transform: translateY(-2px);
 }
 
-.topbar-info[href]:focus-visible {
+/* Keyboard accessibility */
+
+.topbar-info:focus-visible {
   outline: 2px solid #e4c98c;
   outline-offset: 5px;
-  border-radius: 2px;
+  border-radius: 3px;
 }
 
-/* Vertical Separators */
+/* ========================================
+   LOCATION
+======================================== */
+
+.topbar-location {
+  cursor: pointer;
+}
+
+.topbar-location:hover {
+  color: #e4c98c;
+}
+
+.topbar-location:hover svg {
+  transform: translateY(-2px);
+}
+
+/* ========================================
+   BUSINESS HOURS
+======================================== */
+
+.topbar-hours {
+  cursor: default;
+}
+
+/* ========================================
+   VERTICAL SEPARATORS
+======================================== */
 
 .topbar-separator {
   width: 1px;
-  height: 21px;
+  height: 19px;
+
   flex-shrink: 0;
+
   background: rgba(255, 255, 255, 0.35);
 }
 
 /* ========================================
-   ANNOUNCEMENT MARQUEE
+   CONTINUOUS RIGHT TO LEFT MARQUEE
 ======================================== */
 
-.topbar-marquee {
-  width: 100%;
-  overflow: hidden;
-  background: #083d29;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  padding: 7px 0;
-}
-
-.topbar-marquee-track {
-  display: flex;
-  width: max-content;
-  animation: aaradhyaMarquee 32s linear infinite;
-  will-change: transform;
-}
-
-.topbar-marquee:hover .topbar-marquee-track {
-  animation-play-state: paused;
-}
-
-.topbar-marquee-content {
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-  gap: 38px;
-  padding-right: 38px;
-}
-
-.marquee-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-
-  color: rgba(255, 255, 255, 0.88);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.6px;
-  white-space: nowrap;
-  text-transform: uppercase;
-}
-
-.marquee-divider {
-  color: #d9bc7a;
-  font-size: 12px;
-}
-
-.marquee-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #d9bc7a;
-  box-shadow: 0 0 9px rgba(217, 188, 122, 0.6);
-
-  animation: marqueePulse 1.8s ease-in-out infinite;
-}
-
-/* ========================================
-   ANIMATIONS
-======================================== */
-
-@keyframes aaradhyaMarquee {
+@keyframes aaradhyaTopbarMarquee {
   from {
     transform: translateX(0);
   }
@@ -162,102 +186,64 @@
   }
 }
 
-@keyframes marqueePulse {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-
-  50% {
-    opacity: 0.45;
-    transform: scale(0.75);
-  }
-}
-
 /* ========================================
-   LAPTOP RESPONSIVENESS
+   LARGE LAPTOP - 1200px
 ======================================== */
 
 @media (max-width: 1200px) {
-  .topbar-container {
-    width: calc(100% - 40px);
-    gap: 15px;
+  .topbar {
+    min-height: 40px;
   }
 
-  .topbar-left,
-  .topbar-right {
-    gap: 14px;
-  }
-
-  .topbar-info {
-    font-size: 13px;
-    gap: 7px;
-  }
-}
-
-/* ========================================
-   TABLET RESPONSIVENESS
-======================================== */
-
-@media (max-width: 991px) {
   .topbar-main {
-    padding: 13px 0;
+    min-height: 40px;
   }
 
-  .topbar-container {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px 25px;
+  .topbar-marquee-track {
+    animation-duration: 29s;
   }
 
-  .topbar-left,
-  .topbar-right {
-    justify-content: center;
-    gap: 15px;
-  }
-
-  .topbar-info {
-    font-size: 12px;
-  }
-
-  .topbar-separator {
-    height: 17px;
-  }
-
-  .topbar-marquee-content {
-    gap: 25px;
-    padding-right: 25px;
-  }
-}
-
-/* ========================================
-   MOBILE RESPONSIVENESS
-======================================== */
-
-@media (max-width: 576px) {
-  .topbar-main {
-    padding: 12px 0;
-  }
-
-  .topbar-container {
-    width: calc(100% - 28px);
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
-  }
-
-  .topbar-left,
-  .topbar-right {
-    width: 100%;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 10px 14px;
+  .topbar-marquee-group {
+    gap: 26px;
+    padding-right: 26px;
   }
 
   .topbar-info {
     font-size: 11px;
-    gap: 6px;
+    gap: 7px;
+  }
+
+  .topbar-info svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+/* ========================================
+   TABLET - 991px
+======================================== */
+
+@media (max-width: 991px) {
+  .topbar {
+    min-height: 39px;
+  }
+
+  .topbar-main {
+    min-height: 39px;
+  }
+
+  .topbar-marquee-track {
+    animation-duration: 25s;
+  }
+
+  .topbar-marquee-group {
+    gap: 23px;
+    padding-right: 23px;
+  }
+
+  .topbar-info {
+    font-size: 11px;
+    gap: 7px;
   }
 
   .topbar-info svg {
@@ -266,53 +252,120 @@
   }
 
   .topbar-separator {
-    height: 15px;
-  }
-
-  .topbar-marquee {
-    padding: 8px 0;
-  }
-
-  .topbar-marquee-track {
-    animation-duration: 25s;
-  }
-
-  .topbar-marquee-content {
-    gap: 20px;
-    padding-right: 20px;
-  }
-
-  .marquee-item {
-    font-size: 9px;
-    letter-spacing: 0.4px;
-  }
-
-  .marquee-divider {
-    font-size: 10px;
+    height: 16px;
   }
 }
 
 /* ========================================
-   SMALL MOBILE
+   MOBILE - 576px
 ======================================== */
 
-@media (max-width: 380px) {
-  .topbar-container {
-    width: calc(100% - 20px);
-    gap: 10px;
+@media (max-width: 576px) {
+  .topbar {
+    min-height: 36px;
   }
 
-  .topbar-left,
-  .topbar-right {
-    gap: 9px 11px;
+  .topbar-main {
+    min-height: 36px;
+  }
+
+  .topbar-marquee-track {
+    animation-duration: 22s;
+  }
+
+  .topbar-marquee-group {
+    gap: 19px;
+    padding-right: 19px;
   }
 
   .topbar-info {
+    gap: 6px;
     font-size: 10px;
+    letter-spacing: 0.1px;
+  }
+
+  .topbar-info svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .topbar-separator {
+    height: 14px;
+  }
+}
+
+/* ========================================
+   SMALL MOBILE - 380px
+======================================== */
+
+@media (max-width: 380px) {
+  .topbar {
+    min-height: 34px;
+  }
+
+  .topbar-main {
+    min-height: 34px;
+  }
+
+  .topbar-marquee-track {
+    animation-duration: 20s;
+  }
+
+  .topbar-marquee-group {
+    gap: 16px;
+    padding-right: 16px;
+  }
+
+  .topbar-info {
+    font-size: 9px;
+    gap: 5px;
+  }
+
+  .topbar-info svg {
+    width: 12px;
+    height: 12px;
   }
 
   .topbar-separator {
     height: 13px;
+  }
+}
+
+/* ========================================
+   VERY SMALL MOBILE - 320px
+======================================== */
+
+@media (max-width: 320px) {
+  .topbar {
+    min-height: 32px;
+  }
+
+  .topbar-main {
+    min-height: 32px;
+  }
+
+  .topbar-marquee-group {
+    gap: 14px;
+    padding-right: 14px;
+  }
+
+  .topbar-info {
+    font-size: 8.5px;
+  }
+
+  .topbar-info svg {
+    width: 11px;
+    height: 11px;
+  }
+}
+
+/* ========================================
+   TOUCH DEVICES
+======================================== */
+
+@media (hover: none) {
+  .topbar-marquee:hover .topbar-marquee-track {
+    animation-play-state: running;
   }
 }
 
@@ -326,37 +379,12 @@
     transform: none;
   }
 
-  .topbar-marquee-content[aria-hidden="true"] {
+  .topbar-marquee-group[aria-hidden="true"] {
     display: none;
-  }
-
-  .marquee-dot {
-    animation: none;
   }
 
   .topbar-info,
   .topbar-info svg {
     transition: none;
   }
-}
-
-
-/* ========================================
-   CLICKABLE EMAIL & LOCATION
-======================================== */
-
-.topbar-info[href] {
-  cursor: pointer;
-}
-
-.topbar-location {
-  cursor: pointer;
-}
-
-.topbar-location:hover {
-  color: #e4c98c;
-}
-
-.topbar-location:hover svg {
-  transform: translateY(-2px);
 }
