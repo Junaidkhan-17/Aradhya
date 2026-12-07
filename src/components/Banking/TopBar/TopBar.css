@@ -339,3 +339,24 @@
     transition: none;
   }
 }
+
+
+/* ========================================
+   CLICKABLE EMAIL & LOCATION
+======================================== */
+
+.topbar-info[href] {
+  cursor: pointer;
+}
+
+.topbar-location {
+  cursor: pointer;
+}
+
+.topbar-location:hover {
+  color: #e4c98c;
+}
+
+.topbar-location:hover svg {
+  transform: translateY(-2px);
+}

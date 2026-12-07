@@ -132,7 +132,7 @@ html {
   gap: 7px;
   padding: 12px 0;
 
-  color: #ffffff;
+  color: var(--navbar-accent, rgb(255, 157, 0));
 
   font-family: "Montserrat";
   font-style: normal;
@@ -215,7 +215,7 @@ html {
   gap: 12px;
   padding: 13px 12px;
 
-  color: #ffffff;
+  color: var(--navbar-accent, #e0bd83);
 
   font-family: "Montserrat";
   font-size: 13px;
@@ -238,7 +238,7 @@ html {
 
 .navbar-dropdown-link:hover,
 .navbar-dropdown-link.active {
-  color: var(--navbar-accent, #e0bd83);
+  color: var(--navbar-accent, #ff9d00);
   background: rgba(255, 255, 255, 0.08);
   padding-left: 17px;
 }
@@ -338,7 +338,11 @@ html {
    MOBILE DRAWER
 ========================================= */
 
+/* MUI Drawer panel */
+
 .navbar-mobile-drawer.MuiDrawer-paper {
+  position: relative;
+
   display: flex;
   flex-direction: column;
 
@@ -354,8 +358,11 @@ html {
   color: #ffffff;
   background: #122a25;
 
+  overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
+
+  box-shadow: -15px 0 50px rgba(0, 0, 0, 0.2);
 }
 
 /* Drawer Header */
@@ -389,17 +396,24 @@ html {
   height: 44px;
 
   color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 10px;
 
   transition:
     color 0.3s ease,
-    background 0.3s ease;
+    background 0.3s ease,
+    transform 0.3s ease;
 }
 
 .mobile-drawer-header .MuiIconButton-root:hover {
   color: #d5b176;
-  background: rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.mobile-drawer-header .MuiIconButton-root:active {
+  transform: scale(0.94);
 }
 
 /* =========================================
@@ -407,22 +421,29 @@ html {
 ========================================= */
 
 .mobile-navigation-list {
+  width: 100%;
   margin-top: 22px;
   padding: 0;
 }
+
+/* Navigation Links */
 
 .mobile-navigation-link.MuiListItemButton-root {
   display: flex;
   align-items: center;
   justify-content: space-between;
 
+  width: 100%;
   min-height: 56px;
   padding: 15px 10px;
 
-  color: #ffffff;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  color: #d4a964;
+  background: transparent;
 
-  font-family: "Montserrat";
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 7px;
+
+  font-family: "Montserrat", sans-serif;
   font-size: 15px;
   font-weight: 500;
 
@@ -457,12 +478,14 @@ html {
 
   color: #d5b176;
 
-  font-family: "Montserrat";
+  font-family: "Montserrat", sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1.8px;
   text-transform: uppercase;
 }
+
+/* Business Links */
 
 .mobile-business-link.MuiListItemButton-root {
   padding-left: 19px;
@@ -473,9 +496,12 @@ html {
 ========================================= */
 
 .mobile-drawer-footer {
+  width: 100%;
   margin-top: auto;
   padding-top: 32px;
 }
+
+/* Mobile Contact Button */
 
 .mobile-contact-button {
   display: flex;
@@ -484,14 +510,14 @@ html {
 
   gap: 10px;
   width: 100%;
-  min-height: 47px;
+  min-height: 53px;
 
   color: #ffffff;
   background: #2737bd;
 
   border-radius: 50px;
 
-  font-family: "Montserrat";
+  font-family: "Montserrat", sans-serif;
   font-size: 13px;
   font-weight: 600;
 
@@ -499,24 +525,31 @@ html {
 
   transition:
     background 0.3s ease,
-    transform 0.3s ease;
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .mobile-contact-button:hover {
   color: #ffffff;
   background: #18299e;
   transform: translateY(-2px);
+
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
 }
+
+/* Footer Text */
 
 .mobile-drawer-footer p {
   margin: 22px 0 0;
 
   color: #d5b176;
-  font-family: "Montserrat";
+
+  font-family: "Montserrat", sans-serif;
   font-size: 9px;
   font-weight: 500;
   letter-spacing: 1.7px;
   line-height: 1.7;
+
   text-align: center;
 }
 
@@ -602,13 +635,17 @@ html {
 
 @media (max-width: 768px) {
   .floating-navbar {
+    z-index: 1300;
     padding: 0 5%;
   }
 
   .navbar-inner {
     min-height: 76px;
+
     display: flex;
     justify-content: space-between;
+    align-items: center;
+
     gap: 12px;
   }
 
@@ -617,25 +654,35 @@ html {
     height: 65px;
   }
 
+  /* Hide desktop navigation */
+
   .navbar-navigation {
     display: none;
   }
 
+  /* Hide desktop contact to prevent overlap */
+
   .navbar-contact-button {
-    margin-left: auto;
-    min-height: 39px;
-    padding-left: 12px;
-    gap: 7px;
-    font-size: 11px;
+    display: none !important;
   }
 
-  .navbar-contact-icon {
-    width: 29px;
-    height: 29px;
-  }
+  /* Show mobile menu button */
 
   .mobile-menu-button.MuiIconButton-root {
     display: inline-flex;
+
+    position: relative;
+    z-index: 1301;
+
+    width: 45px;
+    height: 45px;
+  }
+
+  /* Mobile Drawer */
+
+  .navbar-mobile-drawer.MuiDrawer-paper {
+    width: min(86vw, 370px);
+    padding: 23px 22px;
   }
 }
 
@@ -649,52 +696,45 @@ html {
   }
 
   .navbar-inner {
-    min-height: 68px;
-    gap: 9px;
+    min-height: 70px;
+    gap: 10px;
   }
 
   .navbar-logo-rotator {
-    width: 112px;
+    width: 120px;
     height: 58px;
-  }
-
-  .navbar-contact-button {
-    min-height: 36px;
-    padding: 3px 4px 3px 10px;
-    gap: 5px;
-    font-size: 9px;
-  }
-
-  .navbar-contact-icon {
-    width: 27px;
-    height: 27px;
-  }
-
-  .navbar-contact-icon svg {
-    width: 14px;
-    height: 14px;
   }
 
   .mobile-menu-button.MuiIconButton-root {
-    width: 41px;
-    height: 41px;
+    width: 43px;
+    height: 43px;
   }
 
   .navbar-mobile-drawer.MuiDrawer-paper {
-    width: min(90vw, 360px);
-    padding: 20px;
+    width: min(88vw, 360px);
+    padding: 20px 19px;
   }
 
-  .mobile-drawer-header {
-    padding-bottom: 20px;
+  .navbar-mobile-drawer .mobile-drawer-header {
+    min-height: 72px;
+    padding-bottom: 17px;
   }
 
-  .mobile-logo-rotator {
-    height: 58px;
-  }
-
-  .mobile-navigation-list {
+  .navbar-mobile-drawer .mobile-navigation-list {
     margin-top: 20px;
+  }
+
+  .navbar-mobile-drawer .mobile-navigation-link.MuiListItemButton-root {
+    min-height: 53px;
+    font-size: 14px;
+  }
+
+  .navbar-mobile-drawer .mobile-business-heading {
+    padding-top: 22px;
+  }
+
+  .navbar-mobile-drawer .mobile-drawer-footer {
+    padding-top: 25px;
   }
 }
 
@@ -704,33 +744,33 @@ html {
 
 @media (max-width: 360px) {
   .navbar-inner {
-    min-height: 64px;
+    min-height: 66px;
     gap: 6px;
   }
 
   .navbar-logo-rotator {
-    width: 95px;
-    height: 52px;
-  }
-
-  .navbar-contact-button {
-    min-height: 33px;
-    padding-left: 8px;
-    font-size: 8px;
-  }
-
-  .navbar-contact-icon {
-    width: 24px;
-    height: 24px;
+    width: 105px;
+    height: 54px;
   }
 
   .mobile-menu-button.MuiIconButton-root {
-    width: 38px;
-    height: 38px;
+    width: 40px;
+    height: 40px;
   }
 
   .navbar-mobile-drawer.MuiDrawer-paper {
-    padding: 17px;
+    width: 90vw;
+    padding: 18px 16px;
+  }
+
+  .navbar-mobile-drawer .mobile-navigation-link.MuiListItemButton-root {
+    min-height: 50px;
+    font-size: 13px;
+  }
+
+  .navbar-mobile-drawer .mobile-contact-button {
+    min-height: 48px;
+    font-size: 12px;
   }
 }
 
@@ -772,5 +812,94 @@ html {
   .mobile-navigation-link.MuiListItemButton-root svg {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+  }
+
+  .navbar-mobile-drawer *,
+  .navbar-mobile-drawer *::before,
+  .navbar-mobile-drawer *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+
+/* =========================================
+   BUSINESS LOGO ROTATION - RESPONSIVE
+========================================= */
+
+.navbar-logo-rotator {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-shrink: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.rotating-navbar-logo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left center;
+  will-change: transform, opacity, filter;
+  backface-visibility: hidden;
+}
+
+/* Desktop */
+@media (min-width: 769px) {
+  .navbar-logo-rotator {
+    width: clamp(130px, 14vw, 175px);
+    height: 75px;
+  }
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .navbar-logo-rotator {
+    width: clamp(115px, 25vw, 140px);
+    height: 65px;
+  }
+
+  .mobile-logo-rotator {
+    width: clamp(110px, 35vw, 130px);
+    height: 65px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .navbar-logo-rotator {
+    width: 120px;
+    height: 58px;
+  }
+
+  .mobile-logo-rotator {
+    width: 115px;
+    height: 60px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 360px) {
+  .navbar-logo-rotator {
+    width: 105px;
+    height: 54px;
+  }
+
+  .mobile-logo-rotator {
+    width: 105px;
+    height: 55px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .rotating-navbar-logo {
+    will-change: auto;
   }
 }

@@ -22,13 +22,45 @@ import "./Navbar.css";
 
 import {
   getNavbarConfig,
+  navbarConfig,
   navigationItems,
 } from "./navbarConfig";
 
 const CONTACT_NUMBER = "+919372221118";
 const CONTACT_DISPLAY = "+91 93722 21118";
 
-// Animated business logo
+// All business logos in rotation order
+const businessLogos = [
+  navbarConfig.home,
+  navbarConfig.jewellery,
+  navbarConfig.bank,
+  navbarConfig.restaurant,
+  navbarConfig.astrology,
+];
+
+const LOGO_ROTATION_INTERVAL = 3000;
+
+const mobileLinkVariants = {
+  hidden: {
+    opacity: 0,
+    x: 25,
+    filter: "blur(4px)",
+  },
+  visible: {
+    opacity: 1,
+    x: 0,
+    filter: "blur(0px)",
+    transition: {
+      duration: 0.45,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+// ========================================
+// LOGO ROTATOR
+// ========================================
+
 const LogoRotator = ({ logo, label, mobile = false }) => {
   return (
     <div
@@ -71,22 +103,57 @@ const LogoRotator = ({ logo, label, mobile = false }) => {
   );
 };
 
+// ========================================
+// MAIN NAVBAR
+// ========================================
+
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [businessMenuOpen, setBusinessMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [logoIndex, setLogoIndex] = useState(0);
 
   const location = useLocation();
 
-  // Current business logo and accent
   const currentConfig = getNavbarConfig(location.pathname);
+
+  // Rotate logos only on the parent homepage.
+  // Individual business pages retain their own logo.
+  const isParentHome = location.pathname === "/";
+
+  const displayedConfig = isParentHome
+    ? businessLogos[logoIndex]
+    : currentConfig;
+
   const currentTheme = currentConfig.theme;
 
   const navbarStyle = {
     "--navbar-accent": currentTheme.accent,
   };
 
-  // Scroll detection
+  // ========================================
+  // AUTOMATIC LOGO ROTATION
+  // ========================================
+
+  useEffect(() => {
+    if (!isParentHome) {
+      setLogoIndex(0);
+      return;
+    }
+
+    const logoInterval = setInterval(() => {
+      setLogoIndex((prevIndex) => {
+        return (prevIndex + 1) % businessLogos.length;
+      });
+    }, LOGO_ROTATION_INTERVAL);
+
+    return () => clearInterval(logoInterval);
+  }, [isParentHome]);
+
+  // ========================================
+  // SCROLL DETECTION
+  // ========================================
+
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
@@ -103,7 +170,10 @@ const Navbar = () => {
     };
   }, []);
 
-  // Close menus after route changes
+  // ========================================
+  // CLOSE MENUS ON ROUTE CHANGE
+  // ========================================
+
   useEffect(() => {
     setMenuOpen(false);
     setBusinessMenuOpen(false);
@@ -120,6 +190,8 @@ const Navbar = () => {
 
   return (
     <>
+      {/* MAIN NAVBAR */}
+
       <motion.header
         className={`floating-navbar ${
           isScrolled ? "navbar-scrolled" : ""
@@ -135,7 +207,8 @@ const Navbar = () => {
       >
         <div className="navbar-inner">
 
-          {/* Brand Logo */}
+          {/* BRAND LOGO */}
+
           <NavLink
             to="/"
             className="navbar-brand"
@@ -143,12 +216,13 @@ const Navbar = () => {
             onClick={closeMenu}
           >
             <LogoRotator
-              logo={currentConfig.logo}
-              label={currentConfig.label}
+              logo={displayedConfig.logo}
+              label={displayedConfig.label}
             />
           </NavLink>
 
-          {/* Desktop Navigation */}
+          {/* DESKTOP NAVIGATION */}
+
           <nav
             className="navbar-navigation"
             aria-label="Main navigation"
@@ -163,14 +237,16 @@ const Navbar = () => {
               Home
             </NavLink>
 
-            {/* Businesses Dropdown */}
+            {/* BUSINESSES DROPDOWN */}
+
             <div className="navbar-dropdown">
               <button
                 type="button"
                 className={`navbar-link navbar-dropdown-trigger ${
                   navigationItems.some(
-                    (item) => location.pathname === item.path ||
-                    location.pathname.startsWith(`${item.path}/`)
+                    (item) =>
+                      location.pathname === item.path ||
+                      location.pathname.startsWith(`${item.path}/`)
                   )
                     ? "active"
                     : ""
@@ -180,6 +256,7 @@ const Navbar = () => {
                 onClick={toggleBusinessMenu}
               >
                 Our Businesses
+
                 <ChevronDown
                   size={15}
                   className={`dropdown-chevron ${
@@ -227,19 +304,22 @@ const Navbar = () => {
             </NavLink>
           </nav>
 
-          {/* Contact Button */}
+          {/* CONTACT BUTTON */}
+
           <a
             href={`tel:${CONTACT_NUMBER}`}
             className="navbar-contact-button"
             aria-label={`Call ${CONTACT_DISPLAY}`}
           >
             <span>{CONTACT_DISPLAY}</span>
+
             <span className="navbar-contact-icon">
               <Phone size={17} fill="currentColor" />
             </span>
           </a>
 
-          {/* Mobile Menu Button */}
+          {/* MOBILE MENU BUTTON */}
+
           <IconButton
             className="mobile-menu-button"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -249,31 +329,47 @@ const Navbar = () => {
           >
             {menuOpen ? <X size={25} /> : <Menu size={25} />}
           </IconButton>
+
         </div>
       </motion.header>
 
-      {/* Mobile Navigation Drawer */}
+      {/* MOBILE NAVIGATION DRAWER */}
+
       <Drawer
         anchor="right"
         open={menuOpen}
         onClose={closeMenu}
+        transitionDuration={{
+          enter: 420,
+          exit: 320,
+        }}
+        sx={{
+          zIndex: 1500,
+        }}
         ModalProps={{
           keepMounted: true,
         }}
         PaperProps={{
           id: "navbar-mobile-drawer",
           className: "navbar-mobile-drawer",
+          sx: {
+            backgroundColor: "#122a25",
+            color: "#ffffff",
+            width: "min(88vw, 380px)",
+            maxWidth: "100%",
+          },
         }}
       >
         <div className="mobile-drawer-header">
+
           <NavLink
             to="/"
             aria-label="Aradhya Group Home"
             onClick={closeMenu}
           >
             <LogoRotator
-              logo={currentConfig.logo}
-              label={currentConfig.label}
+              logo={displayedConfig.logo}
+              label={displayedConfig.label}
               mobile
             />
           </NavLink>
@@ -284,14 +380,21 @@ const Navbar = () => {
           >
             <X size={24} />
           </IconButton>
+
         </div>
+
+        {/* MOBILE NAVIGATION LINKS */}
 
         <nav aria-label="Mobile navigation">
           <List className="mobile-navigation-list">
 
+            {/* HOME */}
+
             <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
+              variants={mobileLinkVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{ delay: 0.08 }}
             >
               <ListItemButton
                 component={NavLink}
@@ -305,18 +408,27 @@ const Navbar = () => {
               </ListItemButton>
             </motion.div>
 
-            <div className="mobile-business-heading">
+            {/* BUSINESS HEADING */}
+
+            <motion.div
+              className="mobile-business-heading"
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.16, duration: 0.35 }}
+            >
               Our Businesses
-            </div>
+            </motion.div>
+
+            {/* BUSINESS LINKS */}
 
             {navigationItems.map((item, index) => (
               <motion.div
                 key={item.path}
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
+                variants={mobileLinkVariants}
+                initial="hidden"
+                animate="visible"
                 transition={{
-                  duration: 0.35,
-                  delay: index * 0.07,
+                  delay: 0.22 + index * 0.11,
                 }}
               >
                 <ListItemButton
@@ -331,10 +443,15 @@ const Navbar = () => {
               </motion.div>
             ))}
 
+            {/* ABOUT US */}
+
             <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.35, delay: 0.4 }}
+              variants={mobileLinkVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{
+                delay: 0.22 + navigationItems.length * 0.11,
+              }}
             >
               <ListItemButton
                 component={NavLink}
@@ -346,10 +463,14 @@ const Navbar = () => {
                 <ArrowUpRight size={19} />
               </ListItemButton>
             </motion.div>
+
           </List>
         </nav>
 
+        {/* MOBILE DRAWER FOOTER */}
+
         <div className="mobile-drawer-footer">
+
           <a
             href={`tel:${CONTACT_NUMBER}`}
             className="mobile-contact-button"
@@ -359,7 +480,9 @@ const Navbar = () => {
           </a>
 
           <p>ARADHYA GROUP OF BUSINESS</p>
+
         </div>
+
       </Drawer>
     </>
   );

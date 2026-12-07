@@ -1,131 +1,205 @@
+
 /* =========================================
    ARADHYA JEWELLERS - TOP BAR
+   FULL WIDTH CONTINUOUS MARQUEE
 ========================================= */
 
 .topbar {
   position: relative;
   z-index: 1001;
+
   width: 100%;
-  height: 34px;
+  height: 38px;
+
   overflow: hidden;
+
   background: #ffbd43;
   color: #321f30;
+
   border-bottom: 1px solid rgba(117, 75, 25, 0.12);
 }
 
-.topbar__container {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 4.5%;
-  gap: 25px;
-}
-
 /* =========================================
-   ANNOUNCEMENT TICKER
+   MARQUEE CONTAINER
 ========================================= */
 
 .topbar__ticker {
   position: relative;
-  flex: 1;
-  min-width: 0;
-  height: 100%;
-  overflow: hidden;
+
   display: flex;
   align-items: center;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+  white-space: nowrap;
 }
+
+/* =========================================
+   MARQUEE TRACK
+========================================= */
 
 .topbar__ticker-track {
   display: flex;
   align-items: center;
+
   width: max-content;
+  min-width: max-content;
+  height: 100%;
+
   flex-shrink: 0;
-  animation: topbar-marquee 27s linear infinite;
+
+  animation: topbar-marquee 32s linear infinite;
+
   will-change: transform;
 }
+
+/* Pause when hovering the marquee */
 
 .topbar__ticker:hover .topbar__ticker-track {
   animation-play-state: paused;
 }
 
+/* =========================================
+   MARQUEE GROUP
+========================================= */
+
+.topbar__marquee-group {
+  display: flex;
+  align-items: center;
+
+  flex-shrink: 0;
+
+  width: max-content;
+  height: 100%;
+
+  gap: 32px;
+  padding-right: 32px;
+
+  white-space: nowrap;
+}
+
+/* =========================================
+   ANNOUNCEMENT ITEMS
+========================================= */
+
 .topbar__announcement-group {
   display: flex;
   align-items: center;
+
   flex-shrink: 0;
-  gap: 10px;
-  padding-right: 65px;
+
+  gap: 15px;
+
   white-space: nowrap;
 }
 
 .topbar__announcement-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-family: "DM Sans", sans-serif;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.1px;
-}
 
-.topbar__separator {
-  color: #80552b;
-  font-size: 13px;
-  font-weight: 500;
-}
+  gap: 15px;
 
-@keyframes topbar-marquee {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-/* =========================================
-   SOCIAL LINKS
-========================================= */
-
-.topbar__social {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  flex-shrink: 0;
-  gap: 12px;
-  height: 100%;
-  padding-left: 18px;
-  background: #ffbd43;
-}
-
-.topbar__social-label {
   font-family: "DM Sans", sans-serif;
   font-size: 12px;
   font-weight: 700;
+
+  letter-spacing: 0.25px;
+
+  color: #ffffff;
+
   white-space: nowrap;
 }
+
+.topbar__separator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #ffffff;
+
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* =========================================
+   MAJOR SEPARATOR
+========================================= */
+
+.topbar__major-separator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  color: #80552b;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* =========================================
+   SOCIAL MEDIA SECTION
+========================================= */
+
+.topbar__social {
+  display: flex;
+  align-items: center;
+
+  flex-shrink: 0;
+
+  gap: 13px;
+
+  height: 100%;
+
+  white-space: nowrap;
+}
+
+/* Follow Us Text */
+
+.topbar__social-label {
+  font-family: "DM Sans", sans-serif;
+
+  font-size: 12px;
+  font-weight: 800;
+
+  color: #ffffff;
+
+  white-space: nowrap;
+}
+
+/* Social Icons Container */
 
 .topbar__social-links {
   display: flex;
   align-items: center;
+
+  flex-shrink: 0;
+
   gap: 9px;
 }
 
+/* Individual Social Icon */
+
 .topbar__social-link {
-  width: 27px;
-  height: 27px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+
   flex-shrink: 0;
+
+  width: 27px;
+  height: 27px;
+
   border-radius: 50%;
-  color: #623d2a;
-  background: rgba(174, 111, 30, 0.13);
+
+  color: #000000;
+  background: rgb(255, 255, 255);
+
   text-decoration: none;
+
   transition:
     color 0.3s ease,
     background 0.3s ease,
@@ -133,12 +207,30 @@
     box-shadow 0.3s ease;
 }
 
+/* Animated Icon */
+
+.topbar__social-animation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 20px;
+  height: 20px;
+}
+
+/* Social Hover */
+
 .topbar__social-link:hover {
   color: #fff8e9;
+
   background: #633c29;
-  transform: translateY(-3px);
+
+  transform: translateY(-2px);
+
   box-shadow: 0 4px 10px rgba(77, 46, 24, 0.2);
 }
+
+/* Accessibility */
 
 .topbar__social-link:focus-visible {
   outline: 2px solid #633c29;
@@ -146,28 +238,52 @@
 }
 
 /* =========================================
+   RIGHT TO LEFT MARQUEE ANIMATION
+========================================= */
+
+@keyframes topbar-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* =========================================
    LARGE LAPTOP
 ========================================= */
 
 @media (max-width: 1200px) {
-  .topbar__container {
-    padding: 0 3.5%;
-    gap: 18px;
+  .topbar {
+    height: 37px;
+  }
+
+  .topbar__ticker-track {
+    animation-duration: 29s;
+  }
+
+  .topbar__marquee-group {
+    gap: 27px;
+    padding-right: 27px;
   }
 
   .topbar__announcement-group {
-    gap: 9px;
-    padding-right: 50px;
+    gap: 12px;
   }
 
   .topbar__announcement-item {
     font-size: 11.5px;
-    gap: 9px;
+    gap: 12px;
   }
 
   .topbar__social {
-    gap: 10px;
-    padding-left: 14px;
+    gap: 11px;
+  }
+
+  .topbar__social-links {
+    gap: 8px;
   }
 }
 
@@ -176,32 +292,34 @@
 ========================================= */
 
 @media (max-width: 992px) {
-  .topbar__container {
-    padding: 0 3%;
-    gap: 12px;
+  .topbar {
+    height: 36px;
   }
 
   .topbar__ticker-track {
-    animation-duration: 24s;
+    animation-duration: 27s;
+  }
+
+  .topbar__marquee-group {
+    gap: 23px;
+    padding-right: 23px;
   }
 
   .topbar__announcement-group {
-    gap: 8px;
-    padding-right: 40px;
+    gap: 10px;
   }
 
   .topbar__announcement-item {
     font-size: 11px;
-    gap: 8px;
-  }
-
-  .topbar__social {
-    gap: 8px;
-    padding-left: 10px;
+    gap: 10px;
   }
 
   .topbar__social-label {
     font-size: 11px;
+  }
+
+  .topbar__social {
+    gap: 9px;
   }
 
   .topbar__social-links {
@@ -220,58 +338,55 @@
 
 @media (max-width: 767px) {
   .topbar {
-    height: 38px;
-  }
-
-  .topbar__container {
-    padding: 0 14px;
-    gap: 8px;
-  }
-
-  .topbar__ticker {
-    flex: 1;
-    min-width: 0;
+    height: 35px;
   }
 
   .topbar__ticker-track {
-    animation-duration: 21s;
+    animation-duration: 24s;
+  }
+
+  .topbar__marquee-group {
+    gap: 20px;
+    padding-right: 20px;
   }
 
   .topbar__announcement-group {
-    gap: 7px;
-    padding-right: 35px;
+    gap: 9px;
   }
 
   .topbar__announcement-item {
-    font-size: 10px;
-    gap: 7px;
+    font-size: 10.5px;
+    gap: 9px;
   }
 
   .topbar__separator {
+    font-size: 9px;
+  }
+
+  .topbar__major-separator {
     font-size: 11px;
   }
 
   .topbar__social {
-    gap: 7px;
-    padding-left: 8px;
+    gap: 8px;
   }
 
   .topbar__social-label {
-    font-size: 10px;
+    font-size: 10.5px;
   }
 
   .topbar__social-links {
-    gap: 5px;
+    gap: 6px;
   }
 
   .topbar__social-link {
-    width: 25px;
-    height: 25px;
+    width: 24px;
+    height: 24px;
   }
 
-  .topbar__social-link svg {
-    width: 13px;
-    height: 13px;
+  .topbar__social-animation {
+    width: 17px;
+    height: 17px;
   }
 }
 
@@ -281,72 +396,57 @@
 
 @media (max-width: 480px) {
   .topbar {
-    height: 56px;
-  }
-
-  .topbar__container {
-    flex-direction: column;
-    justify-content: center;
-    align-items: stretch;
-    gap: 4px;
-    padding: 5px 13px;
-  }
-
-  /* Announcement */
-
-  .topbar__ticker {
-    flex: none;
-    width: 100%;
-    height: 25px;
+    height: 34px;
   }
 
   .topbar__ticker-track {
-    animation-duration: 19s;
+    animation-duration: 21s;
+  }
+
+  .topbar__marquee-group {
+    gap: 17px;
+    padding-right: 17px;
   }
 
   .topbar__announcement-group {
-    gap: 6px;
-    padding-right: 35px;
+    gap: 8px;
   }
 
   .topbar__announcement-item {
     font-size: 10px;
-    gap: 6px;
+    gap: 8px;
+
+    letter-spacing: 0.1px;
   }
 
   .topbar__separator {
-    font-size: 11px;
+    font-size: 8px;
   }
 
-  /* Social */
+  .topbar__major-separator {
+    font-size: 10px;
+  }
 
   .topbar__social {
-    width: 100%;
-    height: 21px;
-    justify-content: center;
-    gap: 8px;
-    padding: 0;
-    background: transparent;
+    gap: 7px;
   }
 
   .topbar__social-label {
-    font-size: 9px;
-    letter-spacing: 0.3px;
+    font-size: 10px;
   }
 
   .topbar__social-links {
-    gap: 9px;
+    gap: 6px;
   }
 
   .topbar__social-link {
-    width: 22px;
-    height: 22px;
-    background: rgba(174, 111, 30, 0.17);
+    width: 23px;
+    height: 23px;
   }
 
-  .topbar__social-link svg {
-    width: 12px;
-    height: 12px;
+  .topbar__social-animation {
+    width: 16px;
+    height: 16px;
   }
 }
 
@@ -356,38 +456,24 @@
 
 @media (max-width: 375px) {
   .topbar {
-    height: 54px;
-  }
-
-  .topbar__container {
-    padding: 4px 10px;
-    gap: 3px;
-  }
-
-  .topbar__ticker {
-    height: 24px;
+    height: 32px;
   }
 
   .topbar__ticker-track {
-    animation-duration: 18s;
+    animation-duration: 19s;
+  }
+
+  .topbar__marquee-group {
+    gap: 14px;
+    padding-right: 14px;
   }
 
   .topbar__announcement-group {
-    gap: 5px;
-    padding-right: 25px;
+    gap: 7px;
   }
 
   .topbar__announcement-item {
     font-size: 9.5px;
-    gap: 5px;
-  }
-
-  .topbar__separator {
-    font-size: 10px;
-  }
-
-  .topbar__social {
-    height: 21px;
     gap: 7px;
   }
 
@@ -396,7 +482,7 @@
   }
 
   .topbar__social-links {
-    gap: 7px;
+    gap: 5px;
   }
 
   .topbar__social-link {
@@ -411,30 +497,29 @@
 
 @media (max-width: 360px) {
   .topbar {
-    height: 52px;
+    height: 31px;
   }
 
-  .topbar__container {
-    padding-right: 8px;
-    padding-left: 8px;
+  .topbar__ticker-track {
+    animation-duration: 18s;
+  }
+
+  .topbar__marquee-group {
+    gap: 12px;
+    padding-right: 12px;
   }
 
   .topbar__announcement-group {
-    gap: 5px;
-    padding-right: 22px;
+    gap: 6px;
   }
 
   .topbar__announcement-item {
     font-size: 9px;
-    gap: 5px;
-  }
-
-  .topbar__separator {
-    font-size: 9px;
-  }
-
-  .topbar__social-links {
     gap: 6px;
+  }
+
+  .topbar__social-label {
+    font-size: 8.5px;
   }
 
   .topbar__social-link {
@@ -455,13 +540,14 @@
 
   .topbar__social-link:active {
     transform: scale(0.92);
-    background: #633c29;
+
     color: #fff8e9;
+    background: #633c29;
   }
 }
 
 /* =========================================
-   ACCESSIBILITY - REDUCED MOTION
+   REDUCED MOTION ACCESSIBILITY
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {

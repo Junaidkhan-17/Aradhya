@@ -5,50 +5,65 @@ import {
   Mail,
   MapPin,
   Clock,
-  ArrowUpRight,
 } from "lucide-react";
 
 import "./TopBar.css";
 
 const TopBar = () => {
+  const email = "aradhyagoldcrcobank@gmail.com";
+  const location = "Nagpur, Maharashtra, India";
+
+  const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    location
+  )}`;
+
+  const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+    email
+  )}`;
+
   return (
     <div className="topbar">
-
-      {/* Main Contact Bar */}
       <div className="topbar-main">
         <div className="topbar-container">
 
           {/* Left Contact Information */}
           <div className="topbar-left">
-
             <a
-              href="tel:+917123456789"
+              href="tel:+918806281118"
               className="topbar-info"
               aria-label="Call Aaradhya Banking"
             >
               <Phone size={16} strokeWidth={2.5} />
-              <span>+91 7123 456789</span>
+              <span>+91 8806281118</span>
             </a>
 
             <span className="topbar-separator"></span>
 
             <a
-              href="mailto:info@aaradhyabank.in"
+              href={gmailUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="topbar-info"
+              aria-label={`Send email to ${email} using Gmail`}
             >
               <Mail size={17} strokeWidth={2.2} />
-              <span>info@aaradhyabank.in</span>
+              <span>{email}</span>
             </a>
-
           </div>
 
           {/* Right Contact Information */}
           <div className="topbar-right">
 
-            <div className="topbar-info topbar-location">
+            <a
+              href={googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="topbar-info topbar-location"
+              aria-label="View Nagpur Maharashtra on Google Maps"
+            >
               <MapPin size={17} fill="currentColor" />
               <span>Nagpur, Maharashtra</span>
-            </div>
+            </a>
 
             <span className="topbar-separator"></span>
 
@@ -58,11 +73,8 @@ const TopBar = () => {
             </div>
 
           </div>
-
         </div>
       </div>
-      
-
     </div>
   );
 };
