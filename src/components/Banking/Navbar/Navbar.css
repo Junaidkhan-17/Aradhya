@@ -15,14 +15,12 @@
 
 .aaradhya-navbar {
   width: 100%;
-  min-height: 52px;
-  padding: 12px clamp(25px, 3.5vw, 15px);
-
+  height: 80px;
+  padding: 12px clamp(35px, 3.2vw, 15px);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 30px;
-
   position: relative;
   background: #ffffff;
   border-bottom: 1px solid rgba(6, 72, 46, 0.08);
@@ -119,7 +117,7 @@
 ========================================== */
 
 .aaradhya-navbar-contact {
-    width: 173px;
+  width: 233px;
   min-height: 52px;
   padding: 0 26px;
 

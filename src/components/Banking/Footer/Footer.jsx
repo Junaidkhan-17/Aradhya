@@ -8,16 +8,17 @@ import {
   Clock,
 } from "lucide-react";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import UseAnimations from "react-useanimations";
 
-import {
-  faFacebookF,
-  faInstagram,
-  faWhatsapp,
-  faLinkedinIn,
-} from "@fortawesome/free-brands-svg-icons";
+import facebook from "react-useanimations/lib/facebook";
+import instagram from "react-useanimations/lib/instagram";
+import messageCircle from "react-useanimations/lib/messageCircle";
 
 import "./Footer.css";
+
+/* ==========================================
+   QUICK LINKS
+========================================== */
 
 const quickLinks = [
   { label: "Home", href: "#home" },
@@ -28,6 +29,10 @@ const quickLinks = [
   { label: "Contact Us", href: "#contact" },
 ];
 
+/* ==========================================
+   SERVICES
+========================================== */
+
 const services = [
   { label: "Savings Account", href: "#services" },
   { label: "Fixed Deposit (FD)", href: "#deposit-schemes" },
@@ -36,6 +41,10 @@ const services = [
   { label: "Personal Loan", href: "#loan-schemes" },
   { label: "Business Loan", href: "#loan-schemes" },
 ];
+
+/* ==========================================
+   CONTACT DETAILS
+========================================== */
 
 const contactDetails = [
   {
@@ -77,37 +86,38 @@ const contactDetails = [
   },
 ];
 
-// Add the official social profile URLs when available.
-// Empty URLs are intentionally not rendered.
+/* ==========================================
+   SOCIAL MEDIA LINKS
+========================================== */
+
 const socialLinks = [
   {
-    label: "Facebook",
-    icon: faFacebookF,
-    href: "",
+    name: "Facebook",
+    href: "https://www.facebook.com/share/1Bhkif1FVf/?mibextid=wwXIfr",
+    icon: facebook,
   },
   {
-    label: "Instagram",
-    icon: faInstagram,
-    href: "",
+    name: "Instagram",
+    href: "https://www.instagram.com/aradhya_jewellers?dmpr=MXR4M2U5bHN4cHQ4OQ%3D%3D&utm_source=qr",
+    icon: instagram,
   },
   {
-    label: "WhatsApp",
-    icon: faWhatsapp,
-    href: "https://wa.me/919372221118",
-  },
-  {
-    label: "LinkedIn",
-    icon: faLinkedinIn,
-    href: "",
+    name: "Whatsapp",
+    href: "https://wa.me/919372221118?text=Hello%2C%20I%20would%20like%20to%20know%20more.",
+    icon: messageCircle,
   },
 ];
+
+/* ==========================================
+   FOOTER COMPONENT
+========================================== */
 
 const Footer = () => {
   const footerRef = useRef(null);
 
-  // ==========================================
-  // FOOTER SCROLL REVEAL
-  // ==========================================
+  /* ==========================================
+     FOOTER SCROLL REVEAL
+  ========================================== */
 
   useEffect(() => {
     const footer = footerRef.current;
@@ -189,30 +199,25 @@ const Footer = () => {
             {/* SOCIAL MEDIA */}
 
             <div className="footer-social-links">
-              {socialLinks
-                .filter((social) => social.href)
-                .map((social, index) => {
-                  const Icon = social.icon;
-
-                  return (
-                    <a
-                      key={social.label}
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="footer-social-link"
-                      aria-label={social.label}
-                      style={{
-                        "--social-delay": `${0.55 + index * 0.12}s`,
-                      }}
-                    >
-                      <FontAwesomeIcon
-          icon={social.icon}
-          className="footer-social-icon"
-        />
-                    </a>
-                  );
-                })}
+              {socialLinks.map((social, index) => (
+                <a
+                  key={social.name}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="footer-social-link"
+                  aria-label={social.name}
+                  style={{
+                    "--social-delay": `${0.55 + index * 0.12}s`,
+                  }}
+                >
+                  <UseAnimations
+                    animation={social.icon}
+                    size={20}
+                    className="footer-social-animation"
+                  />
+                </a>
+              ))}
             </div>
           </div>
 
@@ -339,7 +344,7 @@ const Footer = () => {
 
         <div className="footer-bottom footer-reveal">
           <p>
-            © {currentYear}{" "}
+            ©
             <strong>
               Aaradhya Mahila Urban Credit Co-op Society Ltd.
             </strong>{" "}
