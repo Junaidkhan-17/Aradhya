@@ -3,10 +3,11 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Phone, Menu, X } from "lucide-react";
 import jewellerlogo1 from "../../../assets/jewellerlogo1.png";
+import { useNavigate } from "react-router-dom";
 import "./Navbar.css";
 
 const navLinks = [
-  { name: "Home", id: "home"},
+  { name: "Home", href: "/", isHome: true },
   { name: "Collection", id: "collections" },
   { name: "Services", id: "discover" },
   { name: "EMI Offers", id: "emi-offers" },
@@ -14,12 +15,24 @@ const navLinks = [
 ];
 
 function Navbar() {
+  const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const handleNavigation = (id) => {
+  const handleNavigation = (link) => {
     setMenuOpen(false);
 
-    const section = document.getElementById(id);
+    // Navigate to the main Aradhya Group homepage
+    if (link.isHome) {
+      navigate("/");
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+      return;
+    }
+
+    // Scroll to Jewellery page sections
+    const section = document.getElementById(link.id);
 
     if (section) {
       section.scrollIntoView({
@@ -39,7 +52,15 @@ function Navbar() {
           initial={{ opacity: 0, x: -35 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.7, ease: "easeOut" }}
-          onClick={() => handleNavigation("home")}
+          onClick={() => navigate("/")}
+          role="link"
+          tabIndex={0}
+          aria-label="Go to Aradhya Group homepage"
+          onKeyDown={(event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              navigate("/");
+            }
+          }}
         >
           <img
             src={jewellerlogo1}
@@ -51,9 +72,10 @@ function Navbar() {
         <div className="aradhya-navbar__links">
           {navLinks.map((link, index) => (
             <motion.button
-              key={link.id}
+              key={link.name}
+              type="button"
               className="aradhya-navbar__link"
-              onClick={() => handleNavigation(link.id)}
+              onClick={() => handleNavigation(link)}
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
@@ -86,9 +108,11 @@ function Navbar() {
 
         {/* MOBILE MENU BUTTON */}
         <button
+          type="button"
           className="aradhya-navbar__menu-toggle"
-          onClick={() => setMenuOpen(!menuOpen)}
+          onClick={() => setMenuOpen((prev) => !prev)}
           aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+          aria-expanded={menuOpen}
         >
           {menuOpen ? <X size={25} /> : <Menu size={25} />}
         </button>
@@ -106,7 +130,8 @@ function Navbar() {
           >
             {navLinks.map((link, index) => (
               <motion.button
-                key={link.id}
+                key={link.name}
+                type="button"
                 className="aradhya-navbar__mobile-link"
                 initial={{ opacity: 0, x: -15 }}
                 animate={{ opacity: 1, x: 0 }}
@@ -114,7 +139,7 @@ function Navbar() {
                   delay: index * 0.05,
                   duration: 0.25,
                 }}
-                onClick={() => handleNavigation(link.id)}
+                onClick={() => handleNavigation(link)}
               >
                 {link.name}
               </motion.button>
@@ -123,6 +148,7 @@ function Navbar() {
             <a
               href="tel:+917972326562"
               className="aradhya-navbar__mobile-contact"
+              onClick={() => setMenuOpen(false)}
             >
               <Phone size={18} />
               <span>+91 79723 26562</span>
