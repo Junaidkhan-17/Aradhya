@@ -10,6 +10,7 @@ import {
   ShieldCheck,
   TrendingUp,
 } from "lucide-react";
+import openingimage from "../../../assets/openingimage.png";
 
 import "./About.css";
 
@@ -98,7 +99,7 @@ const About = () => {
 
           <div className="aaradhya-about-image-frame">
             <img
-              src="/images/banking-about.jpg"
+              src={openingimage}
               alt="Aaradhya Mahila Urban Credit Co-operative Society branch"
               className="aaradhya-about-image"
               loading="lazy"

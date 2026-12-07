@@ -2,6 +2,12 @@
 import React, { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import "./LoanServices.css";
+import service1 from "../../../assets/service1.png";
+import service2 from "../../../assets/service2.png";
+import service3 from "../../../assets/service3.png";
+import service4 from "../../../assets/service4.png";
+import service5 from "../../../assets/service5.png";
+import service6 from "../../../assets/service6.png";
 
 const loanServices = [
   {
@@ -9,7 +15,7 @@ const loanServices = [
     title: "Personal Loan",
     description:
       "Hassle-free funds for medical emergencies, weddings or personal needs with minimal documentation.",
-    image: "/assets/loans/personal-loan.jpg",
+    image: service1,
     alt: "Family planning their personal savings",
   },
   {
@@ -17,7 +23,7 @@ const loanServices = [
     title: "Business & MSME",
     description:
       "Working capital and expansion support designed to help small businesses and shopkeepers grow.",
-    image: "/assets/loans/business-msme.jpg",
+    image: service2,
     alt: "Business professionals discussing financial growth",
   },
   {
@@ -25,7 +31,7 @@ const loanServices = [
     title: "Mahila Udyog",
     description:
       "Special credit facility empowering women entrepreneurs to start or scale their enterprises.",
-    image: "/assets/loans/mahila-udyog.jpg",
+    image: service3,
     alt: "Women participating in a community enterprise",
   },
   {
@@ -33,7 +39,7 @@ const loanServices = [
     title: "Gold Loan",
     description:
       "Instant liquidity against your gold ornaments with applicable safety and repayment options.",
-    image: "/assets/loans/gold-loan.jpg",
+    image: service4,
     alt: "Gold ornaments being evaluated",
   },
   {
@@ -41,7 +47,7 @@ const loanServices = [
     title: "Home Loan",
     description:
       "Fulfill your dream of owning a home with affordable housing finance options.",
-    image: "/assets/loans/home-loan.jpg",
+    image: service5,
     alt: "Model home and house keys",
   },
   {
@@ -49,7 +55,7 @@ const loanServices = [
     title: "Vehicle Loan",
     description:
       "Drive your dream car or bike with vehicle financing options.",
-    image: "/assets/loans/vehicle-loan.jpg",
+    image: service6,
     alt: "Vehicle and financial documents",
   },
 ];
