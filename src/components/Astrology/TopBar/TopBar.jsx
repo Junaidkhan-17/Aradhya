@@ -8,14 +8,14 @@ const topBarItems = [
   {
     id: "phone",
     icon: Phone,
-    content: "+91 7123 456789",
-    href: "tel:+917123456789",
+    content: "+917620953188",
+    href: "tel:917620953188",
   },
   {
     id: "email",
     icon: Mail,
-    content: "info@aaradhyaastrology.in",
-    href: "mailto:info@aaradhyaastrology.in",
+    content: "Aradhyaastro55@gmail.com",
+    href: "mailto:Aradhyaastro55@gmail.com",
   },
   {
     id: "location",
