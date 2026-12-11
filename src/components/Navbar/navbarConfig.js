@@ -106,7 +106,7 @@ export const getNavbarConfig = (pathname) => {
     return navbarConfig.restaurant;
   }
 
-  if (pathname.startsWith("/astrology")) {
+  if (pathname.startsWith("/astrology") || pathname.startsWith("/astrology")) {
     return navbarConfig.astrology;
   }
 

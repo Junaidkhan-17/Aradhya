@@ -1,0 +1,627 @@
+
+/* ==========================================
+   ARADHYA ASTROLOGY - WHY CHOOSE US
+========================================== */
+
+.astrology-why-section {
+  --why-gold: #f5c65e;
+  --why-gold-light: #ffe7a0;
+  --why-white: #fffaf3;
+  --why-purple: #190525;
+
+  width: 100%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 75px 0 225px;
+
+  /* ADD YOUR BACKGROUND IMAGE */
+  background-image: url("../../../assets/astrochoosebg.jpeg");
+  background-size: cover ;
+  background-position: center 100%;
+  background-repeat: no-repeat;
+
+  color: var(--why-white);
+}
+
+/* ==========================================
+   BACKGROUND OVERLAY
+========================================== */
+
+
+
+/* ==========================================
+   MAIN CONTAINER
+========================================== */
+
+.astrology-why-container {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 45px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================
+   SECTION HEADER
+========================================== */
+
+.astrology-why-header {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.astrology-why-header h2 {
+  margin: 0;
+
+  color: var(--why-white);
+  font-family: "Playfair Display", serif;
+  font-size: clamp(39px, 4vw, 55px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.astrology-why-header h2 span {
+  color: var(--why-gold);
+}
+
+/* ==========================================
+   DECORATIVE OM DIVIDER
+========================================== */
+
+.astrology-why-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin: 12px auto 10px;
+}
+
+.astrology-why-line {
+  width: 145px;
+  height: 2px;
+  position: relative;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--why-gold),
+    var(--why-gold)
+  );
+}
+
+.astrology-why-line:first-child::before,
+.astrology-why-line:last-child::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  background: var(--why-gold);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.astrology-why-line:first-child::before {
+  left: 0;
+}
+
+.astrology-why-line:last-child::after {
+  right: 0;
+}
+
+.astrology-why-line:last-child {
+  background: linear-gradient(
+    90deg,
+    var(--why-gold),
+    var(--why-gold),
+    transparent
+  );
+}
+
+.astrology-why-om {
+  color: var(--why-gold);
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1;
+  text-shadow: 0 0 15px rgba(245, 198, 94, 0.35);
+}
+
+/* ==========================================
+   INTRODUCTION
+========================================== */
+
+.astrology-why-description {
+  max-width: 790px;
+  margin: 0 auto;
+  text-align: center;
+
+  color: rgba(255, 250, 243, 0.95);
+  font-family: "DM Sans", sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.65;
+}
+
+/* ==========================================
+   FEATURES MAIN GRID
+========================================== */
+
+.astrology-why-features {
+  width: 100%;
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr) 1px
+    minmax(0, 1fr) 1px
+    minmax(0, 1fr) 1px
+    minmax(0, 1fr) 1px
+    minmax(0, 1fr);
+
+  align-items: center;
+  gap: 20px;
+  margin-top: 65px;
+}
+
+/* ==========================================
+   FEATURE CARD
+========================================== */
+
+.astrology-why-card {
+  min-width: 0;
+  min-height: 245px;
+  padding: 5px 8px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+
+  text-align: center;
+  position: relative;
+
+  border-radius: 18px;
+
+  transition:
+    background 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.astrology-why-card:hover {
+  background: rgba(255, 255, 255, 0.035);
+  box-shadow: 0 0 30px rgba(245, 198, 94, 0.06);
+}
+
+/* ==========================================
+   FEATURE ICON CIRCLE
+========================================== */
+
+.astrology-why-icon {
+  width: 108px;
+  height: 108px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 2px solid var(--why-gold);
+  border-radius: 50%;
+
+  color: var(--why-gold);
+  background: rgba(255, 215, 130, 0.025);
+
+  box-shadow:
+    0 0 12px rgba(245, 198, 94, 0.12),
+    inset 0 0 12px rgba(245, 198, 94, 0.05);
+
+  transition:
+    transform 0.45s ease,
+    background 0.4s ease,
+    box-shadow 0.4s ease,
+    color 0.4s ease;
+}
+
+.astrology-why-card:hover .astrology-why-icon {
+  transform: scale(1.09) rotate(-5deg);
+  background: rgba(245, 198, 94, 0.1);
+
+  box-shadow:
+    0 0 15px rgba(245, 198, 94, 0.4),
+    0 0 35px rgba(245, 198, 94, 0.15),
+    inset 0 0 15px rgba(245, 198, 94, 0.12);
+}
+
+/* ==========================================
+   FEATURE TITLE
+========================================== */
+
+.astrology-why-card h3 {
+  margin: 17px 0 10px;
+
+  color: var(--why-gold-light);
+  font-family: "Playfair Display", serif;
+  font-size: clamp(18px, 1.55vw, 23px);
+  font-weight: 700;
+  line-height: 1.3;
+
+  transition: color 0.3s ease;
+}
+
+.astrology-why-card:hover h3 {
+  color: #ffffff;
+}
+
+/* ==========================================
+   FEATURE DESCRIPTION
+========================================== */
+
+.astrology-why-card p {
+  max-width: 245px;
+  margin: 0 auto;
+
+  color: rgba(255, 250, 243, 0.95);
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+/* ==========================================
+   VERTICAL SEPARATOR
+========================================== */
+
+.astrology-why-separator {
+  height: 185px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.astrology-why-separator span {
+  width: 1px;
+  flex: 1;
+
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(245, 198, 94, 0.8),
+    transparent
+  );
+}
+
+.astrology-why-separator i {
+  flex-shrink: 0;
+  color: var(--why-gold);
+  font-size: 20px;
+  font-style: normal;
+  line-height: 1;
+  text-shadow: 0 0 12px rgba(245, 198, 94, 0.5);
+}
+
+/* ==========================================
+   LARGE DESKTOP
+========================================== */
+
+@media (min-width: 1600px) {
+  .astrology-why-container {
+    padding: 0 65px;
+  }
+
+  .astrology-why-features {
+    gap: 25px;
+    margin-top: 75px;
+  }
+
+  .astrology-why-icon {
+    width: 118px;
+    height: 118px;
+  }
+
+  .astrology-why-card h3 {
+    font-size: 24px;
+  }
+
+  .astrology-why-card p {
+    font-size: 16px;
+  }
+}
+
+/* ==========================================
+   LAPTOP
+========================================== */
+
+@media (max-width: 1200px) {
+  .astrology-why-container {
+    padding: 0 30px;
+  }
+
+  .astrology-why-features {
+    gap: 12px;
+    margin-top: 55px;
+  }
+
+  .astrology-why-card {
+    min-height: 230px;
+    padding: 5px 3px;
+  }
+
+  .astrology-why-icon {
+    width: 90px;
+    height: 90px;
+  }
+
+  .astrology-why-icon svg {
+    width: 45px;
+    height: 45px;
+  }
+
+  .astrology-why-card h3 {
+    font-size: 18px;
+  }
+
+  .astrology-why-card p {
+    font-size: 13.5px;
+  }
+
+  .astrology-why-separator {
+    height: 170px;
+  }
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 991px) {
+  .astrology-why-section {
+    padding: 65px 0 70px;
+  }
+
+  .astrology-why-container {
+    padding: 0 30px;
+  }
+
+  .astrology-why-header h2 {
+    font-size: 43px;
+  }
+
+  .astrology-why-description {
+    font-size: 15px;
+  }
+
+  .astrology-why-features {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px 20px;
+    margin-top: 45px;
+  }
+
+  .astrology-why-card {
+    min-height: 225px;
+    padding: 8px;
+  }
+
+  /* Hide desktop vertical separators */
+  .astrology-why-separator {
+    display: none;
+  }
+
+  .astrology-why-icon {
+    width: 94px;
+    height: 94px;
+  }
+
+  .astrology-why-card h3 {
+    font-size: 20px;
+  }
+
+  .astrology-why-card p {
+    font-size: 14px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 767px) {
+  .astrology-why-section {
+    padding: 55px 0 60px;
+  }
+
+  .astrology-why-container {
+    padding: 0 24px;
+  }
+
+  .astrology-why-header h2 {
+    font-size: clamp(34px, 7vw, 43px);
+  }
+
+  .astrology-why-divider {
+    gap: 10px;
+    margin: 10px auto;
+  }
+
+  .astrology-why-line {
+    width: 95px;
+  }
+
+  .astrology-why-om {
+    font-size: 34px;
+  }
+
+  .astrology-why-description {
+    max-width: 520px;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .astrology-why-features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 15px;
+    margin-top: 42px;
+  }
+
+  .astrology-why-card {
+    min-height: 220px;
+    padding: 10px 6px;
+  }
+
+  .astrology-why-icon {
+    width: 86px;
+    height: 86px;
+    border-width: 1.5px;
+  }
+
+  .astrology-why-icon svg {
+    width: 43px;
+    height: 43px;
+  }
+
+  .astrology-why-card h3 {
+    margin: 14px 0 8px;
+    font-size: 19px;
+  }
+
+  .astrology-why-card p {
+    max-width: 230px;
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+
+  /* Center the fifth feature */
+  .astrology-why-card:last-child {
+    grid-column: 1 / -1;
+    width: 50%;
+    justify-self: center;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 480px) {
+  .astrology-why-section {
+    padding: 45px 0 50px;
+  }
+
+  .astrology-why-container {
+    padding: 0 17px;
+  }
+
+  .astrology-why-header h2 {
+    font-size: 34px;
+  }
+
+  .astrology-why-line {
+    width: 70px;
+  }
+
+  .astrology-why-om {
+    font-size: 30px;
+  }
+
+  .astrology-why-description {
+    font-size: 13.5px;
+  }
+
+  .astrology-why-features {
+    gap: 25px 10px;
+    margin-top: 35px;
+  }
+
+  .astrology-why-card {
+    min-height: 205px;
+    padding: 8px 3px;
+  }
+
+  .astrology-why-icon {
+    width: 73px;
+    height: 73px;
+  }
+
+  .astrology-why-icon svg {
+    width: 36px;
+    height: 36px;
+  }
+
+  .astrology-why-card h3 {
+    font-size: 16px;
+    line-height: 1.35;
+  }
+
+  .astrology-why-card p {
+    font-size: 12.5px;
+    line-height: 1.55;
+  }
+
+  .astrology-why-card:last-child {
+    width: 65%;
+  }
+}
+
+/* ==========================================
+   VERY SMALL MOBILE
+========================================== */
+
+@media (max-width: 360px) {
+  .astrology-why-container {
+    padding: 0 13px;
+  }
+
+  .astrology-why-header h2 {
+    font-size: 31px;
+  }
+
+  .astrology-why-features {
+    gap: 22px 7px;
+  }
+
+  .astrology-why-card {
+    min-height: 195px;
+  }
+
+  .astrology-why-icon {
+    width: 65px;
+    height: 65px;
+  }
+
+  .astrology-why-icon svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .astrology-why-card h3 {
+    font-size: 14px;
+  }
+
+  .astrology-why-card p {
+    font-size: 11.5px;
+  }
+}
+
+/* ==========================================
+   TOUCH DEVICES
+========================================== */
+
+@media (hover: none) {
+  .astrology-why-card:active .astrology-why-icon {
+    transform: scale(1.05);
+    background: rgba(245, 198, 94, 0.1);
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .astrology-why-card,
+  .astrology-why-icon,
+  .astrology-why-card h3 {
+    transition: none !important;
+  }
+}

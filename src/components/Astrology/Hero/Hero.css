@@ -1,0 +1,443 @@
+
+/* ==========================================
+   ARADHYA ASTROLOGY - HERO SECTION
+========================================== */
+
+.astrology-hero {
+  --astrology-hero-bg: url(../../../assets//astroherobg.png);
+  --astrology-hero-mobile-bg: var(--astrology-hero-bg);
+
+  width: 100%;
+  min-height: 750px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(3, 4, 18, 0.28) 0%,
+      rgba(3, 4, 18, 0.08) 55%,
+      rgba(3, 4, 18, 0.12) 100%
+    ),
+    var(--astrology-hero-bg);
+
+  background-position: center 100%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  color: #ffffff;
+}
+
+/* ==========================================
+   BACKGROUND OVERLAY
+========================================== */
+
+
+
+/* ==========================================
+   DECORATIVE GLOW
+========================================== */
+
+.astrology-hero-glow {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(100px);
+}
+
+.astrology-glow-one {
+  width: 320px;
+  height: 320px;
+  top: -130px;
+  left: 35%;
+  background: rgba(112, 47, 196, 0.13);
+}
+
+.astrology-glow-two {
+  width: 280px;
+  height: 280px;
+  right: 5%;
+  bottom: -120px;
+  background: rgba(154, 69, 255, 0.12);
+}
+
+/* ==========================================
+   MAIN CONTAINER
+========================================== */
+
+.astrology-hero-container {
+  width: 100%;
+  max-width: 1530px;
+  margin: 0 auto;
+  padding: 95px 45px;
+  position: relative;
+  z-index: 2;
+}
+
+/* ==========================================
+   HERO CONTENT
+========================================== */
+
+.astrology-hero-content {
+  width: 100%;
+  max-width: 670px;
+}
+
+/* ==========================================
+   EYEBROW
+========================================== */
+
+.astrology-hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-family: "Montserrat";
+  font-weight:300;
+  font-style: normal;
+  font-size: 17px;
+  letter-spacing: 0.2px;
+  color: #ffffff;
+}
+
+.astrology-eyebrow-line {
+  width: 24px;
+  height: 1px;
+  background: #e9b85e;
+}
+
+/* ==========================================
+   HERO HEADING
+========================================== */
+
+.astrology-hero-title {
+  margin: 0 0 18px;
+
+  font-family: "Montserrat";
+  font-style: normal;
+  font-size: clamp(42px, 3.45vw, 58px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -1px;
+  color: #ffffff;
+}
+
+.astrology-hero-title span {
+  display: block;
+}
+
+/* ==========================================
+   DESCRIPTION
+========================================== */
+
+.astrology-hero-description {
+  max-width: 650px;
+  margin: 0 0 29px;
+
+  font-family: "Montserrat";
+  font-style: normal;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.72;
+  letter-spacing: 0.05px;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* ==========================================
+   EXPLORE SERVICES BUTTON
+========================================== */
+
+.astrology-hero-button {
+  min-width: 235px;
+  min-height: 57px;
+  padding: 0 27px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+
+  position: relative;
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50px;
+
+  background: #ffffff;
+  color: #171313;
+
+  font-family: "Montserrat";
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+
+  transition:
+    color 0.4s ease,
+    background 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.astrology-hero-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    #f4b63e,
+    #ffda83,
+    #e6a12d
+  );
+  transform: translateX(-102%);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+}
+
+.astrology-hero-button:hover::before {
+  transform: translateX(0);
+}
+
+.astrology-hero-button:hover {
+  color: #171313;
+  border-color: #f4b63e;
+  box-shadow: 0 10px 35px rgba(238, 171, 53, 0.3);
+}
+
+.astrology-hero-button span {
+  position: relative;
+  z-index: 1;
+}
+
+.astrology-button-arrow {
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+
+.astrology-button-arrow svg {
+  width: 20px;
+  height: 20px;
+}
+
+.astrology-hero-button:hover .astrology-button-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ==========================================
+   BOTTOM DECORATIVE LINE
+========================================== */
+
+.astrology-hero-bottom-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(218, 168, 83, 0.55),
+    transparent
+  );
+}
+
+/* ==========================================
+   LAPTOP
+========================================== */
+
+@media (max-width: 1200px) {
+  .astrology-hero {
+    min-height: 600px;
+  }
+
+  .astrology-hero-container {
+    padding: 85px 40px;
+  }
+
+  .astrology-hero-content {
+    max-width: 590px;
+  }
+
+  .astrology-hero-title {
+    font-size: clamp(40px, 4.2vw, 52px);
+  }
+
+  .astrology-hero-description {
+    font-size: 16px;
+  }
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 991px) {
+  .astrology-hero {
+    min-height: 570px;
+    background-position: 57% center;
+  }
+
+  .astrology-hero-container {
+    padding: 80px 35px;
+  }
+
+  .astrology-hero-content {
+    max-width: 540px;
+  }
+
+  .astrology-hero-title {
+    font-size: clamp(38px, 5.2vw, 48px);
+  }
+
+  .astrology-hero-description {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .astrology-hero-eyebrow {
+    font-size: 18px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 767px) {
+  .astrology-hero {
+    min-height: 580px;
+
+    background-image:
+      linear-gradient(
+        90deg,
+        rgba(3, 4, 18, 0.76),
+        rgba(3, 4, 18, 0.55)
+      ),
+      var(--astrology-hero-mobile-bg);
+
+    background-position: center;
+  }
+
+  .astrology-hero-container {
+    padding: 80px 25px;
+  }
+
+  .astrology-hero-content {
+    max-width: 560px;
+  }
+
+  .astrology-hero-eyebrow {
+    font-size: 16px;
+    gap: 9px;
+    margin-bottom: 16px;
+  }
+
+  .astrology-eyebrow-line {
+    width: 18px;
+  }
+
+  .astrology-hero-title {
+    font-size: clamp(36px, 7vw, 46px);
+    line-height: 1.2;
+    letter-spacing: -0.6px;
+    margin-bottom: 18px;
+  }
+
+  .astrology-hero-description {
+    font-size: 15px;
+    line-height: 1.75;
+    margin-bottom: 27px;
+  }
+
+  .astrology-hero-button {
+    min-width: 215px;
+    min-height: 54px;
+    font-size: 15px;
+  }
+
+  .astrology-hero-glow {
+    filter: blur(80px);
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 480px) {
+  .astrology-hero {
+    min-height: 550px;
+  }
+
+  .astrology-hero-container {
+    padding: 70px 21px;
+  }
+
+  .astrology-hero-eyebrow {
+    font-size: 15px;
+  }
+
+  .astrology-hero-title {
+    font-size: clamp(33px, 8vw, 39px);
+    line-height: 1.22;
+  }
+
+  .astrology-hero-description {
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .astrology-hero-button {
+    min-width: 205px;
+    min-height: 52px;
+    padding: 0 21px;
+    font-size: 14px;
+  }
+}
+
+/* ==========================================
+   VERY SMALL MOBILE
+========================================== */
+
+@media (max-width: 360px) {
+  .astrology-hero {
+    min-height: 530px;
+  }
+
+  .astrology-hero-container {
+    padding: 60px 17px;
+  }
+
+  .astrology-hero-title {
+    font-size: 32px;
+  }
+
+  .astrology-hero-description {
+    font-size: 13px;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .astrology-hero-button,
+  .astrology-hero-button::before,
+  .astrology-button-arrow {
+    transition: none !important;
+  }
+}

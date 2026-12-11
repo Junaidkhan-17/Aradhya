@@ -1,0 +1,809 @@
+
+/* ==========================================
+   AARADHYA ASTROLOGY
+   HOROSCOPE FORECASTS SECTION
+========================================== */
+
+.horoscope-section {
+  --horoscope-purple: #351047;
+  --horoscope-purple-dark: #270a37;
+  --horoscope-gold: #e8ad48;
+  --horoscope-gold-light: #f7d99d;
+  --horoscope-cream: #fffaf1;
+  --horoscope-text: #493b4b;
+
+  position: relative;
+  width: 100%;
+  padding: 55px 0 65px;
+
+  background-color: var(--horoscope-cream);
+ --horoscope-bg-image: url("../../../assets/astroaboutbg.png");
+
+
+  background-image:
+    linear-gradient(
+      rgba(255, 250, 241, 0.78),
+      rgba(255, 250, 241, 0.86)
+    ),
+    var(--horoscope-bg-image, none);
+
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* ==========================================
+   SECTION CONTAINER
+========================================== */
+
+.horoscope-container {
+  position: relative;
+  z-index: 2;
+
+  width: min(100% - 70px, 1450px);
+  margin: 0 auto;
+}
+
+/* ==========================================
+   HEADING AREA
+========================================== */
+
+.horoscope-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+
+  max-width: 900px;
+  margin: 0 auto 28px;
+}
+
+/* Top ornament */
+
+.horoscope-top-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: min(100%, 470px);
+  gap: 12px;
+
+  margin-bottom: 8px;
+}
+
+.horoscope-ornament-line {
+  position: relative;
+  height: 1.5px;
+  flex: 1;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--horoscope-gold),
+    var(--horoscope-gold-light)
+  );
+}
+
+.horoscope-ornament-line:last-child {
+  transform: rotate(180deg);
+}
+
+.horoscope-lotus {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--horoscope-gold);
+  filter: drop-shadow(0 3px 5px rgba(232, 173, 72, 0.2));
+}
+
+.horoscope-lotus svg {
+  transition: transform 0.5s ease;
+}
+
+.horoscope-lotus:hover svg {
+  transform: rotate(12deg) scale(1.1);
+}
+
+/* Eyebrow */
+
+.horoscope-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  margin-bottom: 5px;
+
+  color: #b88938;
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+}
+
+.horoscope-eyebrow svg {
+  color: var(--horoscope-gold);
+}
+
+/* Main heading */
+
+.horoscope-heading h2 {
+  margin: 0;
+  color: var(--horoscope-purple);
+  font-family: "Montserrat";
+  font-style: normal;
+  font-size: clamp(38px, 4.2vw, 56px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -1.2px;
+}
+
+/* Description */
+
+.horoscope-heading > p {
+  max-width: 760px;
+
+  margin: 12px auto 0;
+
+  color: var(--horoscope-text);
+
+  font-family: "Montserrat";
+  font-style: normal;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+/* Heading divider */
+
+.horoscope-heading-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: min(100%, 480px);
+  gap: 13px;
+
+  margin-top: 14px;
+}
+
+.horoscope-divider-line {
+  position: relative;
+  flex: 1;
+  height: 1.5px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--horoscope-gold),
+    var(--horoscope-gold-light)
+  );
+}
+
+.horoscope-divider-line:last-child {
+  transform: rotate(180deg);
+}
+
+.horoscope-om {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  border: 1px solid var(--horoscope-gold);
+  border-radius: 50%;
+
+  color: var(--horoscope-gold);
+  background: rgba(255, 255, 255, 0.65);
+
+  font-family: serif;
+  font-size: 26px;
+
+  box-shadow: 0 3px 12px rgba(232, 173, 72, 0.12);
+}
+
+/* ==========================================
+   ZODIAC GRID
+========================================== */
+
+.horoscope-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+
+  gap: 15px 14px;
+
+  width: 100%;
+}
+
+/* ==========================================
+   ZODIAC CARD
+========================================== */
+
+.horoscope-card {
+  position: relative;
+  isolation: isolate;
+
+  min-width: 0;
+  min-height: 137px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 13px 8px;
+
+  background: rgba(255, 255, 255, 0.88);
+
+  border: 1px solid rgba(232, 173, 72, 0.48);
+  border-radius: 17px;
+
+  box-shadow:
+    0 5px 16px rgba(85, 53, 26, 0.045),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+
+  text-align: center;
+
+  opacity: 0;
+  transform: translate3d(0, 28px, 0) scale(0.97);
+
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.2, 0.75, 0.25, 1),
+    border-color 0.4s ease,
+    box-shadow 0.4s ease,
+    background 0.4s ease;
+
+  transition-delay: var(--card-reveal-delay, 0s);
+}
+
+/* Reveal wave */
+
+.horoscope-visible .horoscope-card {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Card inner */
+
+.horoscope-card-inner {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+}
+
+/* ==========================================
+   ZODIAC ICON CIRCLE
+========================================== */
+
+.horoscope-icon-circle {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 60px;
+  height: 60px;
+
+  margin-bottom: 5px;
+
+  border-radius: 50%;
+
+  background: linear-gradient(
+    145deg,
+    #fffaf0,
+    #fff3dc
+  );
+
+  color: var(--horoscope-purple);
+
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 0.4s ease,
+    background 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.horoscope-zodiac-icon {
+  display: block;
+  flex-shrink: 0;
+
+  transition:
+    transform 0.45s ease,
+    stroke 0.4s ease;
+}
+
+/* ==========================================
+   CARD TYPOGRAPHY
+========================================== */
+
+.horoscope-card h3 {
+  margin: 0;
+
+  color: var(--horoscope-purple);
+
+  font-family: "Montserrat";
+  font-style: normal;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+
+  transition: color 0.35s ease;
+}
+
+.horoscope-card p {
+  margin: 3px 0 0;
+
+  color: #655a65;
+
+  font-family: "Montserrat";
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+
+  white-space: nowrap;
+
+  transition: color 0.35s ease;
+}
+
+/* ==========================================
+   CARD BOTTOM GOLD LINE
+========================================== */
+
+.horoscope-card-bottom-line {
+  width: 0;
+  height: 2px;
+
+  margin-top: 8px;
+
+  border-radius: 10px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--horoscope-gold),
+    transparent
+  );
+
+  transition: width 0.45s ease;
+}
+
+/* ==========================================
+   CARD CORNER DECORATIONS
+========================================== */
+
+.horoscope-card-corner {
+  position: absolute;
+  z-index: 1;
+
+  width: 8px;
+  height: 8px;
+
+  border-color: var(--horoscope-gold);
+  border-style: solid;
+
+  opacity: 0;
+
+  transition: opacity 0.35s ease;
+}
+
+.horoscope-card-corner-left {
+  top: 8px;
+  left: 8px;
+
+  border-width: 1px 0 0 1px;
+}
+
+.horoscope-card-corner-right {
+  right: 8px;
+  bottom: 8px;
+
+  border-width: 0 1px 1px 0;
+}
+
+/* ==========================================
+   PREMIUM HOVER EFFECT
+========================================== */
+
+@media (hover: hover) and (pointer: fine) {
+  .horoscope-card:hover {
+    z-index: 3;
+
+    background: linear-gradient(
+      145deg,
+      #ffffff,
+      #fff9ed
+    );
+
+    border-color: var(--horoscope-gold);
+
+    box-shadow:
+      0 15px 32px rgba(76, 35, 85, 0.12),
+      0 4px 12px rgba(232, 173, 72, 0.14);
+
+    transform: translate3d(0, -8px, 0) scale(1.025);
+  }
+
+  .horoscope-card:hover .horoscope-icon-circle {
+    color: #ffffff;
+
+    background: linear-gradient(
+      145deg,
+      #51206a,
+      #351047
+    );
+
+    box-shadow:
+      0 6px 18px rgba(53, 16, 71, 0.22);
+
+    transform: translateY(-3px) rotate(-5deg);
+  }
+
+  .horoscope-card:hover .horoscope-zodiac-icon {
+    transform: scale(1.13) rotate(5deg);
+  }
+
+  .horoscope-card:hover h3 {
+    color: #a66b19;
+  }
+
+  .horoscope-card:hover p {
+    color: var(--horoscope-purple);
+  }
+
+  .horoscope-card:hover .horoscope-card-bottom-line {
+    width: 48px;
+  }
+
+  .horoscope-card:hover .horoscope-card-corner {
+    opacity: 1;
+  }
+}
+
+/* ==========================================
+   BOTTOM DECORATION
+========================================== */
+
+.horoscope-bottom-decoration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  width: min(100%, 270px);
+  margin: 30px auto 0;
+
+  color: var(--horoscope-gold);
+}
+
+.horoscope-bottom-decoration span {
+  flex: 1;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--horoscope-gold)
+  );
+}
+
+.horoscope-bottom-decoration span:last-child {
+  transform: rotate(180deg);
+}
+
+/* ==========================================
+   LAPTOP - 1200px
+========================================== */
+
+@media (max-width: 1200px) {
+  .horoscope-container {
+    width: calc(100% - 55px);
+  }
+
+  .horoscope-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .horoscope-card {
+    min-height: 138px;
+  }
+}
+
+/* ==========================================
+   TABLET - 991px
+========================================== */
+
+@media (max-width: 991px) {
+  .horoscope-section {
+    padding: 50px 0 55px;
+  }
+
+  .horoscope-container {
+    width: calc(100% - 48px);
+  }
+
+  .horoscope-heading {
+    margin-bottom: 25px;
+  }
+
+  .horoscope-heading h2 {
+    font-size: clamp(37px, 5.5vw, 48px);
+  }
+
+  .horoscope-heading > p {
+    max-width: 650px;
+    font-size: 14px;
+  }
+
+  .horoscope-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .horoscope-card {
+    min-height: 140px;
+    padding: 14px 8px;
+  }
+
+  .horoscope-card h3 {
+    font-size: 16px;
+  }
+
+  .horoscope-card p {
+    font-size: 12px;
+  }
+}
+
+/* ==========================================
+   MOBILE - 576px
+========================================== */
+
+@media (max-width: 576px) {
+  .horoscope-section {
+    padding: 42px 0 45px;
+
+    background-position: center;
+    background-attachment: scroll;
+  }
+
+  .horoscope-container {
+    width: calc(100% - 30px);
+  }
+
+  .horoscope-heading {
+    margin-bottom: 23px;
+  }
+
+  .horoscope-top-ornament {
+    width: min(100%, 310px);
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+
+  .horoscope-lotus svg {
+    width: 38px;
+    height: 38px;
+  }
+
+  .horoscope-eyebrow {
+    gap: 6px;
+    font-size: 9px;
+    letter-spacing: 1.7px;
+  }
+
+  .horoscope-eyebrow svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .horoscope-heading h2 {
+    font-size: clamp(30px, 8vw, 39px);
+    line-height: 1.18;
+    letter-spacing: -0.7px;
+  }
+
+  .horoscope-heading > p {
+    max-width: 420px;
+    margin-top: 10px;
+
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .horoscope-heading-divider {
+    width: min(100%, 320px);
+    gap: 9px;
+    margin-top: 13px;
+  }
+
+  .horoscope-om {
+    width: 36px;
+    height: 36px;
+    font-size: 22px;
+  }
+
+  /* Mobile card grid */
+
+  .horoscope-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .horoscope-card {
+    min-height: 132px;
+    padding: 12px 5px;
+
+    border-radius: 14px;
+  }
+
+  .horoscope-icon-circle {
+    width: 51px;
+    height: 51px;
+    margin-bottom: 6px;
+  }
+
+  .horoscope-zodiac-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .horoscope-card h3 {
+    font-size: 15px;
+  }
+
+  .horoscope-card p {
+    font-size: 10px;
+    letter-spacing: -0.1px;
+  }
+
+  .horoscope-card-bottom-line {
+    margin-top: 6px;
+  }
+
+  .horoscope-bottom-decoration {
+    margin-top: 23px;
+  }
+
+  /* Slightly softer reveal on mobile */
+
+  .horoscope-card {
+    transform: translate3d(0, 20px, 0) scale(0.98);
+    transition-duration: 0.7s;
+  }
+
+  .horoscope-visible .horoscope-card {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE - 375px
+========================================== */
+
+@media (max-width: 375px) {
+  .horoscope-container {
+    width: calc(100% - 24px);
+  }
+
+  .horoscope-section {
+    padding: 36px 0 40px;
+  }
+
+  .horoscope-heading h2 {
+    font-size: 29px;
+  }
+
+  .horoscope-heading > p {
+    font-size: 11px;
+  }
+
+  .horoscope-grid {
+    gap: 10px;
+  }
+
+  .horoscope-card {
+    min-height: 124px;
+    padding: 10px 4px;
+  }
+
+  .horoscope-icon-circle {
+    width: 46px;
+    height: 46px;
+  }
+
+  .horoscope-zodiac-icon {
+    width: 33px;
+    height: 33px;
+  }
+
+  .horoscope-card h3 {
+    font-size: 14px;
+  }
+
+  .horoscope-card p {
+    font-size: 9px;
+  }
+}
+
+/* ==========================================
+   VERY SMALL MOBILE - 320px
+========================================== */
+
+@media (max-width: 340px) {
+  .horoscope-container {
+    width: calc(100% - 20px);
+  }
+
+  .horoscope-grid {
+    gap: 8px;
+  }
+
+  .horoscope-card {
+    min-height: 118px;
+    border-radius: 12px;
+  }
+
+  .horoscope-card h3 {
+    font-size: 13px;
+  }
+
+  .horoscope-card p {
+    font-size: 8.5px;
+  }
+
+  .horoscope-heading h2 {
+    font-size: 27px;
+  }
+}
+
+/* ==========================================
+   TOUCH DEVICE FEEDBACK
+========================================== */
+
+@media (hover: none) {
+  .horoscope-card:active {
+    border-color: var(--horoscope-gold);
+
+    box-shadow:
+      0 8px 18px rgba(76, 35, 85, 0.1),
+      0 3px 8px rgba(232, 173, 72, 0.12);
+
+    transform: scale(0.97);
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .horoscope-section *,
+  .horoscope-section *::before,
+  .horoscope-section *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .horoscope-card {
+    opacity: 1;
+    transform: none;
+  }
+}

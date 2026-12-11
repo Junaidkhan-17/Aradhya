@@ -1,0 +1,50 @@
+
+/* ==========================================
+   astrology PAGE
+========================================== */
+
+.astrology-page {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: clip;
+  background-color: #ffffff;
+}
+
+.astrology-main-content {
+  width: 100%;
+  position: relative;
+}
+
+/* Prevent unwanted horizontal overflow */
+
+.astrology-page img {
+  max-width: 100%;
+}
+
+/* ==========================================
+   astrology PAGE RESPONSIVE
+========================================== */
+
+@media (max-width: 768px) {
+  .astrology-page {
+    width: 100%;
+    overflow-x: clip;
+  }
+
+  .astrology-main-content {
+    width: 100%;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .astrology-page *,
+  .astrology-page *::before,
+  .astrology-page *::after {
+    scroll-behavior: auto !important;
+  }
+}

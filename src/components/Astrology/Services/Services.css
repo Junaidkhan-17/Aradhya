@@ -1,0 +1,793 @@
+
+/* ==========================================
+   ARADHYA ASTROLOGY - SERVICES SECTION
+========================================== */
+
+.astrology-services-section {
+  --services-primary: #891b39;
+  --services-gold: #eeb34e;
+  --services-gold-light: #ffdb91;
+  --services-card-bg: rgba(250, 255, 249, 0.88);
+
+  width: 100%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 55px 0 65px;
+
+  background-image: url("/assets/astrology-services-bg.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+
+  color: var(--services-primary);
+}
+
+/* ==========================================
+   BACKGROUND OVERLAY
+========================================== */
+
+.astrology-services-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(255, 250, 240, 0.12);
+  pointer-events: none;
+}
+
+/* ==========================================
+   MAIN CONTAINER
+========================================== */
+
+.astrology-services-container {
+  width: 100%;
+  max-width: 1530px;
+  margin: 0 auto;
+  padding: 0 45px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================
+   SECTION HEADER
+========================================== */
+
+.astrology-services-header {
+  max-width: 850px;
+  margin: 0 auto 35px;
+  text-align: center;
+}
+
+.astrology-services-header h2 {
+  margin: 0;
+  color: var(--services-primary);
+  font-family: "Montserrat";
+  font-style: normal;
+  font-size: clamp(38px, 3.7vw, 58px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+/* ==========================================
+   DECORATIVE DIVIDER
+========================================== */
+
+.astrology-services-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  margin: 9px auto 10px;
+}
+
+.services-divider-line {
+  width: 155px;
+  height: 1.5px;
+  position: relative;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--services-gold)
+  );
+}
+
+.services-divider-line:first-child::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  background: var(--services-gold);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.services-divider-line:last-child {
+  background: linear-gradient(
+    90deg,
+    var(--services-gold),
+    transparent
+  );
+}
+
+.services-divider-line:last-child::before {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  background: var(--services-gold);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.services-divider-om {
+  color: var(--services-gold);
+  font-size: 38px;
+  line-height: 1;
+  font-weight: 600;
+}
+
+/* ==========================================
+   HEADER DESCRIPTION
+========================================== */
+
+.astrology-services-header p {
+  max-width: 760px;
+  margin: 0 auto;
+  color: var(--services-primary);
+  font-family: "Montserrat";
+  font-style: normal;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.65;
+}
+
+/* ==========================================
+   MAIN CONTENT GRID
+========================================== */
+
+.astrology-services-content {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  align-items: center;
+  gap: 38px;
+}
+
+/* ==========================================
+   LEFT IMAGE
+========================================== */
+
+.astrology-services-image-column {
+  width: 100%;
+  min-width: 0;
+  align-self: stretch;
+}
+
+.astrology-services-image-wrapper {
+  width: 100%;
+  height: 95%;
+  min-height: 530px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #f8e7d1;
+  box-shadow: 0 12px 35px rgba(105, 56, 26, 0.12);
+}
+
+.astrology-services-image {
+  width: 100%;
+  height: 100%;
+  min-height: 530px;
+  display: block;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.astrology-services-image-wrapper:hover
+.astrology-services-image {
+  transform: scale(1.035);
+}
+
+.astrology-services-image-shine {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.astrology-services-image-shine::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 45%;
+  height: 100%;
+  transform: skewX(-20deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left 1s ease;
+}
+
+.astrology-services-image-wrapper:hover
+.astrology-services-image-shine::after {
+  left: 150%;
+}
+
+/* ==========================================
+   IMAGE DECORATION
+========================================== */
+
+.astrology-services-image-decoration {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  padding: 11px 20px;
+  border: 1px solid rgba(255, 218, 145, 0.8);
+  border-radius: 30px;
+  background: rgba(65, 25, 41, 0.72);
+  backdrop-filter: blur(8px);
+  color: #fff4df;
+  font-family: "Montserrat";
+  font-style: normal;
+  font-size: 14px;
+  letter-spacing: 0.4px;
+}
+
+/* ==========================================
+   SERVICES GRID
+========================================== */
+
+.astrology-services-grid {
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+/* ==========================================
+   SERVICE CARD
+========================================== */
+
+.astrology-service-card {
+  min-width: 0;
+  min-height: 290px;
+  padding: 19px 20px 17px;
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+
+  border: 1px solid rgba(230, 180, 89, 0.65);
+  border-radius: 22px;
+
+  background: var(--services-card-bg);
+  box-shadow: 0 7px 20px rgba(126, 75, 32, 0.06);
+
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    background 0.35s ease;
+}
+
+.astrology-service-card:hover {
+  border-color: var(--services-gold);
+  background: rgba(255, 255, 250, 0.97);
+  box-shadow: 0 16px 32px rgba(125, 76, 32, 0.14);
+}
+
+/* ==========================================
+   CARD DECORATIVE CORNER
+========================================== */
+
+.astrology-service-card-corner {
+  position: absolute;
+  right: -30px;
+  top: -30px;
+  width: 75px;
+  height: 75px;
+  border: 1px solid rgba(238, 179, 78, 0.25);
+  border-radius: 50%;
+  pointer-events: none;
+  transition: transform 0.5s ease;
+}
+
+.astrology-service-card:hover
+.astrology-service-card-corner {
+  transform: scale(1.7);
+}
+
+/* ==========================================
+   SERVICE ICON
+========================================== */
+
+.astrology-service-icon {
+  width: 102px;
+  height: 102px;
+  flex-shrink: 0;
+  margin-bottom: 8px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1.5px solid var(--services-gold);
+  border-radius: 50%;
+
+  color: var(--services-gold);
+  background: rgba(255, 247, 227, 0.55);
+
+  transition:
+    background 0.4s ease,
+    color 0.4s ease,
+    transform 0.45s ease,
+    box-shadow 0.4s ease;
+}
+
+.astrology-service-card:hover .astrology-service-icon {
+  background: var(--services-gold);
+  color: #ffffff;
+  transform: rotate(-7deg) scale(1.06);
+  box-shadow: 0 6px 18px rgba(238, 179, 78, 0.22);
+}
+
+/* ==========================================
+   SERVICE TITLE
+========================================== */
+
+.astrology-service-card h3 {
+  margin: 0 0 8px;
+  color: var(--services-primary);
+  font-family: "Montserrat";
+  font-style: normal;
+  font-size: clamp(19px, 1.75vw, 25px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* ==========================================
+   SERVICE DESCRIPTION
+========================================== */
+
+.astrology-service-card p {
+  max-width: 290px;
+  margin: 0 auto 12px;
+  color: #51464c;
+  font-family: "Montserrat";
+  font-style: normal;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* ==========================================
+   BOOK SERVICE BUTTON
+========================================== */
+
+.astrology-service-button {
+  min-height: 43px;
+  min-width: 175px;
+  margin-top: auto;
+  padding: 9px 19px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  position: relative;
+  overflow: hidden;
+
+  border: 1px solid rgba(217, 157, 55, 0.65);
+  border-radius: 40px;
+
+  background: linear-gradient(
+    120deg,
+    #ffe3a6,
+    #f8ca70,
+    #ffe3a6
+  );
+
+  color: #812c20;
+  font-family: "Montserrat";
+  font-style: normal;
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: none;
+
+  box-shadow: 0 4px 12px rgba(197, 142, 48, 0.12);
+
+  transition:
+    background 0.4s ease,
+    box-shadow 0.4s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.astrology-service-button:hover {
+  background: linear-gradient(
+    120deg,
+    #e6a83c,
+    #f9d27e
+  );
+  color: #652016;
+  border-color: #dca13b;
+  box-shadow: 0 7px 18px rgba(197, 142, 48, 0.25);
+}
+
+.astrology-service-arrow {
+  flex-shrink: 0;
+  transition: transform 0.35s ease;
+}
+
+.astrology-service-button:hover .astrology-service-arrow {
+  transform: translateX(5px);
+}
+
+.astrology-service-button:focus-visible {
+  outline: 2px solid var(--services-primary);
+  outline-offset: 4px;
+}
+
+/* ==========================================
+   LAPTOP
+========================================== */
+
+@media (max-width: 1200px) {
+  .astrology-services-container {
+    padding: 0 35px;
+  }
+
+  .astrology-services-content {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 27px;
+  }
+
+  .astrology-services-image-wrapper,
+  .astrology-services-image {
+    min-height: 490px;
+  }
+
+  .astrology-service-card {
+    min-height: 275px;
+    padding: 17px 13px;
+  }
+
+  .astrology-service-icon {
+    width: 88px;
+    height: 88px;
+  }
+
+  .astrology-service-icon svg {
+    width: 38px;
+    height: 38px;
+  }
+
+  .astrology-service-card h3 {
+    font-size: 20px;
+  }
+
+  .astrology-service-card p {
+    font-size: 14px;
+  }
+
+  .astrology-service-button {
+    min-width: 160px;
+    font-size: 14px;
+  }
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 991px) {
+  .astrology-services-section {
+    padding: 50px 0 60px;
+  }
+
+  .astrology-services-container {
+    padding: 0 28px;
+  }
+
+  .astrology-services-content {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .astrology-services-image-column {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .astrology-services-image-wrapper,
+  .astrology-services-image {
+    min-height: 0;
+    height: 480px;
+  }
+
+  .astrology-services-grid {
+    max-width: 760px;
+    margin: 0 auto;
+    gap: 18px;
+  }
+
+  .astrology-service-card {
+    min-height: 275px;
+    padding: 20px;
+  }
+
+  .astrology-service-card h3 {
+    font-size: 23px;
+  }
+
+  .astrology-service-card p {
+    font-size: 15px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 767px) {
+  .astrology-services-section {
+    padding: 45px 0 50px;
+  }
+
+  .astrology-services-container {
+    padding: 0 24px;
+  }
+
+  .astrology-services-header {
+    margin-bottom: 28px;
+  }
+
+  .astrology-services-header h2 {
+    font-size: clamp(34px, 7vw, 44px);
+  }
+
+  .astrology-services-divider {
+    gap: 10px;
+    margin: 8px auto;
+  }
+
+  .services-divider-line {
+    width: 90px;
+  }
+
+  .services-divider-om {
+    font-size: 32px;
+  }
+
+  .astrology-services-header p {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .astrology-services-content {
+    gap: 28px;
+  }
+
+  .astrology-services-image-column {
+    width: 100%;
+    max-width: 510px;
+  }
+
+  .astrology-services-image-wrapper,
+  .astrology-services-image {
+    height: 430px;
+  }
+
+  .astrology-services-image-wrapper {
+    border-radius: 20px;
+  }
+
+  .astrology-services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+  }
+
+  .astrology-service-card {
+    min-height: 270px;
+    padding: 17px 11px;
+    border-radius: 17px;
+  }
+
+  .astrology-service-icon {
+    width: 77px;
+    height: 77px;
+    margin-bottom: 10px;
+  }
+
+  .astrology-service-icon svg {
+    width: 34px;
+    height: 34px;
+  }
+
+  .astrology-service-card h3 {
+    font-size: 19px;
+    line-height: 1.3;
+  }
+
+  .astrology-service-card p {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .astrology-service-button {
+    min-width: 0;
+    width: 100%;
+    min-height: 43px;
+    padding: 8px 10px;
+    gap: 6px;
+    font-size: 13px;
+  }
+
+  .astrology-services-image-decoration {
+    left: 12px;
+    bottom: 12px;
+    padding: 9px 13px;
+    font-size: 12px;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 480px) {
+  .astrology-services-section {
+    padding: 38px 0 45px;
+  }
+
+  .astrology-services-container {
+    padding: 0 17px;
+  }
+
+  .astrology-services-header h2 {
+    font-size: 34px;
+  }
+
+  .services-divider-line {
+    width: 65px;
+  }
+
+  .services-divider-om {
+    font-size: 29px;
+  }
+
+  .astrology-services-header p {
+    font-size: 14px;
+  }
+
+  .astrology-services-image-wrapper,
+  .astrology-services-image {
+    height: 370px;
+  }
+
+  .astrology-services-grid {
+    gap: 11px;
+  }
+
+  .astrology-service-card {
+    min-height: 260px;
+    padding: 15px 9px;
+    border-radius: 15px;
+  }
+
+  .astrology-service-icon {
+    width: 68px;
+    height: 68px;
+  }
+
+  .astrology-service-icon svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .astrology-service-card h3 {
+    font-size: 17px;
+  }
+
+  .astrology-service-card p {
+    font-size: 12.5px;
+  }
+
+  .astrology-service-button {
+    min-height: 41px;
+    font-size: 12px;
+  }
+
+  .astrology-service-arrow {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+/* ==========================================
+   VERY SMALL MOBILE
+========================================== */
+
+@media (max-width: 360px) {
+  .astrology-services-container {
+    padding: 0 13px;
+  }
+
+  .astrology-services-image-wrapper,
+  .astrology-services-image {
+    height: 330px;
+  }
+
+  .astrology-services-grid {
+    gap: 9px;
+  }
+
+  .astrology-service-card {
+    min-height: 255px;
+    padding: 13px 7px;
+  }
+
+  .astrology-service-icon {
+    width: 60px;
+    height: 60px;
+  }
+
+  .astrology-service-card h3 {
+    font-size: 15px;
+  }
+
+  .astrology-service-card p {
+    font-size: 11.5px;
+  }
+
+  .astrology-service-button {
+    padding: 7px 5px;
+    font-size: 11px;
+  }
+}
+
+/* ==========================================
+   TOUCH DEVICE FEEDBACK
+========================================== */
+
+@media (hover: none) {
+  .astrology-service-button:active {
+    transform: scale(0.97);
+    background: #edb653;
+  }
+
+  .astrology-service-card:active {
+    border-color: var(--services-gold);
+  }
+
+  .astrology-services-image-wrapper:hover
+  .astrology-services-image {
+    transform: none;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .astrology-services-image,
+  .astrology-services-image-shine::after,
+  .astrology-service-card,
+  .astrology-service-icon,
+  .astrology-service-button,
+  .astrology-service-arrow {
+    transition: none !important;
+  }
+}

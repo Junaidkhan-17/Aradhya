@@ -1,0 +1,642 @@
+
+/* ==========================================
+   ARADHYA ASTROLOGY - POPULAR PRODUCTS
+========================================== */
+
+.popular-products-section {
+  --products-gold: #efbd70;
+  --products-gold-light: #ffdfa3;
+  --products-purple: #291052;
+  --products-cream: #fffaf2;
+
+  width: 100%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 45px 0 75px;
+
+  /* ADD YOUR BACKGROUND IMAGE */
+  background-image: url("../../../assets/astroaboutbg.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* ==========================================
+   BACKGROUND OVERLAY
+========================================== */
+
+.popular-products-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background: rgba(255, 251, 245, 0.2);
+  pointer-events: none;
+}
+
+/* ==========================================
+   MAIN CONTAINER
+========================================== */
+
+.popular-products-container {
+  width: 100%;
+  max-width: 1550px;
+  padding: 0 45px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================
+   SECTION HEADER
+========================================== */
+
+.popular-products-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.popular-products-lotus {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  margin-bottom: 2px;
+  color: var(--products-gold);
+}
+
+.popular-products-lotus svg {
+  flex-shrink: 0;
+  filter: drop-shadow(0 3px 5px rgba(239, 189, 112, 0.2));
+}
+
+.popular-products-top-line {
+  width: 150px;
+  height: 2px;
+  position: relative;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--products-gold)
+  );
+}
+
+.popular-products-top-line:first-child::after,
+.popular-products-top-line:last-child::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  background: var(--products-gold);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.popular-products-top-line:first-child::after {
+  right: 0;
+}
+
+.popular-products-top-line:last-child {
+  background: linear-gradient(
+    90deg,
+    var(--products-gold),
+    transparent
+  );
+}
+
+.popular-products-top-line:last-child::before {
+  left: 0;
+}
+
+/* ==========================================
+   MAIN TITLE
+========================================== */
+
+.popular-products-header h2 {
+  margin: 0;
+
+  color: var(--products-purple);
+  font-family: "Playfair Display", serif;
+  font-size: clamp(43px, 5vw, 65px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -1.2px;
+}
+
+.popular-products-header h2 span {
+  color: var(--products-purple);
+}
+
+/* ==========================================
+   SUBTITLE
+========================================== */
+
+.popular-products-subtitle {
+  max-width: 760px;
+  margin: 5px auto 0;
+
+  color: #29203c;
+  font-family: "DM Sans", sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* ==========================================
+   OM DIVIDER
+========================================== */
+
+.popular-products-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin: 12px auto 27px;
+}
+
+.popular-divider-line {
+  width: 195px;
+  height: 2px;
+  position: relative;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--products-gold),
+    var(--products-gold)
+  );
+}
+
+.popular-divider-line:first-child::after,
+.popular-divider-line:last-child::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+
+  background: var(--products-gold);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.popular-divider-line:first-child::after {
+  right: 0;
+}
+
+.popular-divider-line:last-child {
+  background: linear-gradient(
+    90deg,
+    var(--products-gold),
+    var(--products-gold),
+    transparent
+  );
+}
+
+.popular-divider-line:last-child::before {
+  left: 0;
+}
+
+.popular-divider-om {
+  color: var(--products-gold);
+  font-size: 43px;
+  font-weight: 600;
+  line-height: 1;
+  text-shadow: 0 3px 8px rgba(239, 189, 112, 0.2);
+}
+
+/* ==========================================
+   PRODUCTS GRID
+========================================== */
+
+.popular-products-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px 17px;
+}
+
+/* ==========================================
+   PRODUCT CARD
+========================================== */
+
+.popular-product-card {
+  min-width: 0;
+  min-height: 258px;
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 12px 12px 18px;
+
+  background: rgba(255, 255, 255, 0.78);
+  border: 1.5px solid rgba(239, 189, 112, 0.65);
+  border-radius: 25px;
+
+  box-shadow:
+    0 5px 18px rgba(115, 76, 30, 0.045),
+    inset 0 0 12px rgba(255, 255, 255, 0.5);
+
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.4s ease,
+    background 0.4s ease;
+}
+
+.popular-product-card:hover {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: var(--products-gold);
+
+  box-shadow:
+    0 15px 32px rgba(115, 76, 30, 0.12),
+    0 0 18px rgba(239, 189, 112, 0.12);
+}
+
+/* ==========================================
+   PRODUCT IMAGE
+========================================== */
+
+.popular-product-image {
+  width: 100%;
+  height: 175px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+  border-radius: 17px;
+}
+
+.popular-product-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  object-position: center;
+
+  transition:
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.4s ease;
+}
+
+.popular-product-card:hover .popular-product-image img {
+  transform: scale(1.09);
+  filter: drop-shadow(0 5px 8px rgba(70, 40, 15, 0.08));
+}
+
+/* ==========================================
+   PRODUCT CONTENT
+========================================== */
+
+.popular-product-content {
+  width: 100%;
+  min-height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+}
+
+.popular-product-content h3 {
+  margin: 0;
+  padding: 0 3px;
+
+  color: var(--products-purple);
+  font-family: "Playfair Display", serif;
+  font-size: clamp(17px, 1.45vw, 21px);
+  font-weight: 500;
+  line-height: 1.4;
+
+  transition: color 0.3s ease;
+}
+
+.popular-product-card:hover .popular-product-content h3 {
+  color: #9a5a1f;
+}
+
+/* ==========================================
+   CARD CORNER DECORATION
+========================================== */
+
+.popular-product-corner {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+
+  width: 8px;
+  height: 8px;
+
+  border-top: 1px solid rgba(239, 189, 112, 0.6);
+  border-right: 1px solid rgba(239, 189, 112, 0.6);
+
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.popular-product-card:hover .popular-product-corner {
+  opacity: 1;
+}
+
+/* ==========================================
+   LARGE DESKTOP
+========================================== */
+
+@media (min-width: 1600px) {
+  .popular-products-container {
+    padding: 0 55px;
+  }
+
+  .popular-products-grid {
+    gap: 24px;
+  }
+
+  .popular-product-card {
+    min-height: 285px;
+    padding: 15px 15px 20px;
+  }
+
+  .popular-product-image {
+    height: 195px;
+  }
+}
+
+/* ==========================================
+   LAPTOP
+========================================== */
+
+@media (max-width: 1200px) {
+  .popular-products-container {
+    padding: 0 30px;
+  }
+
+  .popular-products-grid {
+    gap: 17px 14px;
+  }
+
+  .popular-product-card {
+    min-height: 235px;
+    padding: 10px 9px 15px;
+    border-radius: 21px;
+  }
+
+  .popular-product-image {
+    height: 155px;
+  }
+
+  .popular-product-content h3 {
+    font-size: 17px;
+  }
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 991px) {
+  .popular-products-section {
+    padding: 55px 0 65px;
+  }
+
+  .popular-products-container {
+    padding: 0 28px;
+  }
+
+  .popular-products-header h2 {
+    font-size: 48px;
+  }
+
+  .popular-products-subtitle {
+    font-size: 16px;
+  }
+
+  .popular-products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .popular-product-card {
+    min-height: 260px;
+    padding: 13px;
+  }
+
+  .popular-product-image {
+    height: 185px;
+  }
+
+  .popular-product-content h3 {
+    font-size: 20px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 767px) {
+  .popular-products-section {
+    padding: 45px 0 55px;
+  }
+
+  .popular-products-container {
+    padding: 0 22px;
+  }
+
+  .popular-products-lotus {
+    gap: 15px;
+  }
+
+  .popular-products-lotus svg {
+    width: 47px;
+    height: 47px;
+  }
+
+  .popular-products-top-line {
+    width: 100px;
+  }
+
+  .popular-products-header h2 {
+    font-size: clamp(36px, 7vw, 45px);
+    letter-spacing: -0.5px;
+  }
+
+  .popular-products-subtitle {
+    max-width: 550px;
+    margin-top: 9px;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .popular-products-divider {
+    gap: 10px;
+    margin: 12px auto 23px;
+  }
+
+  .popular-divider-line {
+    width: 105px;
+  }
+
+  .popular-divider-om {
+    font-size: 35px;
+  }
+
+  .popular-products-grid {
+    gap: 15px;
+  }
+
+  .popular-product-card {
+    min-height: 225px;
+    padding: 10px 8px 12px;
+    border-radius: 19px;
+  }
+
+  .popular-product-image {
+    height: 155px;
+    border-radius: 13px;
+  }
+
+  .popular-product-content {
+    min-height: 44px;
+  }
+
+  .popular-product-content h3 {
+    font-size: 16px;
+    line-height: 1.35;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 480px) {
+  .popular-products-section {
+    padding: 40px 0 45px;
+  }
+
+  .popular-products-container {
+    padding: 0 15px;
+  }
+
+  .popular-products-lotus {
+    gap: 10px;
+  }
+
+  .popular-products-lotus svg {
+    width: 41px;
+    height: 41px;
+  }
+
+  .popular-products-top-line {
+    width: 75px;
+  }
+
+  .popular-products-header h2 {
+    font-size: 35px;
+  }
+
+  .popular-products-subtitle {
+    font-size: 13px;
+  }
+
+  .popular-divider-line {
+    width: 75px;
+  }
+
+  .popular-divider-om {
+    font-size: 32px;
+  }
+
+  .popular-products-grid {
+    gap: 12px;
+  }
+
+  .popular-product-card {
+    min-height: 190px;
+    padding: 8px 6px 10px;
+    border-radius: 16px;
+  }
+
+  .popular-product-image {
+    height: 125px;
+    border-radius: 11px;
+  }
+
+  .popular-product-content {
+    min-height: 42px;
+  }
+
+  .popular-product-content h3 {
+    font-size: 14px;
+    line-height: 1.35;
+  }
+}
+
+/* ==========================================
+   VERY SMALL MOBILE
+========================================== */
+
+@media (max-width: 360px) {
+  .popular-products-container {
+    padding: 0 11px;
+  }
+
+  .popular-products-header h2 {
+    font-size: 31px;
+  }
+
+  .popular-products-top-line {
+    width: 60px;
+  }
+
+  .popular-products-grid {
+    gap: 10px;
+  }
+
+  .popular-product-card {
+    min-height: 175px;
+    padding: 7px 5px 9px;
+  }
+
+  .popular-product-image {
+    height: 112px;
+  }
+
+  .popular-product-content h3 {
+    font-size: 12.5px;
+  }
+}
+
+/* ==========================================
+   TOUCH DEVICE FEEDBACK
+========================================== */
+
+@media (hover: none) {
+  .popular-product-card:active {
+    transform: scale(0.98);
+    border-color: var(--products-gold);
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .popular-product-card,
+  .popular-product-image img,
+  .popular-product-content h3 {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,427 @@
+html {
+  scroll-behavior: smooth;
+}
+
+#home,
+#about,
+#services,
+#products,
+#contact {
+  scroll-margin-top: 110px;
+}
+/* ==========================================
+   ARADHYA ASTROLOGY - NAVBAR
+========================================== */
+
+.astrology-navbar {
+  width: 100%;
+  position: relative;
+  z-index: 999;
+  background: #111010;
+  border-top: 1px solid #168b53;
+  font-family: "Barlow";
+  font-weight: 500;
+  font-style: normal;
+}
+
+.astrology-navbar-container {
+  width: 100%;
+  max-width: 1530px;
+  min-height: 78px;
+  padding: 0 45px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+}
+
+/* ==========================================
+   LOGO
+========================================== */
+
+.astrology-navbar-logo {
+  width: 235px;
+  min-width: 190px;
+  height: 75px;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.astrology-navbar-logo img {
+  display: block;
+  width: 100%;
+  max-width: 200px;
+  max-height: 62px;
+  object-fit: contain;
+}
+
+/* ==========================================
+   DESKTOP NAVIGATION
+========================================== */
+
+.astrology-desktop-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(24px, 2.6vw, 43px);
+}
+
+.astrology-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 0;
+  color: #f9f7f5;
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: 20px;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.astrology-nav-link:hover,
+.astrology-nav-link.active {
+  color: #f9a52b;
+}
+
+.astrology-nav-underline {
+  position: absolute;
+  left: 0;
+  bottom: 3px;
+  height: 2px;
+  width: 0;
+  background: #f9a52b;
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.astrology-nav-link:hover .astrology-nav-underline,
+.astrology-nav-link.active .astrology-nav-underline {
+  width: 100%;
+}
+
+/* ==========================================
+   DESKTOP CONTACT BUTTON
+========================================== */
+
+.astrology-navbar-call {
+  min-width: 209px;
+  min-height: 56px;
+  padding: 0 23px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-shrink: 0;
+  border-radius: 50px;
+  background: #f9a52b;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 5px 18px rgba(249, 165, 43, 0.08);
+  transition:
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    color 0.3s ease;
+}
+
+.astrology-navbar-call:hover {
+  background: #e99119;
+  color: #fff;
+  box-shadow: 0 8px 25px rgba(249, 165, 43, 0.25);
+}
+
+/* ==========================================
+   MOBILE TOGGLE
+========================================== */
+
+.astrology-mobile-toggle {
+  display: none;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(249, 165, 43, 0.5);
+  border-radius: 10px;
+  background: rgba(249, 165, 43, 0.08);
+  color: #f9a52b;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.astrology-mobile-toggle:hover {
+  background: rgba(249, 165, 43, 0.17);
+}
+
+.astrology-mobile-toggle:focus-visible {
+  outline: 2px solid #f9a52b;
+  outline-offset: 4px;
+}
+
+.astrology-mobile-toggle span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==========================================
+   MOBILE DROPDOWN
+========================================== */
+
+.astrology-mobile-menu {
+  display: none;
+}
+
+.astrology-mobile-menu-inner {
+  padding: 22px 25px 25px;
+  background: #171514;
+  border-top: 1px solid rgba(249, 165, 43, 0.16);
+  border-bottom: 2px solid #168b53;
+  box-shadow: 0 18px 35px rgba(0, 0, 0, 0.28);
+}
+
+.astrology-mobile-menu-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 13px;
+  color: #f9a52b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.2px;
+}
+
+.astrology-menu-heading-line {
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(
+    to right,
+    rgba(249, 165, 43, 0.55),
+    transparent
+  );
+}
+
+/* ==========================================
+   MOBILE NAVIGATION LINKS
+========================================== */
+
+.astrology-mobile-nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.astrology-mobile-nav-item {
+  width: 100%;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.astrology-mobile-nav-link {
+  min-height: 57px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 10px 5px;
+  color: #f7f4f0;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  transition:
+    color 0.3s ease,
+    padding 0.3s ease,
+    background 0.3s ease;
+}
+
+.astrology-mobile-nav-link svg {
+  color: #f9a52b;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.astrology-mobile-nav-link:hover,
+.astrology-mobile-nav-link.active {
+  color: #f9a52b;
+  padding-left: 12px;
+}
+
+.astrology-mobile-nav-link:hover svg,
+.astrology-mobile-nav-link.active svg {
+  transform: translateX(4px);
+}
+
+/* ==========================================
+   MOBILE CALL BUTTON
+========================================== */
+
+.astrology-mobile-call {
+  min-height: 52px;
+  width: 100%;
+  margin-top: 22px;
+  padding: 18px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  border-radius: 8px;
+  background: #f9a52b;
+  color: #fff;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 700;
+  transition: background 0.3s ease;
+}
+
+.astrology-mobile-call:hover {
+  background: #e99119;
+  color: #fff;
+}
+
+.astrology-mobile-menu-footer {
+  margin-top: 18px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.48);
+  font-size: 11px;
+  font-style: italic;
+  letter-spacing: 0.5px;
+}
+
+/* ==========================================
+   LAPTOP / SMALL DESKTOP
+========================================== */
+
+@media (max-width: 1200px) {
+  .astrology-navbar-container {
+    padding: 0 30px;
+    gap: 22px;
+  }
+
+  .astrology-navbar-logo {
+    width: 200px;
+    min-width: 170px;
+  }
+
+  .astrology-desktop-nav {
+    gap: 23px;
+  }
+
+  .astrology-nav-link {
+    font-size: 17px;
+  }
+
+  .astrology-navbar-call {
+    min-width: 190px;
+    min-height: 52px;
+    padding: 0 17px;
+    font-size: 15px;
+  }
+}
+
+/* ==========================================
+   TABLET / MOBILE NAVIGATION
+========================================== */
+
+@media (max-width: 991px) {
+  .astrology-navbar-container {
+    min-height: 82px;
+    padding: 0 25px;
+    gap: 15px;
+  }
+
+  .astrology-navbar-logo {
+    width: 205px;
+    min-width: 160px;
+  }
+
+  .astrology-desktop-nav,
+  .astrology-navbar-call {
+    display: none;
+  }
+
+  .astrology-mobile-toggle {
+    display: flex;
+  }
+
+  .astrology-mobile-menu {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 1000;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 575px) {
+  .astrology-navbar-container {
+    min-height: 74px;
+    padding: 0 18px;
+  }
+
+  .astrology-navbar-logo {
+    width: 180px;
+    min-width: 140px;
+    height: 65px;
+  }
+
+  .astrology-navbar-logo img {
+    max-width: 175px;
+    max-height: 60px;
+  }
+
+  .astrology-mobile-toggle {
+    width: 43px;
+    height: 43px;
+  }
+
+  .astrology-mobile-menu-inner {
+    padding: 20px 19px 23px;
+  }
+}
+
+/* ==========================================
+   VERY SMALL MOBILE
+========================================== */
+
+@media (max-width: 360px) {
+  .astrology-navbar-container {
+    padding: 0 13px;
+  }
+
+  .astrology-navbar-logo {
+    width: 160px;
+    min-width: 125px;
+  }
+
+  .astrology-mobile-menu-inner {
+    padding-right: 15px;
+    padding-left: 15px;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .astrology-navbar *,
+  .astrology-navbar *::before,
+  .astrology-navbar *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
